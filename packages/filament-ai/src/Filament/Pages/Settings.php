@@ -193,6 +193,7 @@ class Settings extends Page implements HasForms
                             ->schema($providerSections),
                         Tabs\Tab::make(__('filament-ai::ai.pages.settings.tabs.mcp'))
                             ->icon('heroicon-o-signal')
+                            ->visible(fn (): bool => $this->offersRemoteMcp())
                             ->schema([
                                 Toggle::make('mcp_enabled')
                                     ->label(__('filament-ai::ai.mcp.enabled'))

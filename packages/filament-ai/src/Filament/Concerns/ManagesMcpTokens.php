@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace BeegoodIT\FilamentAi\Filament\Concerns;
 
+use BeegoodIT\FilamentAi\Filament\FilamentAiPlugin;
 use BeegoodIT\FilamentAi\Models\McpToken;
 use BeegoodIT\FilamentAi\Support\FilamentAi;
 use BeegoodIT\FilamentAi\Support\McpAvailability;
@@ -15,6 +16,19 @@ trait ManagesMcpTokens
     public string $newMcpTokenLabel = '';
 
     public ?string $plainMcpToken = null;
+
+    /**
+     * False when the plugin on the current panel switched remote MCP off.
+     * Hosts that copy this package without the plugin class always offer it.
+     */
+    public function offersRemoteMcp(): bool
+    {
+        if (! class_exists(FilamentAiPlugin::class)) {
+            return true;
+        }
+
+        return FilamentAiPlugin::current()?->hasRemoteMcp() ?? true;
+    }
 
     /**
      * @return Collection<int, McpToken>
@@ -65,7 +79,7 @@ JSON;
 
     protected function issueMcpToken(string $scope): void
     {
-        if (! McpAvailability::packagePresent()) {
+        if (! McpAvailability::packagePresent() || ! $this->offersRemoteMcp()) {
             return;
         }
 
