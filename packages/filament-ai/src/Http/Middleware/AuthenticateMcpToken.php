@@ -68,6 +68,7 @@ class AuthenticateMcpToken
             user: $user,
             conversationId: null,
             mode: $mode,
+            subjectType: $subject?->getMorphClass(),
         ));
         app()->instance(McpToken::class, $token);
         $request->attributes->set('filament_ai_mcp_token', $token);
