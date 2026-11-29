@@ -1,0 +1,41 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+    - vendor/nesbot/carbon/extension.neon
+    - phpstan-baseline.neon
+
+parameters:
+    # Packages in the root composer autoload. Standalone packages are analysed from inside the package.
+    paths:
+        - packages/eloquent-readonly-attributes/src
+        - packages/eloquent-rich-crud/src
+        - packages/eloquent-userstamps/src
+        - packages/filament-entry-links/src
+        - packages/filament-group-settings/src
+        - packages/filament-knowledge-base/src
+        - packages/filament-legal-entity/src
+        - packages/filament-legal/src
+        - packages/filament-oauth/src
+        - packages/filament-opening-times/src
+        - packages/filament-social-graph/src
+        - packages/filament-social-links/src
+        - packages/filament-tenancy-domains/src
+        - packages/filament-tenancy-plugins/src
+        - packages/filament-tenancy-roles/src
+        - packages/filament-tenancy/src
+        - packages/filament-timeline/src
+        - packages/filament-user-avatar/src
+        - packages/filament-user-profile/src
+        - packages/laravel-cookie-consent/src
+        - packages/laravel-feedback/src
+        - packages/laravel-file-storage/src
+        - packages/laravel-public-resources/src
+
+    level: 5
+
+    # Files with errors PHPStan cannot baseline. They are real and still to be fixed:
+    # the two pages are written for Filament 4 and clash with Filament 5's Page class;
+    # SocialiteUser extends a class from an optional dependency the root does not install.
+    excludePaths:
+        - packages/filament-oauth/src/Models/SocialiteUser.php
+        - packages/filament-user-profile/src/Filament/Pages/TwoFactorChallenge.php
+        - packages/laravel-feedback/src/Filament/Pages/FeedbackPage.php

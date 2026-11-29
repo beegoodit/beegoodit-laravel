@@ -1,0 +1,1549 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Trait BeegoodIT\\EloquentReadonlyAttributes\\HasReadonlyAttributes is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: packages/eloquent-readonly-attributes/src/HasReadonlyAttributes.php
+
+		-
+			message: '#^Trait BeegoodIT\\EloquentRichCrud\\Provisionable is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: packages/eloquent-rich-crud/src/Provisionable.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between mixed and null will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: packages/filament-entry-links/src/Filament/Resources/EntryLinkResource/Pages/CreateEntryLink.php
+
+		-
+			message: '#^Access to constant Medium on an unknown class Endroid\\QrCode\\ErrorCorrectionLevel\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-entry-links/src/Support/EntryLinkQrSvg.php
+
+		-
+			message: '#^Access to constant WRITER_OPTION_EXCLUDE_XML_DECLARATION on an unknown class Endroid\\QrCode\\Writer\\SvgWriter\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-entry-links/src/Support/EntryLinkQrSvg.php
+
+		-
+			message: '#^Call to method write\(\) on an unknown class Endroid\\QrCode\\Writer\\SvgWriter\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-entry-links/src/Support/EntryLinkQrSvg.php
+
+		-
+			message: '#^Instantiated class Endroid\\QrCode\\QrCode not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-entry-links/src/Support/EntryLinkQrSvg.php
+
+		-
+			message: '#^Instantiated class Endroid\\QrCode\\Writer\\SvgWriter not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-entry-links/src/Support/EntryLinkQrSvg.php
+
+		-
+			message: '#^Call to function is_subclass_of\(\) with class\-string\<BeegoodIT\\FilamentGroupSettings\\Pages\\GroupSettingsPage\> and ''BeegoodIT\\\\FilamentGroupSettings\\\\Pages\\\\GroupSettingsPage'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: packages/filament-group-settings/src/GroupSettingsPlugin.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<class\-string\<BeegoodIT\\FilamentGroupSettings\\Pages\\GroupSettingsPage\>\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: packages/filament-group-settings/src/GroupSettingsPlugin.php
+
+		-
+			message: '#^PHPDoc tag @SuppressWarnings has invalid value \(\(PHPMD\.CouplingBetweenObjects\)\)\: Unexpected token "\.CouplingBetweenObjects\)", expected ''\)'' at offset 64 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: packages/filament-group-settings/src/Pages/GroupSettingsPage.php
+
+		-
+			message: '#^Call to static method make\(\) on an unknown class Guava\\FilamentKnowledgeBase\\Plugins\\KnowledgeBasePlugin\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-knowledge-base/src/FilamentKnowledgeBasePanelProvider.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-legal-entity/src/Filament/Resources/LegalEntityResource.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: packages/filament-legal-entity/src/Filament/Resources/LegalEntityResource.php
+
+		-
+			message: '#^Trait BeegoodIT\\FilamentLegalEntity\\Models\\Concerns\\HasLegalEntity is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: packages/filament-legal-entity/src/Models/Concerns/HasLegalEntity.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentLegalEntity\\Models\\LegalEntity\:\:\$address_line\.$#'
+			identifier: property.notFound
+			count: 2
+			path: packages/filament-legal-entity/src/Models/LegalEntity.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentLegalEntity\\Models\\LegalEntity\:\:\$address_line_2\.$#'
+			identifier: property.notFound
+			count: 2
+			path: packages/filament-legal-entity/src/Models/LegalEntity.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentLegalEntity\\Models\\LegalEntity\:\:\$city\.$#'
+			identifier: property.notFound
+			count: 2
+			path: packages/filament-legal-entity/src/Models/LegalEntity.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentLegalEntity\\Models\\LegalEntity\:\:\$country\.$#'
+			identifier: property.notFound
+			count: 4
+			path: packages/filament-legal-entity/src/Models/LegalEntity.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentLegalEntity\\Models\\LegalEntity\:\:\$email\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-legal-entity/src/Models/LegalEntity.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentLegalEntity\\Models\\LegalEntity\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-legal-entity/src/Models/LegalEntity.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentLegalEntity\\Models\\LegalEntity\:\:\$owner_id\.$#'
+			identifier: property.notFound
+			count: 4
+			path: packages/filament-legal-entity/src/Models/LegalEntity.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentLegalEntity\\Models\\LegalEntity\:\:\$owner_type\.$#'
+			identifier: property.notFound
+			count: 5
+			path: packages/filament-legal-entity/src/Models/LegalEntity.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentLegalEntity\\Models\\LegalEntity\:\:\$phone\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-legal-entity/src/Models/LegalEntity.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentLegalEntity\\Models\\LegalEntity\:\:\$postal_code\.$#'
+			identifier: property.notFound
+			count: 2
+			path: packages/filament-legal-entity/src/Models/LegalEntity.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentLegalEntity\\Models\\LegalEntity\:\:\$profile\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-legal-entity/src/Models/LegalEntity.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentLegalEntity\\Models\\LegalEntity\:\:\$region\.$#'
+			identifier: property.notFound
+			count: 3
+			path: packages/filament-legal-entity/src/Models/LegalEntity.php
+
+		-
+			message: '#^Class App\\Models\\User not found\.$#'
+			identifier: class.notFound
+			count: 2
+			path: packages/filament-legal/src/Filament/RelationManagers/PolicyAcceptancesRelationManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-legal/src/Filament/Resources/LegalPolicyResource/Pages/CreateLegalPolicy.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$is_active\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-legal/src/Filament/Resources/LegalPolicyResource/Pages/CreateLegalPolicy.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-legal/src/Filament/Resources/LegalPolicyResource/Pages/CreateLegalPolicy.php
+
+		-
+			message: '#^Cannot access property \$id on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: packages/filament-legal/src/Filament/Resources/LegalPolicyResource/Pages/EditLegalPolicy.php
+
+		-
+			message: '#^Cannot access property \$is_active on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: packages/filament-legal/src/Filament/Resources/LegalPolicyResource/Pages/EditLegalPolicy.php
+
+		-
+			message: '#^Cannot access property \$type on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: packages/filament-legal/src/Filament/Resources/LegalPolicyResource/Pages/EditLegalPolicy.php
+
+		-
+			message: '#^Parameter \#1 \$view of function view expects view\-string\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: packages/filament-legal/src/Http/Controllers/LegalAcceptanceController.php
+
+		-
+			message: '#^Parameter \#1 \$view of function view expects view\-string\|null, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: packages/filament-legal/src/Http/Controllers/LegalController.php
+
+		-
+			message: '#^Trait BeegoodIT\\FilamentLegal\\Models\\Concerns\\HasLegalDocuments is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: packages/filament-legal/src/Models/Concerns/HasLegalDocuments.php
+
+		-
+			message: '#^Trait BeegoodIT\\FilamentLegal\\Models\\Concerns\\HasPolicyAcceptances is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: packages/filament-legal/src/Models/Concerns/HasPolicyAcceptances.php
+
+		-
+			message: '#^Call to static method new\(\) on an unknown class BeegoodIT\\FilamentLegal\\Database\\Factories\\LegalIdentityFactory\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-legal/src/Models/LegalIdentity.php
+
+		-
+			message: '#^Method BeegoodIT\\FilamentLegal\\Models\\LegalIdentity\:\:newFactory\(\) has invalid return type BeegoodIT\\FilamentLegal\\Database\\Factories\\LegalIdentityFactory\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-legal/src/Models/LegalIdentity.php
+
+		-
+			message: '#^Class App\\Models\\User not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-legal/src/Models/PolicyAcceptance.php
+
+		-
+			message: '#^Class App\\Models\\Team not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-oauth/src/Console/Commands/CreateTeamCommand.php
+
+		-
+			message: '#^Class App\\Models\\User not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-oauth/src/Console/Commands/CreateTeamCommand.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 7
+			path: packages/filament-oauth/src/FilamentOAuthServiceProvider.php
+
+		-
+			message: '#^Class DutchCodingCompany\\FilamentSocialite\\Events\\Registered not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-oauth/src/FilamentOAuthServiceProvider.php
+
+		-
+			message: '#^Class DutchCodingCompany\\FilamentSocialite\\Events\\SocialiteUserConnected not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-oauth/src/FilamentOAuthServiceProvider.php
+
+		-
+			message: '#^Class SocialiteProviders\\Discord\\DiscordExtendSocialite not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-oauth/src/FilamentOAuthServiceProvider.php
+
+		-
+			message: '#^Class SocialiteProviders\\Microsoft\\MicrosoftExtendSocialite not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-oauth/src/FilamentOAuthServiceProvider.php
+
+		-
+			message: '#^Call to static method make\(\) on an unknown class DutchCodingCompany\\FilamentSocialite\\FilamentSocialitePlugin\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-oauth/src/FilamentSocialitePluginHelper.php
+
+		-
+			message: '#^Method BeegoodIT\\FilamentOAuth\\FilamentSocialitePluginHelper\:\:make\(\) has invalid return type DutchCodingCompany\\FilamentSocialite\\FilamentSocialitePlugin\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-oauth/src/FilamentSocialitePluginHelper.php
+
+		-
+			message: '#^Trait BeegoodIT\\FilamentOAuth\\Models\\Concerns\\HasOAuth is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: packages/filament-oauth/src/Models/Concerns/HasOAuth.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentOAuth\\Models\\OAuthAccount\:\:\$token_expires_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-oauth/src/Models/OAuthAccount.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$avatar\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-oauth/src/Services/AvatarService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: packages/filament-oauth/src/Services/AvatarService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: packages/filament-oauth/src/Services/TeamAssignmentService.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:teams\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: packages/filament-oauth/src/Services/TeamAssignmentService.php
+
+		-
+			message: '#^Class App\\Models\\Team not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-oauth/src/Services/TeamAssignmentService.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentOpeningTimes\\Models\\Schedule\:\:\$active_from\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-opening-times/src/Actions/UpsertScheduleWithSlots.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentOpeningTimes\\Models\\Schedule\:\:\$active_to\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-opening-times/src/Actions/UpsertScheduleWithSlots.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentOpeningTimes\\Models\\Schedule\:\:\$openable_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-opening-times/src/Filament/Resources/RelationManagers/OpeningTimeSchedulesRelationManager.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentOpeningTimes\\Models\\Schedule\:\:\$openable_type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-opening-times/src/Filament/Resources/RelationManagers/OpeningTimeSchedulesRelationManager.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentOpeningTimes\\Models\\Schedule\:\:\$openable_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-opening-times/src/Filament/Resources/ScheduleResource/Pages/EditSchedule.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentOpeningTimes\\Models\\Schedule\:\:\$openable_type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-opening-times/src/Filament/Resources/ScheduleResource/Pages/EditSchedule.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentOpeningTimes\\Models\\Schedule\:\:\$openable_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-opening-times/src/Filament/ScheduleForm.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentOpeningTimes\\Models\\Schedule\:\:\$openable_type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-opening-times/src/Filament/ScheduleForm.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentOpeningTimes\\Models\\Slot\:\:\$closes_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-opening-times/src/Filament/ScheduleForm.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentOpeningTimes\\Models\\Slot\:\:\$opens_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-opening-times/src/Filament/ScheduleForm.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,BeegoodIT\\FilamentOpeningTimes\\Models\\Slot\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: packages/filament-opening-times/src/Filament/ScheduleForm.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentOpeningTimes\\Models\\Schedule\:\:\$active_from\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-opening-times/src/Models/Schedule.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentOpeningTimes\\Models\\Schedule\:\:\$active_to\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-opening-times/src/Models/Schedule.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentOpeningTimes\\Models\\Slot\:\:\$closes_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-opening-times/src/Models/Slot.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentOpeningTimes\\Models\\Slot\:\:\$opens_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-opening-times/src/Models/Slot.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentOpeningTimes\\Models\\Schedule\:\:\$timezone\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-opening-times/src/Support/OpeningHoursEvaluator.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentOpeningTimes\\Models\\Slot\:\:\$closes_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-opening-times/src/Support/OpeningHoursEvaluator.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentOpeningTimes\\Models\\Slot\:\:\$day_of_week\.$#'
+			identifier: property.notFound
+			count: 2
+			path: packages/filament-opening-times/src/Support/OpeningHoursEvaluator.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentOpeningTimes\\Models\\Slot\:\:\$opens_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-opening-times/src/Support/OpeningHoursEvaluator.php
+
+		-
+			message: '#^Offset 0 on non\-empty\-list\<string\> on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: packages/filament-opening-times/src/Support/SlotValidator.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:createFeedItem\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Actions/CreateFeedItemForEntity.php
+
+		-
+			message: '#^Instanceof between Illuminate\\Http\\UploadedFile and Illuminate\\Http\\UploadedFile will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: packages/filament-social-graph/src/Actions/CreateFeedItemForEntity.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentSocialGraph\\Models\\FeedSubscription\:\:\$subscriber_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Actions/SyncFeedSubscriptionsForRule.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentSocialGraph\\Models\\FeedSubscription\:\:\$subscriber_type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Actions/SyncFeedSubscriptionsForRule.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentSocialGraph\\Models\\FeedSubscriptionRule\:\:\$auto_subscribe\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Actions/SyncFeedSubscriptionsForRule.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentSocialGraph\\Models\\FeedSubscriptionRule\:\:\$scope\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Actions/SyncFeedSubscriptionsForRule.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentSocialGraph\\Models\\FeedSubscriptionRule\:\:\$team_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Actions/SyncFeedSubscriptionsForRule.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$owner\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Actions/SyncFeedSubscriptionsForRule.php
+
+		-
+			message: '#^Instanceof between Illuminate\\Database\\Eloquent\\Model and Illuminate\\Database\\Eloquent\\Model will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: packages/filament-social-graph/src/Actions/SyncFeedSubscriptionsForRule.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentSocialGraph\\Models\\FeedItem\:\:\$body\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Actions/UpdateFeedItem.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentSocialGraph\\Models\\FeedItem\:\:\$subject\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Actions/UpdateFeedItem.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentSocialGraph\\Models\\FeedItem\:\:\$team_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Actions/UpdateFeedItem.php
+
+		-
+			message: '#^Instanceof between Illuminate\\Http\\UploadedFile and Illuminate\\Http\\UploadedFile will always evaluate to true\.$#'
+			identifier: instanceof.alwaysTrue
+			count: 1
+			path: packages/filament-social-graph/src/Actions/UpdateFeedItem.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Filament/Resources/FeedItemResource.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$owner_type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Filament/Resources/FeedItemResource.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\ConnectionInterface\:\:getDriverName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Filament/Resources/FeedItemResource.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: packages/filament-social-graph/src/Filament/Resources/FeedItemResource.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>owner_type" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: packages/filament-social-graph/src/Filament/Resources/FeedItemResource.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentSocialGraph\\Models\\Feed\:\:\$owner_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Filament/Resources/FeedResource.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentSocialGraph\\Models\\Feed\:\:\$owner_type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Filament/Resources/FeedResource.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Filament/Resources/FeedResource.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: packages/filament-social-graph/src/Filament/Resources/FeedResource.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentSocialGraph\\Models\\FeedSubscription\:\:\$feed_owner_type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Filament/Resources/FeedSubscriptionResource.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentSocialGraph\\Models\\FeedSubscription\:\:\$subscriber_type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Filament/Resources/FeedSubscriptionResource.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 2
+			path: packages/filament-social-graph/src/Filament/Resources/FeedSubscriptionResource.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: packages/filament-social-graph/src/Filament/Resources/FeedSubscriptionResource.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentSocialGraph\\Models\\Feed\:\:\$owner_type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Filament/Resources/FeedSubscriptionRuleResource.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Filament/Resources/FeedSubscriptionRuleResource.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$owner_type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Filament/Resources/FeedSubscriptionRuleResource.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: packages/filament-social-graph/src/Filament/Resources/FeedSubscriptionRuleResource.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentSocialGraph\\Models\\FeedSubscription\:\:\$feed_owner_type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Filament/Resources/FeedSubscriptionRuleResource/RelationManagers/FeedSubscriptionsRelationManager.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentSocialGraph\\Models\\FeedSubscription\:\:\$subscriber_type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Filament/Resources/FeedSubscriptionRuleResource/RelationManagers/FeedSubscriptionsRelationManager.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 2
+			path: packages/filament-social-graph/src/Filament/Resources/FeedSubscriptionRuleResource/RelationManagers/FeedSubscriptionsRelationManager.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>name" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 2
+			path: packages/filament-social-graph/src/Filament/Resources/FeedSubscriptionRuleResource/RelationManagers/FeedSubscriptionsRelationManager.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentSocialGraph\\Models\\FeedItem\:\:\$subject\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Http/Controllers/FeedController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$owner\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Http/Controllers/FeedController.php
+
+		-
+			message: '#^Parameter \#1 \$view of function view expects view\-string\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: packages/filament-social-graph/src/Livewire/FeedCreateForm.php
+
+		-
+			message: '#^Parameter \#1 \$view of function view expects view\-string\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: packages/filament-social-graph/src/Livewire/FeedEditForm.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentSocialGraph\\Models\\FeedItem\:\:\$subject\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Livewire/FeedItemCard.php
+
+		-
+			message: '#^Parameter \#1 \$view of function view expects view\-string\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: packages/filament-social-graph/src/Livewire/FeedItemCard.php
+
+		-
+			message: '#^Parameter \#1 \$view of function view expects view\-string\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: packages/filament-social-graph/src/Livewire/FeedList.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Foundation\\Auth\\User\:\:isSubscribedTo\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: packages/filament-social-graph/src/Livewire/SubscribeButton.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Foundation\\Auth\\User\:\:subscribeTo\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Livewire/SubscribeButton.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Foundation\\Auth\\User\:\:unsubscribeFrom\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Livewire/SubscribeButton.php
+
+		-
+			message: '#^Parameter \#1 \$view of function view expects view\-string\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: packages/filament-social-graph/src/Livewire/SubscribeButton.php
+
+		-
+			message: '#^Trait BeegoodIT\\FilamentSocialGraph\\Models\\Concerns\\HasSocialFeed is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: packages/filament-social-graph/src/Models/Concerns/HasSocialFeed.php
+
+		-
+			message: '#^Trait BeegoodIT\\FilamentSocialGraph\\Models\\Concerns\\HasSocialSubscriptions is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: packages/filament-social-graph/src/Models/Concerns/HasSocialSubscriptions.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$owner\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Models/FeedItem.php
+
+		-
+			message: '#^Class App\\Models\\Team not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Models/FeedItem.php
+
+		-
+			message: '#^Class App\\Models\\User not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Models/FeedItem.php
+
+		-
+			message: '#^Call to static method new\(\) on an unknown class BeegoodIT\\FilamentSocialGraph\\Models\\FeedSubscriptionFactory\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Models/FeedSubscription.php
+
+		-
+			message: '#^Class App\\Models\\Team not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Models/FeedSubscription.php
+
+		-
+			message: '#^Method BeegoodIT\\FilamentSocialGraph\\Models\\FeedSubscription\:\:newFactory\(\) has invalid return type BeegoodIT\\FilamentSocialGraph\\Models\\FeedSubscriptionFactory\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Models/FeedSubscription.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentSocialGraph\\Models\\FeedSubscriptionRule\:\:\$feed_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Models/FeedSubscriptionRule.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentSocialGraph\\Models\\FeedSubscriptionRule\:\:\$team_id\.$#'
+			identifier: property.notFound
+			count: 3
+			path: packages/filament-social-graph/src/Models/FeedSubscriptionRule.php
+
+		-
+			message: '#^Class App\\Models\\Team not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-social-graph/src/Models/FeedSubscriptionRule.php
+
+		-
+			message: '#^Method BeegoodIT\\FilamentSocialGraph\\Models\\FeedSubscriptionRule\:\:getFeedForSync\(\) should return BeegoodIT\\FilamentSocialGraph\\Models\\Feed\|null but returns Illuminate\\Database\\Eloquent\\Model\.$#'
+			identifier: return.type
+			count: 1
+			path: packages/filament-social-graph/src/Models/FeedSubscriptionRule.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentSocialLinks\\Models\\SocialPlatform\|Illuminate\\Database\\Eloquent\\Collection\<int, BeegoodIT\\FilamentSocialLinks\\Models\\SocialPlatform\>\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-links/src/Filament/Forms/Components/SocialLinksRepeater.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:socialLinks\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: packages/filament-social-links/src/Filament/RelationManagers/SocialLinksRelationManager.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentSocialLinks\\Models\\SocialLink\:\:\$url\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-links/src/Filament/Resources/SocialLinkResource.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$icon\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-links/src/Filament/Resources/SocialLinkResource.php
+
+		-
+			message: '#^Parameter \#1 \$model of static method Filament\\Forms\\Components\\MorphToSelect\\Type\:\:make\(\) expects class\-string\<Illuminate\\Database\\Eloquent\\Model\>, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: packages/filament-social-links/src/Filament/Resources/SocialLinkResource.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>icon" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: packages/filament-social-links/src/Filament/Resources/SocialLinkResource.php
+
+		-
+			message: '#^Parameter \#1 \$view of function view expects view\-string\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: packages/filament-social-links/src/Filament/Resources/SocialPlatformResource.php
+
+		-
+			message: '#^Trait BeegoodIT\\FilamentSocialLinks\\Models\\Concerns\\HasSocialLinks is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: packages/filament-social-links/src/Models/Concerns/HasSocialLinks.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentSocialLinks\\Models\\SocialLink\:\:\$handle\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-links/src/Models/SocialLink.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$base_url\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-social-links/src/Models/SocialLink.php
+
+		-
+			message: '#^Class App\\Models\\User not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-social-links/src/Models/SocialLink.php
+
+		-
+			message: '#^Class App\\Models\\User not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-social-links/src/Models/SocialPlatform.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentTenancyDomains\\Domain\:\:\$domain\.$#'
+			identifier: property.notFound
+			count: 4
+			path: packages/filament-tenancy-domains/src/Domain.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentTenancyDomains\\Domain\:\:\$is_primary\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-tenancy-domains/src/Domain.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentTenancyDomains\\Domain\:\:\$model_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-tenancy-domains/src/Domain.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentTenancyDomains\\Domain\:\:\$model_type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-tenancy-domains/src/Domain.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentTenancyDomains\\Domain\:\:\$type\.$#'
+			identifier: property.notFound
+			count: 3
+			path: packages/filament-tenancy-domains/src/Domain.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentTenancyDomains\\Domain\:\:\$verification_token\.$#'
+			identifier: property.notFound
+			count: 3
+			path: packages/filament-tenancy-domains/src/Domain.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentTenancyDomains\\Domain\:\:\$verified_at\.$#'
+			identifier: property.notFound
+			count: 2
+			path: packages/filament-tenancy-domains/src/Domain.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-tenancy-domains/src/Filament/Components/WebPresence.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:domains\(\)\.$#'
+			identifier: method.notFound
+			count: 8
+			path: packages/filament-tenancy-domains/src/Filament/Components/WebPresence.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>verification_token" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: packages/filament-tenancy-domains/src/Filament/Components/WebPresence.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentTenancyDomains\\Domain\:\:\$is_verified\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-tenancy-domains/src/Filament/RelationManagers/DomainsRelationManager.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentTenancyDomains\\Domain\:\:\$type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-tenancy-domains/src/Filament/RelationManagers/DomainsRelationManager.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>verification_token" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: packages/filament-tenancy-domains/src/Filament/RelationManagers/DomainsRelationManager.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentTenancyDomains\\Domain\:\:\$domain\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-tenancy-domains/src/Filament/Resources/DomainResource.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentTenancyDomains\\Domain\:\:\$is_verified\.$#'
+			identifier: property.notFound
+			count: 7
+			path: packages/filament-tenancy-domains/src/Filament/Resources/DomainResource.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentTenancyDomains\\Domain\:\:\$last_verification_error\.$#'
+			identifier: property.notFound
+			count: 3
+			path: packages/filament-tenancy-domains/src/Filament/Resources/DomainResource.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentTenancyDomains\\Domain\:\:\$type\.$#'
+			identifier: property.notFound
+			count: 2
+			path: packages/filament-tenancy-domains/src/Filament/Resources/DomainResource.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentTenancyDomains\\Domain\:\:\$verification_token\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-tenancy-domains/src/Filament/Resources/DomainResource.php
+
+		-
+			message: '#^Call to an undefined method Filament\\Contracts\\Plugin\:\:getDomainableModels\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: packages/filament-tenancy-domains/src/Filament/Resources/DomainResource.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>verification_token" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: packages/filament-tenancy-domains/src/Filament/Resources/DomainResource.php
+
+		-
+			message: '#^Cannot access property \$is_verified on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: packages/filament-tenancy-domains/src/Filament/Resources/DomainResource/Pages/EditDomain.php
+
+		-
+			message: '#^Cannot access property \$type on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: packages/filament-tenancy-domains/src/Filament/Resources/DomainResource/Pages/EditDomain.php
+
+		-
+			message: '#^Cannot call method verify\(\) on Illuminate\\Database\\Eloquent\\Model\|int\|string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: packages/filament-tenancy-domains/src/Filament/Resources/DomainResource/Pages/EditDomain.php
+
+		-
+			message: '#^Trait BeegoodIT\\FilamentTenancyDomains\\HasDomains is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: packages/filament-tenancy-domains/src/HasDomains.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:assignPlugin\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: packages/filament-tenancy-plugins/src/Console/AssignCommand.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentTenancyPlugins\\Models\\PluginAssignment\:\:\$plugin\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-tenancy-plugins/src/Console/ListCommand.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentTenancyPlugins\\Models\\PluginAssignment\:\:\$pluginable_id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: packages/filament-tenancy-plugins/src/Console/ListCommand.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentTenancyPlugins\\Models\\PluginAssignment\:\:\$pluginable_type\.$#'
+			identifier: property.notFound
+			count: 2
+			path: packages/filament-tenancy-plugins/src/Console/ListCommand.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:revokePlugin\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: packages/filament-tenancy-plugins/src/Console/RevokeCommand.php
+
+		-
+			message: '#^Trait BeegoodIT\\FilamentTenancyPlugins\\Models\\Concerns\\HasPlugins is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: packages/filament-tenancy-plugins/src/Models/Concerns/HasPlugins.php
+
+		-
+			message: '#^Method BeegoodIT\\FilamentTenancyRoles\\Enums\\TeamRole\:\:getColor\(\) never returns array\<string\> so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: packages/filament-tenancy-roles/src/Enums/TeamRole.php
+
+		-
+			message: '#^Method BeegoodIT\\FilamentTenancyRoles\\Enums\\TeamRole\:\:getColor\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: packages/filament-tenancy-roles/src/Enums/TeamRole.php
+
+		-
+			message: '#^Method BeegoodIT\\FilamentTenancyRoles\\Enums\\TeamRole\:\:getLabel\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: packages/filament-tenancy-roles/src/Enums/TeamRole.php
+
+		-
+			message: '#^Trait BeegoodIT\\FilamentTenancyRoles\\Models\\Concerns\\HasTenantRoles is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: packages/filament-tenancy-roles/src/Models/Concerns/HasTenantRoles.php
+
+		-
+			message: '#^Trait BeegoodIT\\FilamentTenancyRoles\\Models\\Concerns\\InteractsWithTenantRoles is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: packages/filament-tenancy-roles/src/Models/Concerns/InteractsWithTenantRoles.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentTenancyRoles\\Models\\Membership\:\:\$role\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-tenancy-roles/src/Models/Membership.php
+
+		-
+			message: '#^Class App\\Models\\Team not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-tenancy/src/Console/Commands/SeedDemoTeamCommand.php
+
+		-
+			message: '#^Class App\\Models\\User not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-tenancy/src/Console/Commands/SeedDemoTeamCommand.php
+
+		-
+			message: '#^Trait BeegoodIT\\FilamentTenancy\\Filament\\Concerns\\AppliesTeamTheme is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: packages/filament-tenancy/src/Filament/Concerns/AppliesTeamTheme.php
+
+		-
+			message: '#^Class App\\Models\\Team not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-tenancy/src/Filament/Pages/EditTeamProfile.php
+
+		-
+			message: '#^Parameter \$configuration of method BeegoodIT\\FilamentTenancy\\Filament\\Pages\\EditTeamProfile\:\:registerRoutes\(\) has invalid type Filament\\Pages\\PageConfiguration\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-tenancy/src/Filament/Pages/EditTeamProfile.php
+
+		-
+			message: '#^Class App\\Models\\Team not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-tenancy/src/Filament/Pages/RegisterTeam.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-tenancy/src/Filament/Schemas/BrandingSchema.php
+
+		-
+			message: '#^Trait BeegoodIT\\FilamentTenancy\\Models\\Concerns\\HasBranding is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: packages/filament-tenancy/src/Models/Concerns/HasBranding.php
+
+		-
+			message: '#^Trait BeegoodIT\\FilamentTenancy\\Models\\Concerns\\HasDescription is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: packages/filament-tenancy/src/Models/Concerns/HasDescription.php
+
+		-
+			message: '#^Trait BeegoodIT\\FilamentTenancy\\Models\\Concerns\\HasTimezone is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: packages/filament-tenancy/src/Models/Concerns/HasTimezone.php
+
+		-
+			message: '#^Property BeegoodIT\\FilamentTimeline\\Components\\TimelineWidget\:\:\$view \(view\-string\) does not accept default value of type string\.$#'
+			identifier: property.defaultValue
+			count: 1
+			path: packages/filament-timeline/src/Components/TimelineWidget.php
+
+		-
+			message: '#^Trait BeegoodIT\\FilamentTimeline\\Concerns\\HasTimeline is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: packages/filament-timeline/src/Concerns/HasTimeline.php
+
+		-
+			message: '#^Trait BeegoodIT\\FilamentUserAvatar\\Models\\Concerns\\HasAvatar is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: packages/filament-user-avatar/src/Models/Concerns/HasAvatar.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$avatar\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-user-avatar/src/Services/AvatarService.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-user-avatar/src/Services/AvatarService.php
+
+		-
+			message: '#^Offset 1 on array\{string, string\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: packages/filament-user-avatar/src/Services/AvatarService.php
+
+		-
+			message: '#^Strict comparison using \=\=\= between string and false will always evaluate to false\.$#'
+			identifier: identical.alwaysFalse
+			count: 1
+			path: packages/filament-user-avatar/src/Services/AvatarService.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentUserProfile\\Models\\EmailSignInCode\:\:\$attempts\.$#'
+			identifier: property.notFound
+			count: 2
+			path: packages/filament-user-profile/src/Auth/EmailSignInCode.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentUserProfile\\Models\\EmailSignInCode\:\:\$code_hash\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-user-profile/src/Auth/EmailSignInCode.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Contracts\\Auth\\Authenticatable\:\:\$email_verified_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-user-profile/src/Auth/EmailSignInCode.php
+
+		-
+			message: '#^Call to an undefined method Filament\\Schemas\\Components\\Component\:\:readOnly\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: packages/filament-user-profile/src/Filament/Auth/SignIn.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentUserProfile\\Filament\\Pages\\Appearance\:\:\$form\.$#'
+			identifier: property.notFound
+			count: 4
+			path: packages/filament-user-profile/src/Filament/Pages/Appearance.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: packages/filament-user-profile/src/Filament/Pages/Notifications.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: packages/filament-user-profile/src/Filament/Pages/Notifications.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentUserProfile\\Filament\\Pages\\Password\:\:\$form\.$#'
+			identifier: property.notFound
+			count: 3
+			path: packages/filament-user-profile/src/Filament/Pages/Password.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\FilamentUserProfile\\Filament\\Pages\\Profile\:\:\$form\.$#'
+			identifier: property.notFound
+			count: 2
+			path: packages/filament-user-profile/src/Filament/Pages/Profile.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Contracts\\Auth\\MustVerifyEmail&Illuminate\\Foundation\\Auth\\User\:\:\$email_verified_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-user-profile/src/Filament/Pages/Profile.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Foundation\\Auth\\User\:\:\$avatar\.$#'
+			identifier: property.notFound
+			count: 3
+			path: packages/filament-user-profile/src/Filament/Pages/Profile.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Foundation\\Auth\\User\:\:\$email\.$#'
+			identifier: property.notFound
+			count: 4
+			path: packages/filament-user-profile/src/Filament/Pages/Profile.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Foundation\\Auth\\User\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 2
+			path: packages/filament-user-profile/src/Filament/Pages/Profile.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Foundation\\Auth\\User\:\:\$password\.$#'
+			identifier: property.notFound
+			count: 2
+			path: packages/filament-user-profile/src/Filament/Pages/Profile.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: packages/filament-user-profile/src/Filament/Pages/Profile.php
+
+		-
+			message: '#^Parameter \#1 \$rules of method BeegoodIT\\FilamentUserProfile\\Filament\\Pages\\Profile\:\:validate\(\) expects array\<string, array\<mixed\>\>\|null, array\<string, string\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: packages/filament-user-profile/src/Filament/Pages/Profile.php
+
+		-
+			message: '#^Parameter \#1 \$view of static method Filament\\Schemas\\Components\\View\:\:make\(\) expects view\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: packages/filament-user-profile/src/Filament/Pages/Profile.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: packages/filament-user-profile/src/Filament/Pages/Profile.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Foundation\\Auth\\User\:\:\$two_factor_confirmed_at\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Foundation\\Auth\\User\:\:\$two_factor_recovery_codes\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Foundation\\Auth\\User\:\:\$two_factor_secret\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
+
+		-
+			message: '#^Call to static method confirmsTwoFactorAuthentication\(\) on an unknown class Laravel\\Fortify\\Fortify\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
+
+		-
+			message: '#^Call to static method enabled\(\) on an unknown class Laravel\\Fortify\\Features\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
+
+		-
+			message: '#^Call to static method optionEnabled\(\) on an unknown class Laravel\\Fortify\\Features\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
+
+		-
+			message: '#^Call to static method twoFactorAuthentication\(\) on an unknown class Laravel\\Fortify\\Features\.$#'
+			identifier: class.notFound
+			count: 2
+			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
+
+		-
+			message: '#^Invoking callable on an unknown class Laravel\\Fortify\\Actions\\ConfirmTwoFactorAuthentication\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
+
+		-
+			message: '#^Invoking callable on an unknown class Laravel\\Fortify\\Actions\\DisableTwoFactorAuthentication\.$#'
+			identifier: class.notFound
+			count: 2
+			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
+
+		-
+			message: '#^Invoking callable on an unknown class Laravel\\Fortify\\Actions\\EnableTwoFactorAuthentication\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
+
+		-
+			message: '#^Invoking callable on an unknown class Laravel\\Fortify\\Actions\\GenerateNewRecoveryCodes\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
+
+		-
+			message: '#^Parameter \$confirmTwoFactorAuthentication of method BeegoodIT\\FilamentUserProfile\\Filament\\Pages\\TwoFactor\:\:confirmTwoFactor\(\) has invalid type Laravel\\Fortify\\Actions\\ConfirmTwoFactorAuthentication\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
+
+		-
+			message: '#^Parameter \$disableTwoFactorAuthentication of method BeegoodIT\\FilamentUserProfile\\Filament\\Pages\\TwoFactor\:\:disable\(\) has invalid type Laravel\\Fortify\\Actions\\DisableTwoFactorAuthentication\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
+
+		-
+			message: '#^Parameter \$disableTwoFactorAuthentication of method BeegoodIT\\FilamentUserProfile\\Filament\\Pages\\TwoFactor\:\:mount\(\) has invalid type Laravel\\Fortify\\Actions\\DisableTwoFactorAuthentication\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
+
+		-
+			message: '#^Parameter \$enableTwoFactorAuthentication of method BeegoodIT\\FilamentUserProfile\\Filament\\Pages\\TwoFactor\:\:enable\(\) has invalid type Laravel\\Fortify\\Actions\\EnableTwoFactorAuthentication\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
+
+		-
+			message: '#^Parameter \$generateNewRecoveryCodes of method BeegoodIT\\FilamentUserProfile\\Filament\\Pages\\TwoFactor\:\:regenerateRecoveryCodes\(\) has invalid type Laravel\\Fortify\\Actions\\GenerateNewRecoveryCodes\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Foundation\\Auth\\User\:\:\$team\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/filament-user-profile/src/Filament/UserProfilePanelProvider.php
+
+		-
+			message: '#^Call to method providers\(\) on an unknown class DutchCodingCompany\\FilamentSocialite\\FilamentSocialitePlugin\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-user-profile/src/Filament/UserProfilePanelProvider.php
+
+		-
+			message: '#^Call to static method enabled\(\) on an unknown class Laravel\\Fortify\\Features\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-user-profile/src/Filament/UserProfilePanelProvider.php
+
+		-
+			message: '#^Call to static method make\(\) on an unknown class DutchCodingCompany\\FilamentSocialite\\Provider\.$#'
+			identifier: class.notFound
+			count: 2
+			path: packages/filament-user-profile/src/Filament/UserProfilePanelProvider.php
+
+		-
+			message: '#^Call to static method twoFactorAuthentication\(\) on an unknown class Laravel\\Fortify\\Features\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-user-profile/src/Filament/UserProfilePanelProvider.php
+
+		-
+			message: '#^Parameter \#1 \$view of function view expects view\-string\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: packages/filament-user-profile/src/Filament/UserProfilePanelProvider.php
+
+		-
+			message: '#^Call to static method enabled\(\) on an unknown class Laravel\\Fortify\\Features\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-user-profile/src/FilamentUserProfileServiceProvider.php
+
+		-
+			message: '#^Call to static method twoFactorAuthentication\(\) on an unknown class Laravel\\Fortify\\Features\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-user-profile/src/FilamentUserProfileServiceProvider.php
+
+		-
+			message: '#^Class DutchCodingCompany\\FilamentSocialite\\Events\\Login not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-user-profile/src/FilamentUserProfileServiceProvider.php
+
+		-
+			message: '#^Class DutchCodingCompany\\FilamentSocialite\\Events\\SocialiteUserConnected not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/filament-user-profile/src/FilamentUserProfileServiceProvider.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: packages/filament-user-profile/src/Http/Middleware/HandleOAuthAccountDeletion.php
+
+		-
+			message: '#^Parameter \#1 \$view of function view expects view\-string\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: packages/filament-user-profile/src/View/Components/AppearanceToggle.php
+
+		-
+			message: '#^Match arm comparison between ''marketing'' and ''marketing'' is always true\.$#'
+			identifier: match.alwaysTrue
+			count: 1
+			path: packages/laravel-cookie-consent/src/Consent.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\LaravelFeedback\\Livewire\\FeedbackButton\:\:\$form\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/laravel-feedback/src/Livewire/FeedbackButton.php
+
+		-
+			message: '#^Parameter \#1 \$view of function view expects view\-string\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: packages/laravel-feedback/src/Livewire/FeedbackButton.php
+
+		-
+			message: '#^Parameter \#1 \$view of function view expects view\-string\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: packages/laravel-feedback/src/Livewire/FeedbackModal.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\LaravelFeedback\\Models\\FeedbackItem\:\:\$ip_address\.$#'
+			identifier: property.notFound
+			count: 1
+			path: packages/laravel-feedback/src/Models/FeedbackItem.php
+
+		-
+			message: '#^Access to an undefined property BeegoodIT\\LaravelFeedback\\Models\\FeedbackItem\:\:\$user_agent\.$#'
+			identifier: property.notFound
+			count: 3
+			path: packages/laravel-feedback/src/Models/FeedbackItem.php
+
+		-
+			message: '#^Class App\\Models\\User not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/laravel-feedback/src/Models/FeedbackItem.php
+
+		-
+			message: '#^Offset 1 on array\{non\-falsy\-string, non\-empty\-string\} on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: packages/laravel-feedback/src/Models/FeedbackItem.php
+
+		-
+			message: '#^PHPDoc type array\<int, string\> of property BeegoodIT\\LaravelFeedback\\Models\\FeedbackItem\:\:\$fillable is not covariant with PHPDoc type list\<string\> of overridden property Illuminate\\Database\\Eloquent\\Model\:\:\$fillable\.$#'
+			identifier: property.phpDocType
+			count: 1
+			path: packages/laravel-feedback/src/Models/FeedbackItem.php
+
+		-
+			message: '#^Called ''env'' outside of the config directory which returns null when the config is cached, use ''config''\.$#'
+			identifier: larastan.noEnvCallsOutsideOfConfig
+			count: 1
+			path: packages/laravel-feedback/src/config/feedback.php
+
+		-
+			message: '#^Class App\\Models\\User not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: packages/laravel-feedback/src/config/feedback.php
+
+		-
+			message: '#^Trait BeegoodIT\\LaravelFileStorage\\Models\\Concerns\\HasStoredFiles is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: packages/laravel-file-storage/src/Models/Concerns/HasStoredFiles.php
+
+		-
+			message: '#^Trait BeegoodIT\\LaravelPublicResources\\HasPublicId is used zero times and is not analysed\.$#'
+			identifier: trait.unused
+			count: 1
+			path: packages/laravel-public-resources/src/HasPublicId.php
