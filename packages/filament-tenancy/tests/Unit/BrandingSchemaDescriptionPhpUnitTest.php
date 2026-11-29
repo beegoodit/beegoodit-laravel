@@ -19,13 +19,12 @@ class BrandingSchemaDescriptionPhpUnitTest extends TestCase
         ]);
     }
 
-    public function test_description_migration_stub_adds_json_column(): void
+    public function test_create_teams_template_includes_the_description_column(): void
     {
-        $stub = file_get_contents(__DIR__.'/../../database/migrations/add_team_description.php.stub');
+        $stub = file_get_contents(__DIR__.'/../../database/migrations/create_teams_table.php.stub');
 
         $this->assertNotFalse($stub);
-        $this->assertStringContainsString("jsonb('description')", $stub);
-        $this->assertStringContainsString('nullable()', $stub);
+        $this->assertStringContainsString("jsonb('description')->nullable()", $stub);
     }
 
     public function test_base_schema_orders_team_description_then_branding(): void

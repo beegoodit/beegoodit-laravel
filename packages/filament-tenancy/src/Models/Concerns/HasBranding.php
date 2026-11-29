@@ -7,6 +7,7 @@ use Filament\Support\Colors\Color;
 
 trait HasBranding
 {
+    use HasDescription;
     use HasStoredFiles;
 
     /**
