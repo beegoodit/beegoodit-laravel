@@ -6,8 +6,20 @@ use Illuminate\Support\ServiceProvider;
 
 class FilamentTenancyServiceProvider extends ServiceProvider
 {
+    public function register(): void
+    {
+        $this->mergeConfigFrom(__DIR__.'/../config/filament-tenancy.php', 'filament-tenancy');
+    }
+
     public function boot(): void
     {
+        // Additive migrations run with the app's own; table-creating ones are published below.
+        $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
+
+        $this->publishes([
+            __DIR__.'/../config/filament-tenancy.php' => config_path('filament-tenancy.php'),
+        ], 'tenancy-config');
+
         // Load translations
         $this->loadTranslationsFrom(__DIR__.'/../resources/lang', 'filament-tenancy');
 
@@ -18,13 +30,12 @@ class FilamentTenancyServiceProvider extends ServiceProvider
             ]);
         }
 
-        // Publish migrations (order: create_teams → create_team_user → add_team_branding → add_team_description)
+        // Publish migrations (order: create_teams → create_team_user → add_team_branding)
         $t = time();
         $this->publishes([
             __DIR__.'/../database/migrations/create_teams_table.php.stub' => database_path('migrations/'.date('Y_m_d_His', $t).'_create_teams_table.php'),
             __DIR__.'/../database/migrations/create_team_user_table.php.stub' => database_path('migrations/'.date('Y_m_d_His', $t + 1).'_create_team_user_table.php'),
             __DIR__.'/../database/migrations/add_team_branding.php.stub' => database_path('migrations/'.date('Y_m_d_His', $t + 2).'_add_team_branding.php'),
-            __DIR__.'/../database/migrations/add_team_description.php.stub' => database_path('migrations/'.date('Y_m_d_His', $t + 3).'_add_team_description.php'),
         ], 'tenancy-migrations');
     }
 }

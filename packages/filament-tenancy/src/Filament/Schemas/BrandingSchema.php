@@ -3,6 +3,7 @@
 namespace BeegoodIT\FilamentTenancy\Filament\Schemas;
 
 use BeegoodIT\FilamentI18n\Facades\FilamentI18n;
+use BeegoodIT\FilamentTenancy\Support\TeamTable;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\ColorPicker;
 use Filament\Forms\Components\FileUpload;
@@ -122,10 +123,12 @@ class BrandingSchema
      */
     public static function getBaseSchema(string $teamModelClass): array
     {
-        return [
+        // No description section while the app's teams table lacks the column
+        // (package updated, migration not run yet): the field could not be saved.
+        return array_values(array_filter([
             self::getIdentitySection($teamModelClass),
-            self::getDescriptionSection(),
+            TeamTable::hasColumn($teamModelClass, 'description') ? self::getDescriptionSection() : null,
             self::getBrandingSection(),
-        ];
+        ]));
     }
 }

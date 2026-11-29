@@ -16,6 +16,8 @@ use Illuminate\Support\HtmlString;
 
 class FilamentAiPlugin implements Plugin
 {
+    protected bool $hasRemoteMcp = true;
+
     public function getId(): string
     {
         return 'filament-ai';
@@ -44,6 +46,35 @@ class FilamentAiPlugin implements Plugin
     public function boot(Panel $panel): void
     {
         //
+    }
+
+    /**
+     * Whether Settings on this panel offers remote MCP (tab and token issuing).
+     */
+    public function remoteMcp(bool $condition = true): static
+    {
+        $this->hasRemoteMcp = $condition;
+
+        return $this;
+    }
+
+    public function hasRemoteMcp(): bool
+    {
+        return $this->hasRemoteMcp;
+    }
+
+    /**
+     * The AI plugin on the current panel, whatever id a host subclass gives it.
+     */
+    public static function current(): ?self
+    {
+        foreach (filament()->getCurrentPanel()?->getPlugins() ?? [] as $plugin) {
+            if ($plugin instanceof self) {
+                return $plugin;
+            }
+        }
+
+        return null;
     }
 
     public static function make(): static
