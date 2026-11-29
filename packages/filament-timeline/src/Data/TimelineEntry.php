@@ -10,6 +10,7 @@ final class TimelineEntry
 {
     /**
      * @param  array<string, mixed>  $metadata
+     * @param  list<TimelineTag>  $tags
      */
     public function __construct(
         public string $title,
@@ -19,12 +20,14 @@ final class TimelineEntry
         public ?Carbon $occurredAt = null,
         public ?string $url = null,
         public array $metadata = [],
+        public array $tags = [],
     ) {
         // We allow null occurredAt for milestones without a specific date
     }
 
     /**
      * @param  array<string, mixed>  $metadata
+     * @param  list<TimelineTag>  $tags
      */
     public static function make(
         string $title,
@@ -34,7 +37,8 @@ final class TimelineEntry
         ?Carbon $occurredAt = null,
         ?string $url = null,
         array $metadata = [],
+        array $tags = [],
     ): self {
-        return new self($title, $description, $icon, $color, $occurredAt, $url, $metadata);
+        return new self($title, $description, $icon, $color, $occurredAt, $url, $metadata, $tags);
     }
 }
