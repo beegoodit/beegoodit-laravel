@@ -8,6 +8,12 @@
     <testsuites>
         <testsuite name="All Packages">
             <directory>packages/*/tests</directory>
+            <!-- Packages that are not in the root composer autoload: run their tests from inside the package. -->
+            <exclude>packages/datetime-picker/tests</exclude>
+            <exclude>packages/filament-ai/tests</exclude>
+            <exclude>packages/filament-streaks/tests</exclude>
+            <!-- Needs spatie/laravel-data, which the root does not install: run its tests from inside the package. -->
+            <exclude>packages/laravel-pdf-renderer/tests</exclude>
         </testsuite>
     </testsuites>
     <source>
