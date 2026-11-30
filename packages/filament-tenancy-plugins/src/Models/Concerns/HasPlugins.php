@@ -9,7 +9,6 @@ use BeegoodIT\FilamentTenancyPlugins\Events\PluginRevoked;
 use BeegoodIT\FilamentTenancyPlugins\Models\PluginAssignment;
 use BeegoodIT\FilamentTenancyPlugins\Tenant;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
-use Illuminate\Database\UniqueConstraintViolationException;
 use InvalidArgumentException;
 
 trait HasPlugins
@@ -30,11 +29,13 @@ trait HasPlugins
             throw new InvalidArgumentException("Plugin [{$id}] is not registered.");
         }
 
-        try {
-            $this->pluginAssignments()->create([
-                'plugin' => $id,
-            ]);
-        } catch (UniqueConstraintViolationException) {
+        // createOrFirst() runs the insert in a savepoint inside a transaction: a
+        // caught duplicate would otherwise abort the surrounding PostgreSQL transaction.
+        $assignment = $this->pluginAssignments()->createOrFirst([
+            'plugin' => $id,
+        ]);
+
+        if (! $assignment->wasRecentlyCreated) {
             return false;
         }
 
