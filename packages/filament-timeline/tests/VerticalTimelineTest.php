@@ -4,6 +4,7 @@ use BeegoodIT\FilamentTimeline\Components\TimelineWidget;
 use BeegoodIT\FilamentTimeline\Data\TimelineEntry;
 use BeegoodIT\FilamentTimeline\Data\TimelineTag;
 use BeegoodIT\FilamentTimeline\Tests\TestCase;
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Livewire\Livewire;
@@ -123,4 +124,43 @@ it('shows the tags of an entry', function (): void {
         ->html();
 
     expect(substr_count($html, 'data-timeline-tag'))->toBe(3);
+});
+
+it('uses a heading of the host and renders nothing while it is empty', function (): void {
+    Livewire::test(FakeTimelineWidget::class, ['heading' => 'Timeline', 'hiddenWhenEmpty' => true])
+        ->assertSee('Timeline')
+        ->assertDontSee('History')
+        ->assertSee('Invoice paid');
+
+    FakeTimelineWidget::$fakeEntries = [];
+
+    Livewire::test(FakeTimelineWidget::class, ['heading' => 'Timeline', 'hiddenWhenEmpty' => true])
+        ->assertDontSee('Timeline')
+        ->assertDontSee('No history items found.');
+
+    Livewire::test(FakeTimelineWidget::class)
+        ->assertSee('History')
+        ->assertSee('No history items found.');
+});
+
+it('loads its entries again on an event the host names', function (): void {
+    FakeTimelineWidget::$fakeEntries = [];
+
+    $timeline = Livewire::test(FakeTimelineWidget::class, ['hiddenWhenEmpty' => true, 'refreshOn' => ['records-changed']])
+        ->assertDontSee('Invoice paid');
+
+    FakeTimelineWidget::$fakeEntries = [
+        new TimelineEntry(title: 'Invoice paid', occurredAt: Carbon::parse('2026-11-26 09:12')),
+    ];
+
+    $timeline->dispatch('records-changed')->assertSee('Invoice paid');
+});
+
+it('takes immutable dates', function (): void {
+    FakeTimelineWidget::$fakeEntries = [
+        new TimelineEntry(title: 'Immutable', occurredAt: CarbonImmutable::parse('2026-11-26 09:12')),
+    ];
+
+    Livewire::test(FakeTimelineWidget::class, ['grouping' => 'day'])
+        ->assertSeeInOrder(['Thursday, 26 November 2026', 'Immutable', '09:12']);
 });

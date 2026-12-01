@@ -2,7 +2,7 @@
     @include('filament-timeline::partials.styles')
     <x-filament::section class="min-w-0 overflow-hidden">
         <x-slot name="heading">
-            {{ __('filament-timeline::messages.History') }}
+            {{ $frameHeading }}
         </x-slot>
         @if ($showsOrderToggle)
             <x-slot name="afterHeader">

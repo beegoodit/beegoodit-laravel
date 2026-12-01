@@ -80,6 +80,9 @@ TimelineWidget::make([
     'sortable' => true,        // newest first / oldest first switch
     'defaultOrder' => 'desc',  // 'desc' (newest first) or 'asc'
     'framed' => false,         // no section, heading or refresh button around the timeline
+    'heading' => 'Timeline',   // replaces the frame's "History"
+    'hiddenWhenEmpty' => true, // render nothing while there are no entries
+    'refreshOn' => ['records-changed'], // Livewire events that reload the entries
 ]),
 ```
 

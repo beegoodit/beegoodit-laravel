@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace BeegoodIT\FilamentTimeline\Data;
 
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 final class TimelineEntry
 {
@@ -17,7 +17,7 @@ final class TimelineEntry
         public ?string $description = null,
         public ?string $icon = null,
         public ?string $color = null,
-        public ?Carbon $occurredAt = null,
+        public ?CarbonInterface $occurredAt = null,
         public ?string $url = null,
         public array $metadata = [],
         public array $tags = [],
@@ -34,7 +34,7 @@ final class TimelineEntry
         ?string $description = null,
         ?string $icon = null,
         ?string $color = null,
-        ?Carbon $occurredAt = null,
+        ?CarbonInterface $occurredAt = null,
         ?string $url = null,
         array $metadata = [],
         array $tags = [],

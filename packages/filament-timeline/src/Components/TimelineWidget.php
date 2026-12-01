@@ -4,10 +4,10 @@ namespace BeegoodIT\FilamentTimeline\Components;
 
 use BeegoodIT\FilamentTimeline\Data\TimelineEntry;
 use BeegoodIT\FilamentTimeline\Services\TimelineAggregator;
+use Carbon\CarbonInterface;
 use Filament\Widgets\Widget;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Livewire\Attributes\On;
 
@@ -52,6 +52,23 @@ class TimelineWidget extends Widget
     public bool $framed = true;
 
     /**
+     * Replaces the frame's heading; null keeps the package's own ("History").
+     */
+    public ?string $heading = null;
+
+    /**
+     * True renders nothing at all while there are no entries.
+     */
+    public bool $hiddenWhenEmpty = false;
+
+    /**
+     * Names of Livewire events that make the timeline load its entries again.
+     *
+     * @var list<string>
+     */
+    public array $refreshOn = [];
+
+    /**
      * The viewer's choice during this request cycle; the session keeps it between subjects.
      */
     public ?string $order = null;
@@ -62,6 +79,7 @@ class TimelineWidget extends Widget
     protected function getViewData(): array
     {
         return [
+            'frameHeading' => $this->heading ?? __('filament-timeline::messages.History'),
             'entries' => $this->getEntries(),
             'order' => $this->getOrder(),
             'showsOrderToggle' => $this->sortable && $this->direction !== 'horizontal',
@@ -92,7 +110,7 @@ class TimelineWidget extends Widget
         /** @var Collection<int, TimelineEntry> $entries */
         $entries = $this->getEntries();
 
-        return $entries->groupBy(fn ($entry) => $entry->occurredAt instanceof Carbon
+        return $entries->groupBy(fn ($entry) => $entry->occurredAt instanceof CarbonInterface
             ? (string) $entry->occurredAt->year
             : __('filament-timeline::messages.origin'));
     }
@@ -105,7 +123,7 @@ class TimelineWidget extends Widget
     public function getDayGroups(): Collection
     {
         [$dated, $undated] = $this->getEntries()
-            ->partition(fn (TimelineEntry $entry): bool => $entry->occurredAt instanceof Carbon);
+            ->partition(fn (TimelineEntry $entry): bool => $entry->occurredAt instanceof CarbonInterface);
 
         $groups = $dated
             ->groupBy(fn (TimelineEntry $entry): string => $entry->occurredAt->toDateString())
@@ -151,10 +169,27 @@ class TimelineWidget extends Widget
 
     public function render(): View
     {
-        return view(
-            $this->framed ? $this->view : 'filament-timeline::livewire.timeline-widget-unframed',
-            $this->getViewData(),
-        );
+        /** @var view-string $view */
+        $view = $this->viewName();
+
+        return view($view, $this->getViewData());
+    }
+
+    protected function viewName(): string
+    {
+        if ($this->hiddenWhenEmpty && $this->resolveEntries()->isEmpty()) {
+            return 'filament-timeline::livewire.timeline-widget-empty';
+        }
+
+        return $this->framed ? $this->view : 'filament-timeline::livewire.timeline-widget-unframed';
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    protected function getListeners(): array
+    {
+        return array_fill_keys($this->refreshOn, '$refresh');
     }
 
     #[On('timeline-refresh')]
