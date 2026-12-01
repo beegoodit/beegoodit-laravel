@@ -59,9 +59,9 @@ return [
             'api_key_help' => 'Stored encrypted. Leave blank to keep the current key.',
             'api_key_saved' => 'A key is already saved. Enter a new value only to replace it.',
             'model' => 'Model',
-            'enabled' => 'Enable AI for this tenant',
+            'enabled' => 'Enable AI',
             'custom_instructions' => 'Custom instructions',
-            'custom_instructions_help' => 'Always included in the system prompt for this tenant (not chat memory).',
+            'custom_instructions_help' => 'Always included in the system prompt (not chat memory).',
             'tabs' => [
                 'connection' => 'Connection',
                 'context' => 'Context',

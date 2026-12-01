@@ -59,9 +59,9 @@ return [
             'api_key_help' => 'Verschlüsselt gespeichert. Leer lassen, um den vorhandenen Schlüssel zu behalten.',
             'api_key_saved' => 'Ein Schlüssel ist bereits gespeichert. Nur bei Austausch neu eingeben.',
             'model' => 'Modell',
-            'enabled' => 'KI für diesen Tenant aktivieren',
+            'enabled' => 'KI aktivieren',
             'custom_instructions' => 'Eigene Anweisungen',
-            'custom_instructions_help' => 'Werden immer in den System-Prompt dieses Tenant übernommen (kein Chat-Gedächtnis).',
+            'custom_instructions_help' => 'Werden immer in den System-Prompt übernommen (kein Chat-Gedächtnis).',
             'tabs' => [
                 'connection' => 'Verbindung',
                 'context' => 'Kontext',
