@@ -37,7 +37,7 @@ class TimelineWidget extends Widget
     public string $grouping = self::GroupingNone;
 
     /**
-     * Vertical layout only: shows a newest first / oldest first switch.
+     * Vertical layout only: shows a button that flips between newest first and oldest first.
      */
     public bool $sortable = false;
 
@@ -81,7 +81,7 @@ class TimelineWidget extends Widget
         return [
             'frameHeading' => $this->heading ?? __('filament-timeline::messages.History'),
             'entries' => $this->getEntries(),
-            'order' => $this->getOrder(),
+            'currentOrder' => $this->getOrder(),
             'showsOrderToggle' => $this->sortable && $this->direction !== 'horizontal',
         ];
     }
@@ -165,6 +165,11 @@ class TimelineWidget extends Widget
         $this->order = $order;
 
         session()->put(self::OrderSessionKey, $order);
+    }
+
+    public function toggleOrder(): void
+    {
+        $this->setOrder($this->getOrder() === self::OrderOldestFirst ? self::OrderNewestFirst : self::OrderOldestFirst);
     }
 
     public function render(): View

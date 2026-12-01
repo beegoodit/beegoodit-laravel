@@ -11,6 +11,7 @@ final class TimelineEntry
     /**
      * @param  array<string, mixed>  $metadata
      * @param  list<TimelineTag>  $tags
+     * @param  bool  $hasTime  false when the date carries no time of day; the clock then shows --:--
      */
     public function __construct(
         public string $title,
@@ -21,6 +22,7 @@ final class TimelineEntry
         public ?string $url = null,
         public array $metadata = [],
         public array $tags = [],
+        public bool $hasTime = true,
     ) {
         // We allow null occurredAt for milestones without a specific date
     }
@@ -38,7 +40,8 @@ final class TimelineEntry
         ?string $url = null,
         array $metadata = [],
         array $tags = [],
+        bool $hasTime = true,
     ): self {
-        return new self($title, $description, $icon, $color, $occurredAt, $url, $metadata, $tags);
+        return new self($title, $description, $icon, $color, $occurredAt, $url, $metadata, $tags, $hasTime);
     }
 }

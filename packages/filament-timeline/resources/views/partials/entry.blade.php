@@ -27,8 +27,8 @@
                 @endif
             </h4>
             @if($entry->occurredAt)
-                <time class="text-xs text-gray-500 whitespace-nowrap" title="{{ $entry->occurredAt->toDateTimeString() }}">
-                    {{ $showsClockTime ? $entry->occurredAt->format('H:i') : $entry->occurredAt->diffForHumans() }}
+                <time class="text-xs text-gray-500 whitespace-nowrap" title="{{ $entry->hasTime ? $entry->occurredAt->toDateTimeString() : $entry->occurredAt->toDateString() }}">
+                    {{ $showsClockTime ? ($entry->hasTime ? $entry->occurredAt->format('H:i') : '--:--') : $entry->occurredAt->diffForHumans() }}
                 </time>
             @endif
         </div>

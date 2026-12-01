@@ -104,7 +104,7 @@ it('renders without its frame', function (): void {
     Livewire::test(FakeTimelineWidget::class, ['framed' => false, 'sortable' => true])
         ->assertDontSee('History')
         ->assertDontSeeHtml('wire:click="refresh"')
-        ->assertSee('Oldest first')
+        ->assertSeeHtml('data-timeline-order="desc"')
         ->assertSee('Invoice paid');
 });
 
@@ -163,4 +163,33 @@ it('takes immutable dates', function (): void {
 
     Livewire::test(FakeTimelineWidget::class, ['grouping' => 'day'])
         ->assertSeeInOrder(['Thursday, 26 November 2026', 'Immutable', '09:12']);
+});
+
+it('shows the order in use on its button and flips it', function (): void {
+    Livewire::test(FakeTimelineWidget::class, ['sortable' => true])
+        ->assertSeeHtml('data-timeline-order="desc"')
+        ->assertSee('Newest first')
+        ->assertDontSee('Oldest first')
+        ->call('toggleOrder')
+        ->assertSeeHtml('data-timeline-order="asc"')
+        ->assertSee('Oldest first')
+        ->assertSeeInOrder(['Quote received', 'Invoice paid'])
+        ->call('toggleOrder')
+        ->assertSeeHtml('data-timeline-order="desc"');
+});
+
+it('starts in the default order the host sets', function (): void {
+    Livewire::test(FakeTimelineWidget::class, ['sortable' => true, 'defaultOrder' => 'asc'])
+        ->assertSeeHtml('data-timeline-order="asc"');
+});
+
+it('shows no clock for an entry whose date has no time of day', function (): void {
+    FakeTimelineWidget::$fakeEntries = [
+        new TimelineEntry(title: 'Booking', occurredAt: Carbon::parse('2026-11-24 00:00'), hasTime: false),
+        new TimelineEntry(title: 'Mail', occurredAt: Carbon::parse('2026-11-24 09:30')),
+    ];
+
+    Livewire::test(FakeTimelineWidget::class, ['grouping' => 'day'])
+        ->assertSeeInOrder(['Mail', '09:30', 'Booking', '--:--'])
+        ->assertDontSee('00:00');
 });

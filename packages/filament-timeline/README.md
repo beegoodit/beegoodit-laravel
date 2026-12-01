@@ -77,7 +77,7 @@ All of these are off by default; a widget configured without them renders as bef
 TimelineWidget::make([
     'subject' => $this->record,
     'grouping' => 'day',       // entries under day headings, clock time on the card
-    'sortable' => true,        // newest first / oldest first switch
+    'sortable' => true,        // a button that flips newest first / oldest first
     'defaultOrder' => 'desc',  // 'desc' (newest first) or 'asc'
     'framed' => false,         // no section, heading or refresh button around the timeline
     'heading' => 'Timeline',   // replaces the frame's "History"
@@ -85,6 +85,8 @@ TimelineWidget::make([
     'refreshOn' => ['records-changed'], // Livewire events that reload the entries
 ]),
 ```
+
+An entry made with `hasTime: false` shows `--:--` in place of a clock time, for dates that carry no time of day.
 
 The viewer's order is kept in the session, so it carries over from one subject to the next. Entries without a date form a last group.
 
