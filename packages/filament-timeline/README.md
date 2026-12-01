@@ -69,6 +69,39 @@ protected function getFooterWidgets(): array
 }
 ```
 
+### 3. Options for the vertical layout
+
+All of these are off by default; a widget configured without them renders as before.
+
+```php
+TimelineWidget::make([
+    'subject' => $this->record,
+    'grouping' => 'day',       // entries under day headings, clock time on the card
+    'sortable' => true,        // newest first / oldest first switch
+    'defaultOrder' => 'desc',  // 'desc' (newest first) or 'asc'
+    'framed' => false,         // no section, heading or refresh button around the timeline
+]),
+```
+
+The viewer's order is kept in the session, so it carries over from one subject to the next. Entries without a date form a last group.
+
+### 4. Tags
+
+An entry can carry any number of tags, shown as small badges on the vertical card. The colour is any CSS colour and is optional.
+
+```php
+use BeegoodIT\FilamentTimeline\Data\TimelineTag;
+
+TimelineEntry::make(
+    title: 'Invoice 2026-114',
+    occurredAt: $document->created_at,
+    tags: [
+        TimelineTag::make('Paperless', '#b45309'),
+        TimelineTag::make('Household'),
+    ],
+);
+```
+
 ## Testing
 
 The package includes a Pest-based test suite.
@@ -80,7 +113,7 @@ vendor/bin/pest
 ## Standards
 - **PHP**: 8.4+
 - **Laravel**: 12.0+
-- **Filament**: 4.0+
-- **Livewire**: 3.0+
+- **Filament**: 4.x or 5.x
+- **Livewire**: 3.x or 4.x
 - **Code Style**: PSR-12 (via Pint/Rector)
 - **Static Analysis**: PHPStan Level Max
