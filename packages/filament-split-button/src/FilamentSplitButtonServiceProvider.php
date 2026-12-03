@@ -19,9 +19,11 @@ class FilamentSplitButtonServiceProvider extends ServiceProvider
 
         // Path-repo packages keep a stable Composer version (e.g. dev-branch),
         // so Filament's ?v= query never changes when CSS is edited. Bust with mtime.
+        // A closure, so asset() runs when the page renders: in boot() the request has
+        // not passed TrustProxies yet, and behind a TLS proxy the URL would be http://.
         FilamentAsset::register([
             Css::make('split-button', $cssPath)
-                ->html(new HtmlString(sprintf(
+                ->html(fn (): HtmlString => new HtmlString(sprintf(
                     '<link href="%s?v=%s" rel="stylesheet" data-navigate-track />',
                     asset('css/beegoodit/filament-split-button/split-button.css'),
                     (string) filemtime($cssPath),
