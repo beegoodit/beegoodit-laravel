@@ -2,20 +2,31 @@
 
 namespace BeegoodIT\FilamentUserProfile\Filament\Pages;
 
+use BeegoodIT\FilamentUserProfile\Contracts\DeletesUserAccount;
+use BeegoodIT\FilamentUserProfile\Support\DeleteUserModel;
+use Filament\Auth\Notifications\NoticeOfEmailChangeRequest;
+use Filament\Auth\Notifications\VerifyEmailChange;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Models\Contracts\HasAvatar;
+use Filament\Notifications\Notification as FilamentNotification;
 use Filament\Pages\Page;
 use Filament\Panel;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\View;
 use Filament\Schemas\Schema;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Contracts\Translation\HasLocalePreference;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Uri;
 use Illuminate\Validation\ValidationException;
 use Livewire\WithFileUploads;
 
@@ -236,9 +247,14 @@ class Profile extends Page implements HasForms
         $email = strtolower((string) $validated['email']);
 
         if ($user->email !== $email) {
-            $user->email = $email;
-            if ($user instanceof MustVerifyEmail) {
-                $user->email_verified_at = null;
+            if (Filament::hasEmailChangeVerification() && $user instanceof Model) {
+                // The address changes only once the new one is confirmed; the old one is told (config email_change_verification).
+                $this->sendEmailChangeVerification($user, $email);
+            } else {
+                $user->email = $email;
+                if ($user instanceof MustVerifyEmail) {
+                    $user->email_verified_at = null;
+                }
             }
         }
 
@@ -348,6 +364,8 @@ class Profile extends Page implements HasForms
      */
     public function openDeleteModal(): void
     {
+        abort_unless($this->isAccountDeletionEnabled(), 403);
+
         $this->showDeleteModal = true;
         $this->deletePassword = '';
     }
@@ -481,6 +499,8 @@ class Profile extends Page implements HasForms
      */
     public function initiateDeleteAccount(): void
     {
+        abort_unless($this->isAccountDeletionEnabled(), 403);
+
         $user = Auth::user();
 
         if (! $user) {
@@ -543,6 +563,8 @@ class Profile extends Page implements HasForms
      */
     public function completeDeleteAccount(): void
     {
+        abort_unless($this->isAccountDeletionEnabled(), 403);
+
         $user = Auth::user();
 
         if (! $user) {
@@ -575,7 +597,15 @@ class Profile extends Page implements HasForms
         }
 
         // All checks passed - delete user
-        $user->delete();
+        try {
+            $this->deleteAccount($user);
+        } catch (ValidationException $exception) {
+            Session::forget('delete_account_intent');
+            Session::flash('error', collect($exception->errors())->flatten()->first());
+            $this->redirect(static::getUrl());
+
+            return;
+        }
 
         // Clear deletion intent
         Session::forget('delete_account_intent');
@@ -593,6 +623,8 @@ class Profile extends Page implements HasForms
      */
     public function deleteUser(): void
     {
+        abort_unless($this->isAccountDeletionEnabled(), 403);
+
         // This method is only for password users
         if ($this->isOAuthOnlyUser()) {
             abort(403, 'OAuth users must use initiateDeleteAccount() method');
@@ -613,8 +645,14 @@ class Profile extends Page implements HasForms
             abort(403, 'Authentication mismatch');
         }
 
-        // Delete the user
-        $user->delete();
+        // Delete the user; a refusal of the host's rules is shown under the password field.
+        try {
+            $this->deleteAccount($user);
+        } catch (ValidationException $exception) {
+            throw ValidationException::withMessages([
+                'deletePassword' => (string) collect($exception->errors())->flatten()->first(),
+            ]);
+        }
 
         // Log out the user
         Auth::guard('web')->logout();
@@ -625,5 +663,73 @@ class Profile extends Page implements HasForms
 
         // Redirect to home page
         $this->redirect('/', navigate: false);
+    }
+
+    /**
+     * Whether the page offers "Delete account" (config account_deletion).
+     */
+    public function isAccountDeletionEnabled(): bool
+    {
+        return (bool) config('filament-user-profile.account_deletion', true);
+    }
+
+    /**
+     * Deletes through the host's DeletesUserAccount (config delete_account_using),
+     * by default the user's row.
+     *
+     * @throws ValidationException when the host refuses
+     */
+    protected function deleteAccount(Authenticatable $user): void
+    {
+        $class = config('filament-user-profile.delete_account_using') ?: DeleteUserModel::class;
+        $deleter = app($class);
+
+        if (! $deleter instanceof DeletesUserAccount) {
+            throw new \InvalidArgumentException('filament-user-profile.delete_account_using must implement '.DeletesUserAccount::class.'.');
+        }
+
+        $deleter->delete($user);
+    }
+
+    /**
+     * Sends the confirmation to the new address and a notice to the old one,
+     * as Filament's own profile page does; the address changes when the link
+     * in the confirmation is opened.
+     */
+    protected function sendEmailChangeVerification(Model $user, string $newEmail): void
+    {
+        $verification = app(VerifyEmailChange::class);
+        $verification->url = Filament::getVerifyEmailChangeUrl($user, $newEmail);
+
+        $query = Uri::of($verification->url)->query();
+        $signature = (string) $query->get('signature');
+
+        cache()->put(
+            "filament:auth:email_change:verification:{$signature}",
+            true,
+            ttl: Carbon::createFromTimestamp((int) $query->get('expires')),
+        );
+
+        $notice = app(NoticeOfEmailChangeRequest::class, [
+            'blockVerificationUrl' => Filament::getBlockEmailChangeVerificationUrl($user, $newEmail, $signature),
+            'newEmail' => $newEmail,
+        ]);
+
+        if ($user instanceof HasLocalePreference) {
+            $notice->locale($user->preferredLocale());
+            $verification->locale($user->preferredLocale());
+        }
+
+        Notification::route('mail', (string) $user->getAttributeValue('email'))->notify($notice);
+        Notification::route('mail', $newEmail)->notify($verification);
+
+        FilamentNotification::make()
+            ->success()
+            ->title(__('filament-panels::auth/pages/edit-profile.notifications.email_change_verification_sent.title', ['email' => e($newEmail)]))
+            ->body(__('filament-panels::auth/pages/edit-profile.notifications.email_change_verification_sent.body', ['email' => e($newEmail)]))
+            ->send();
+
+        $this->email = (string) $user->getAttributeValue('email');
+        $this->form->fill(['name' => $this->name, 'email' => $this->email]);
     }
 }

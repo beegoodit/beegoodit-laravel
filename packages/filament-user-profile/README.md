@@ -157,6 +157,68 @@ return [
 ];
 ```
 
+### 5a. Password reset (Optional)
+
+`/me/login` is the central login for all panels. By default it offers no password reset. Set `password_reset` to `true` and the login shows **Forgot password?**; the me panel then gets Filament's pages to request a reset link and to set a new password (`->passwordReset()`):
+
+```php
+return [
+    'password_reset' => true,
+];
+```
+
+The reset email goes through the host's mailer, so the host needs working mail. To send the same email yourself (for example after creating a user), use Filament's `ResetPassword` notification with the me panel's URL, as Filament's own request page does:
+
+```php
+use Filament\Auth\Notifications\ResetPassword;
+use Filament\Facades\Filament;
+use Illuminate\Support\Facades\Password;
+
+Filament::setCurrentPanel('me');
+
+Password::broker(Filament::getAuthPasswordBroker())->sendResetLink(
+    ['email' => $user->email],
+    function ($user, string $token): void {
+        $notification = app(ResetPassword::class, ['token' => $token]);
+        $notification->url = Filament::getResetPasswordUrl($token, $user);
+        $user->notify($notification);
+    },
+);
+```
+
+Panels with their own login (not `/me`) switch it on in their own provider with `->passwordReset()`.
+
+### 5b. Email change verification (Optional)
+
+By default, a new email address entered on the profile page is saved at once. Set `email_change_verification` to `true` and the address only changes once its owner opens the link sent to it; the old address gets a notice with a link to block the change (Filament's `->emailChangeVerification()`, used by this package's own profile page).
+
+Switch it on together with `password_reset`: otherwise someone with a stolen session can change the address and then reset the password.
+
+### 5c. Account deletion
+
+The profile page offers **Delete account** (password users confirm with their password, OAuth users by signing in again). Two config keys control it:
+
+| Key | Default | Meaning |
+|---|---|---|
+| `account_deletion` | `true` | `false` hides the section and refuses the actions. |
+| `delete_account_using` | `null` | A class implementing `BeegoodIT\FilamentUserProfile\Contracts\DeletesUserAccount`. Empty: the user's row is deleted. |
+
+Bind your own deleter when deleting a user means more than deleting the row, for example data to keep or rules that refuse:
+
+```php
+use BeegoodIT\FilamentUserProfile\Contracts\DeletesUserAccount;
+use Illuminate\Contracts\Auth\Authenticatable;
+
+class DeleteAccount implements DeletesUserAccount
+{
+    public function delete(Authenticatable $user): void
+    {
+        // Throw a ValidationException to refuse; its first message is shown under the password field.
+        app(MyDeleteUserAction::class)->handle($user);
+    }
+}
+```
+
 ### 6. Locale Middleware
 
 The settings panel (`/settings`) automatically includes locale middleware to apply the user's language preference. The package will:

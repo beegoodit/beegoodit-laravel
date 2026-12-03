@@ -51,6 +51,14 @@ class UserProfilePanelProvider extends PanelProvider
             $panel->emailVerification();
         }
 
+        if (config('filament-user-profile.password_reset', false)) {
+            $panel->passwordReset();
+        }
+
+        if (config('filament-user-profile.email_change_verification', false)) {
+            $panel->emailChangeVerification();
+        }
+
         if (class_exists(FilamentSocialitePluginHelper::class)) {
             $providersList = [];
             $oauthProviders = config('filament-oauth.providers', []);
