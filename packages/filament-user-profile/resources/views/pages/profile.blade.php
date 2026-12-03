@@ -139,7 +139,8 @@
         </div>
     </form>
 
-    {{-- Delete User Account Section --}}
+    {{-- Delete User Account Section (config account_deletion) --}}
+    @if ($this->isAccountDeletionEnabled())
     <div class="mt-10 space-y-6 border-t border-gray-200 dark:border-gray-700 pt-8">
         <div class="relative mb-5">
             <h3 class="text-lg font-semibold text-gray-900 dark:text-white">{{ __('filament-user-profile::messages.Delete account') }}</h3>
@@ -342,5 +343,6 @@
                 </div>
             </div>
         </div>
+    @endif
 </x-filament-panels::page>
 

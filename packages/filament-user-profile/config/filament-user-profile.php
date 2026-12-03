@@ -47,6 +47,52 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Password reset
+    |--------------------------------------------------------------------------
+    |
+    | When enabled, /me/login shows "Forgot password?" and the me panel gets
+    | Filament's pages to request a reset link and to set a new password.
+    | The reset email uses the host mailer, so the host needs working mail.
+    | Off by default, like registration.
+    |
+    */
+
+    'password_reset' => false,
+
+    /*
+    |--------------------------------------------------------------------------
+    | Email change verification
+    |--------------------------------------------------------------------------
+    |
+    | When enabled, a new email address entered on the profile page is only
+    | taken over once its owner opens the link sent to it; the old address
+    | gets a notice with a link to block the change. Recommended together
+    | with password_reset: otherwise a stolen session can change the address
+    | and then reset the password. Off by default.
+    |
+    */
+
+    'email_change_verification' => false,
+
+    /*
+    |--------------------------------------------------------------------------
+    | Account deletion
+    |--------------------------------------------------------------------------
+    |
+    | account_deletion: whether the profile page offers "Delete account".
+    | delete_account_using: a class implementing
+    | BeegoodIT\FilamentUserProfile\Contracts\DeletesUserAccount that deletes
+    | the account the host's way (data to keep or remove, rules that refuse
+    | with a ValidationException). Empty: the user's row is deleted.
+    |
+    */
+
+    'account_deletion' => true,
+
+    'delete_account_using' => null,
+
+    /*
+    |--------------------------------------------------------------------------
     | Tenant panel id
     |--------------------------------------------------------------------------
     |
