@@ -12,6 +12,7 @@ use BeegoodIT\FilamentAi\Support\SubjectScope;
 use Closure;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
@@ -44,6 +45,10 @@ class AuthenticateMcpToken
 
         if ($user === null) {
             return response()->json(['message' => 'MCP token has no valid creator user.'], 401);
+        }
+
+        if (! self::subjectStillExists($token)) {
+            return response()->json(['message' => 'MCP token belongs to a deleted account.'], 401);
         }
 
         $settings = SubjectScope::apply(FilamentAi::settings(), self::subjectFromToken($token))->first();
@@ -87,6 +92,28 @@ class AuthenticateMcpToken
         $token->touchLastUsed();
 
         return $next($request);
+    }
+
+    /**
+     * A token of a deleted Team or User must not keep working, even if a row
+     * of its settings was left behind.
+     */
+    private static function subjectStillExists(McpToken $token): bool
+    {
+        $type = $token->getAttribute('subject_type');
+        $id = $token->subjectKey();
+
+        if (! is_string($type) || $type === '' || $id === null) {
+            return true;
+        }
+
+        $class = Relation::getMorphedModel($type) ?? $type;
+
+        if (! is_a($class, Model::class, true)) {
+            return false;
+        }
+
+        return $class::query()->whereKey($id)->exists();
     }
 
     private static function subjectFromToken(McpToken $token): ?Model

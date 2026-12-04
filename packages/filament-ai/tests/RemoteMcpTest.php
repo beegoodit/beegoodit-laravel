@@ -140,6 +140,32 @@ final class RemoteMcpTest extends TestCase
     }
 
     #[Test]
+    public function token_of_a_deleted_subject_is_refused(): void
+    {
+        $owner = $this->subject('team-gone');
+        $settings = $this->enableMcp();
+        $settings->forceFill(['subject_type' => $owner->getMorphClass(), 'subject_id' => 'team-gone'])->save();
+
+        $user = $this->actingAsUser();
+        $issued = McpToken::issue(
+            label: 'test',
+            subject: $owner,
+            createdByUserId: $user->id,
+            activeFrom: now()->utc()->subDay(),
+            activeTo: now()->utc()->addYear(),
+        );
+
+        $owner->delete();
+
+        $this->mcpPost([
+            'jsonrpc' => '2.0',
+            'id' => 2,
+            'method' => 'tools/list',
+            'params' => (object) [],
+        ], $issued['plain'])->assertUnauthorized();
+    }
+
+    #[Test]
     public function read_token_lists_ask_tools_only(): void
     {
         $this->enableMcp();

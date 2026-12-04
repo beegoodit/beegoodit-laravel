@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace BeegoodIT\FilamentAi\Services;
 
 use BeegoodIT\FilamentAi\Models\Conversation;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 class ConversationAttachmentCleanup
@@ -57,12 +58,17 @@ class ConversationAttachmentCleanup
         return $items;
     }
 
+    /**
+     * Inside a transaction the file goes once it commits, so a rollback keeps it.
+     */
     protected function deleteQuietly(string $path, string $disk): void
     {
-        try {
-            Storage::disk($disk)->delete($path);
-        } catch (\Throwable) {
-            // Fail soft — object may already be gone.
-        }
+        DB::afterCommit(function () use ($path, $disk): void {
+            try {
+                Storage::disk($disk)->delete($path);
+            } catch (\Throwable) {
+                // Fail soft — object may already be gone.
+            }
+        });
     }
 }
