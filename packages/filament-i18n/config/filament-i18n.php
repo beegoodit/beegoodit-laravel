@@ -16,6 +16,17 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Fallback Time Zone
+    |--------------------------------------------------------------------------
+    |
+    | Shown before the browser's time zone is known (the first page load,
+    | queue jobs, mails) for a user on automatic. Null: app.timezone.
+    |
+    */
+    'fallback_timezone' => null,
+
+    /*
+    |--------------------------------------------------------------------------
     | Locale Metadata
     |--------------------------------------------------------------------------
     |

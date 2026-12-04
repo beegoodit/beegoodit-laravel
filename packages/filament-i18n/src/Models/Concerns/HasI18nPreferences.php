@@ -2,22 +2,24 @@
 
 namespace BeegoodIT\FilamentI18n\Models\Concerns;
 
+use BeegoodIT\FilamentI18n\Facades\FilamentI18n;
+
 trait HasI18nPreferences
 {
     /**
-     * Get the user's preferred locale.
+     * The user's language: their choice, else the browser's (empty means automatic), else the app's.
      */
     public function getLocale(): string
     {
-        return $this->locale ?? config('app.locale', 'en');
+        return FilamentI18n::resolveLocale($this->locale);
     }
 
     /**
-     * Get the user's preferred timezone.
+     * The user's time zone: their choice, else the browser's (empty means automatic), else the fallback.
      */
     public function getTimezone(): string
     {
-        return $this->timezone ?? config('app.timezone', 'UTC');
+        return FilamentI18n::resolveTimezone($this->timezone);
     }
 
     /**

@@ -5,24 +5,10 @@ return [
     'Your team memberships' => 'Deine Team-Mitgliedschaften',
     // Appearance Page
     'Appearance Settings' => 'Erscheinungsbild-Einstellungen',
-    'Customize your interface appearance and localization preferences' => 'Passen Sie das Erscheinungsbild und die Lokalisierungseinstellungen an',
     'Theme' => 'Design',
     'Choose your preferred color scheme. This setting is saved in your browser.' => 'Wählen Sie Ihr bevorzugtes Farbschema. Diese Einstellung wird in Ihrem Browser gespeichert.',
-    'Language' => 'Sprache',
-    'Choose your preferred language.' => 'Wählen Sie Ihre bevorzugte Sprache.',
     'English' => 'Englisch',
     'Deutsch' => 'Deutsch',
-    'Timezone' => 'Zeitzone',
-    'Select your timezone.' => 'Wählen Sie Ihre Zeitzone.',
-    'Time Format' => 'Zeitformat',
-    'Choose how time is displayed.' => 'Wählen Sie, wie die Zeit angezeigt wird.',
-    '12-hour (3:45 PM)' => '12-Stunden-Format (15:45 Uhr)',
-    '24-hour (15:45)' => '24-Stunden-Format (15:45)',
-    'Settings saved' => 'Einstellungen gespeichert',
-    'Click on a timezone region to select it' => 'Klicken Sie auf eine Zeitzonenregion, um sie auszuwählen',
-    'No timezone selected' => 'Keine Zeitzone ausgewählt',
-    'Select your timezone...' => 'Wählen Sie Ihre Zeitzone...',
-    'Loading map...' => 'Karte wird geladen...',
 
     // Profile Page
     'Profile' => 'Profil',
@@ -119,7 +105,7 @@ return [
     'Dashboard' => 'Dashboard',
     'Edit Profile' => 'Profil bearbeiten',
     'Change Password' => 'Passwort ändern',
-    'Manage your theme and language' => 'Design und Sprache verwalten',
+    'Manage your theme' => 'Ihr Design verwalten',
     'Manage Appearance' => 'Erscheinungsbild verwalten',
 
     // Appearance Toggle component

@@ -22,9 +22,13 @@ php artisan migrate
 ```
 
 This adds to the `users` table:
-- `locale` (varchar, default 'en')
-- `timezone` (varchar, default 'UTC')
+- `locale` (varchar, nullable)
+- `timezone` (varchar, nullable)
 - `time_format` (varchar, default '24h')
+
+Empty `locale` or `timezone` means **automatic**: the browser's language and time zone. A value is the user's own choice (Appearance page of `filament-user-profile`).
+
+**Upgrading an app** whose columns are not nullable: a migration makes both nullable and sets the old defaults to empty, e.g. `timezone` `UTC` and `Europe/Berlin`, and `locale` the old default language. Nobody can tell those from a choice, and on automatic the browser gives the same or a better value.
 
 ### 2. Add Trait to User Model
 
@@ -164,7 +168,48 @@ The `SetLocale` middleware automatically determines and sets the application loc
 1. **URL Segment**: If the first segment of the URL is a valid locale (e.g., `/de/dashboard`), it uses that locale and persists it to the session.
 2. **User Preference**: If the user is authenticated and has a locale preference set, it uses that.
 3. **Session**: If a locale has been previously stored in the session, it uses that.
-4. **App Default**: Falls back to `config('app.locale')`.
+4. **Browser**: The first language of `Accept-Language` that the app offers.
+5. **App Default**: Falls back to `config('app.locale')`.
+
+The middleware is registered as persistent Livewire middleware by the package, so sorting, paging and polling keep the language.
+
+## Language & Region Page
+
+The plugin adds a page "Language & region" (language, time zone on a map, time format; **Automatic (browser)** for language and time zone) to a panel, usually the user's Me panel. With `filament-user-profile`, in the app's `configure_panel` callback:
+
+```php
+use BeegoodIT\FilamentI18n\FilamentI18nPlugin;
+
+$panel->plugin(FilamentI18nPlugin::make());
+```
+
+The map loads region boundaries from `public/data/timezones-tiny.geojson`; publish it once per app (and commit it):
+
+```bash
+php artisan vendor:publish --tag=filament-i18n-timezone-data
+```
+
+Without it the map shows base tiles only; small screens get a select.
+
+The display time zone, the browser's time zone cookie and `SetLocale` on Livewire updates are not part of the plugin: the service provider sets them for every panel.
+
+## Time Zone
+
+The package sets Filament's display time zone (`FilamentTimezone::set()`) for every app: tables, infolists and date pickers show times in it, while stored values stay in the app's time zone (keep `app.timezone` at `UTC`). The order:
+
+1. **User's choice**: the user's `timezone`, if it is a valid IANA name.
+2. **Browser**: a small script on every panel page keeps `Intl.DateTimeFormat().resolvedOptions().timeZone` in the cookie `filament_i18n_timezone` (functional, not encrypted, only valid IANA names are used).
+3. **Fallback**: `filament-i18n.fallback_timezone`, else `app.timezone`. Used on the first page load before the cookie exists, and outside a request (queue jobs, mails).
+
+`$user->getTimezone()` follows the same order. An app that calls `FilamentTimezone::set()` itself overrides the package; it should not need to.
+
+Pages outside Filament panels can include the script with `@include('filament-i18n::timezone-cookie')`.
+
+Grouping or filtering by day in SQL must convert to this time zone too (e.g. `occurred_at AT TIME ZONE ?` with `FilamentTimezone::get()`); Filament's `Group::date()` groups in the stored (UTC) day.
+
+## Date and Time Formats
+
+Tables and infolists show dates in the order of the current language (`M j, Y` in English, `d.m.Y` in German; `resources/lang/*/formats.php`, publishable) and times in the user's `time_format` (`H:i:s` or `g:i:s A`). A column with its own format (`->dateTime('d.m.Y')`) keeps it. `FilamentI18n::dateFormat()`, `timeFormat()` and `dateTimeFormat()` give the same formats for your own code.
 
 ## Translation
 

@@ -11,27 +11,21 @@ use Illuminate\Support\Facades\Auth;
 class SetLocale
 {
     /**
-     * Handle an incoming request.
+     * Sets the app locale: a locale in the URL, else the user's choice, else the one picked in this
+     * session, else the browser's (`Accept-Language`), else the app's.
      */
     public function handle(Request $request, Closure $next): mixed
     {
         $locale = $request->segment(1);
 
-        if (! in_array($locale, FilamentI18n::availableLocales())) {
-            $user = $request->user() ?? Auth::user();
-            if ($user && ! empty($user->locale)) {
-                // Prioritize user preference if logged in
-                $locale = $user->locale;
-            } elseif (session()->has('locale')) {
-                // Fallback to session
-                $locale = session('locale');
-            } else {
-                // Fallback to config
-                $locale = config('app.locale');
-            }
-        } else {
-            // Update session if URL has valid locale
+        if (is_string($locale) && in_array($locale, FilamentI18n::availableLocales(), true)) {
             session(['locale' => $locale]);
+        } else {
+            $user = $request->user() ?? Auth::user();
+            $chosen = is_object($user) && is_string($user->locale ?? null) && $user->locale !== '' ? $user->locale : null;
+            $session = session('locale');
+
+            $locale = FilamentI18n::resolveLocale($chosen ?? (is_string($session) ? $session : null), $request);
         }
 
         App::setLocale($locale);

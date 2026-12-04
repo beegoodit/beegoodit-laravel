@@ -70,7 +70,7 @@
                             <h2 class="text-lg font-bold">
                                 {{ __('filament-user-profile::messages.Appearance Settings') }}</h2>
                             <p class="text-sm text-gray-400 dark:text-gray-500">
-                                {{ __('filament-user-profile::messages.Manage your theme and language') }}
+                                {{ __('filament-user-profile::messages.Manage your theme') }}
                             </p>
                         </div>
                     </div>

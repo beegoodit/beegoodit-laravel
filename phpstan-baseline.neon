@@ -1218,11 +1218,6 @@ parameters:
 			count: 1
 			path: packages/filament-user-profile/src/Filament/Auth/SignIn.php
 
-		-
-			message: '#^Access to an undefined property BeegoodIT\\FilamentUserProfile\\Filament\\Pages\\Appearance\:\:\$form\.$#'
-			identifier: property.notFound
-			count: 4
-			path: packages/filament-user-profile/src/Filament/Pages/Appearance.php
 
 		-
 			message: '#^If condition is always true\.$#'

@@ -105,15 +105,9 @@ npm run dev
 - ✅ The theme CSS is included in Vite's `input` array
 - ✅ CSS assets have been rebuilt after changes
 
-### 2. Publish Timezone Data (Required)
+### 2. Language, Time Zone and Time Format
 
-The Appearance page timezone picker loads region boundaries from a GeoJSON file in `public/data/`. **Composer does not copy this file for you** — you must publish it once per app (and commit it, or publish again in your deploy/build):
-
-```bash
-php artisan vendor:publish --tag=filament-user-profile-timezone-data
-```
-
-This copies `timezones-tiny.geojson` to `public/data/timezones-tiny.geojson`. Without it, the map shows base tiles only (no clickable timezone regions). Mobile layouts fall back to a select dropdown.
+These settings, the time zone map and its data are in `beegoodit/filament-i18n`: add its plugin to the Me panel (see that package's README, "Language & region"). The Appearance page here holds the theme only.
 
 ### 3. Publish Two-Factor Authentication Migration (Required for 2FA)
 
@@ -349,9 +343,7 @@ Theme choice syncs automatically between public pages and Filament `/me` / `/por
 ### Phase 4 (Current)
 
 - ✅ Theme preference toggle (dark/light/system) - client-side only
-- ✅ Localization preferences (locale, timezone, time format)
-- ✅ Interactive timezone map with Leaflet.js
-- ✅ Timezone picker component with mobile fallback
+- Localization preferences and the time zone map moved to `beegoodit/filament-i18n` (page "Language & region")
 
 ### Upcoming Phases
 
@@ -393,26 +385,13 @@ protected static bool $shouldRegisterNavigation = false;
 - Laravel 11.0+ or 12.0+
 - Filament 4.0+
 - Laravel Fortify (for Two-Factor Authentication page)
-- User model with `locale`, `timezone`, and `time_format` fields (see `beegoodit/filament-i18n` package)
-
-## Timezone Map Data
-
-The timezone picker includes an interactive map powered by Leaflet.js. The GeoJSON file ships in the package but **must be published** to your app's `public/data/` directory (see [Setup §2](#2-publish-timezone-data-required)).
-
-```bash
-php artisan vendor:publish --tag=filament-user-profile-timezone-data
-```
-
-Verify: `GET /data/timezones-tiny.geojson` should return 200. Commit `public/data/timezones-tiny.geojson` if your deploy process does not run the publish tag.
-
-On viewports below the `md` breakpoint, the picker uses a select dropdown instead of the map.
 
 ## Troubleshooting
 
 ### Timezone Map not visible
 1. **Screen Width**: The map is hidden on small screens (`md:block`). Ensure your browser window is at least 768px wide.
 2. **Tailwind Sources**: Check your compiled CSS. If `md:block` exists but the map is still hidden, ensure the `@source` paths in your theme CSS correctly point to the package's `.blade.php` files.
-3. **GeoJSON Data**: Open the browser console (F12). If you see `Failed to load resource: timezones-tiny.geojson`, ensure you have published the data (`php artisan vendor:publish --tag=filament-user-profile-timezone-data`).
+3. **GeoJSON Data**: Open the browser console (F12). If you see `Failed to load resource: timezones-tiny.geojson`, ensure you have published the data (`php artisan vendor:publish --tag=filament-i18n-timezone-data`).
 4. **JavaScript Errors**: If you see `L is not defined`, Leaflet.js failed to load from the CDN.
 
 ### Page not found or translations missing

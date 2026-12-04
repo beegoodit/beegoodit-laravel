@@ -83,7 +83,7 @@
     @endonce
     
     <div class="space-y-2">
-        @if ($getLabel())
+        @if ($getLabel() && ! $isLabelHidden())
             <label class="text-sm font-medium text-gray-700 dark:text-gray-300">
                 {{ $getLabel() }}
             </label>
@@ -96,7 +96,7 @@
                     <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" style="width: 1rem; height: 1rem;">
                         <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
                     </svg>
-                    <span>{{ __('filament-user-profile::messages.Click on a timezone region to select it') }}</span>
+                    <span>{{ __('filament-i18n::messages.click_timezone_region') }}</span>
                 </div>
             </div>
             
@@ -105,7 +105,7 @@
                     <div class="flex items-center justify-center h-full text-gray-500">
                         <div class="text-center">
                             <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mx-auto mb-2"></div>
-                            <div>{{ __('Loading map...') }}</div>
+                            <div>{{ __('filament-i18n::messages.loading_map') }}</div>
                         </div>
                     </div>
                 </div>
@@ -114,7 +114,7 @@
                 <div class="bg-gray-700 dark:bg-gray-800 text-white rounded-b-lg px-4 py-3 flex items-center justify-between">
                     <div class="flex items-center">
                         <span x-show="selectedTimezone" x-text="selectedTimezone" class="text-base font-medium"></span>
-                        <span x-show="!selectedTimezone" class="text-base font-medium">{{ __('No timezone selected') }}</span>
+                        <span x-show="!selectedTimezone" class="text-base font-medium">{{ __('filament-i18n::messages.no_timezone_selected') }}</span>
                     </div>
                     <div 
                         x-show="selectedTimezone" 
@@ -136,7 +136,7 @@
                 @change="selectTimezone($event.target.value)"
                 class="w-full rounded-lg border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 px-3 py-2"
             >
-                <option value="">{{ __('Select your timezone...') }}</option>
+                <option value="">{{ __('filament-i18n::messages.select_timezone') }}</option>
                 <option value="UTC">UTC (Coordinated Universal Time)</option>
                 <option value="Europe/Berlin">Europe/Berlin (Germany)</option>
                 <option value="Europe/London">Europe/London (UK)</option>
