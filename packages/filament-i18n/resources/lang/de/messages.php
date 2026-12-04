@@ -14,6 +14,7 @@ return [
     ],
     'language_and_region' => 'Sprache & Region',
     'language_and_region_subheading' => 'Ihre Sprache, Zeitzone und Ihr Zeitformat',
+    'manage_language_and_region' => 'Sprache & Region verwalten',
     'automatic_browser' => 'Automatisch (Browser)',
     'language_help' => 'Wählen Sie Ihre bevorzugte Sprache.',
     'timezone_help' => 'Wählen Sie Ihre Zeitzone.',

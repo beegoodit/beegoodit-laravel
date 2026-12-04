@@ -14,6 +14,7 @@ return [
     ],
     'language_and_region' => 'Nyelv és régió',
     'language_and_region_subheading' => 'Nyelv, időzóna és időformátum',
+    'manage_language_and_region' => 'Nyelv és régió kezelése',
     'automatic_browser' => 'Automatikus (böngésző)',
     'language_help' => 'Válassza a kívánt nyelvet.',
     'timezone_help' => 'Válassza ki az időzónát.',

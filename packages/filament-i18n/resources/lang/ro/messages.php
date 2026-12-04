@@ -14,6 +14,7 @@ return [
     ],
     'language_and_region' => 'Limbă și regiune',
     'language_and_region_subheading' => 'Limba, fusul orar și formatul orei',
+    'manage_language_and_region' => 'Gestionează limba și regiunea',
     'automatic_browser' => 'Automat (browser)',
     'language_help' => 'Alege limba preferată.',
     'timezone_help' => 'Selectează fusul orar.',

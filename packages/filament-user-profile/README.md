@@ -109,6 +109,8 @@ npm run dev
 
 These settings, the time zone map and its data are in `beegoodit/filament-i18n`: add its plugin to the Me panel (see that package's README, "Language & region"). The Appearance page here holds the theme only.
 
+Other packages can add a card to the `/me` dashboard through the render hook `Dashboard::CARDS_RENDER_HOOK` (`filament-user-profile::dashboard.cards.after`); filament-i18n's plugin adds its "Language & region" card that way.
+
 ### 3. Publish Two-Factor Authentication Migration (Required for 2FA)
 
 If you want to use the Two-Factor Authentication page, you need to publish and run the migration:

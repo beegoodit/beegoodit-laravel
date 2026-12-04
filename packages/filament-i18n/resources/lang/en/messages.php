@@ -14,6 +14,7 @@ return [
     ],
     'language_and_region' => 'Language & region',
     'language_and_region_subheading' => 'Your language, time zone and time format',
+    'manage_language_and_region' => 'Manage language & region',
     'language_help' => 'Choose your preferred language.',
     'timezone_help' => 'Select your timezone.',
     'time_format_help' => 'Choose how time is displayed.',

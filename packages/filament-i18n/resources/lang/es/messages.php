@@ -3,6 +3,7 @@
 return [
     'language_and_region' => 'Idioma y región',
     'language_and_region_subheading' => 'Tu idioma, zona horaria y formato de hora',
+    'manage_language_and_region' => 'Gestionar idioma y región',
     'automatic_browser' => 'Automático (navegador)',
     'language_help' => 'Elige tu idioma preferido.',
     'timezone_help' => 'Selecciona tu zona horaria.',

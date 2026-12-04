@@ -86,5 +86,8 @@
                 </x-slot>
             </x-filament::section>
         </div>
+
+        {{-- Cards of other packages (e.g. filament-i18n's "Language & region") --}}
+        {{ \Filament\Support\Facades\FilamentView::renderHook(\BeegoodIT\FilamentUserProfile\Filament\Pages\Dashboard::CARDS_RENDER_HOOK) }}
     </div>
 </x-filament-panels::page>

@@ -14,6 +14,7 @@ return [
     ],
     'language_and_region' => 'Jezik i regija',
     'language_and_region_subheading' => 'Vaš jezik, vremenska zona i format vremena',
+    'manage_language_and_region' => 'Upravljanje jezikom i regijom',
     'automatic_browser' => 'Automatski (preglednik)',
     'language_help' => 'Odaberite željeni jezik.',
     'timezone_help' => 'Odaberite vremensku zonu.',
