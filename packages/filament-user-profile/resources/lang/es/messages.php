@@ -5,24 +5,10 @@ return [
     'Your team memberships' => 'Tus membresías de equipo',
     // Appearance Page
     'Appearance Settings' => 'Configuración de Apariencia',
-    'Customize your interface appearance and localization preferences' => 'Personaliza la apariencia de tu interfaz y las preferencias de localización',
     'Theme' => 'Tema',
     'Choose your preferred color scheme. This setting is saved in your browser.' => 'Elige tu combinación de colores preferida. Esta configuración se guarda en tu navegador.',
-    'Language' => 'Idioma',
-    'Choose your preferred language.' => 'Elige tu idioma preferido.',
     'English' => 'Inglés',
     'Deutsch' => 'Alemán',
-    'Timezone' => 'Zona Horaria',
-    'Select your timezone.' => 'Selecciona tu zona horaria.',
-    'Time Format' => 'Formato de Hora',
-    'Choose how time is displayed.' => 'Elige cómo se muestra la hora.',
-    '12-hour (3:45 PM)' => '12 horas (3:45 PM)',
-    '24-hour (15:45)' => '24 horas (15:45)',
-    'Settings saved' => 'Configuración guardada',
-    'Click on a timezone region to select it' => 'Haz clic en una región de la zona horaria para seleccionarla',
-    'No timezone selected' => 'No se ha seleccionado ninguna zona horaria',
-    'Select your timezone...' => 'Selecciona tu zona horaria...',
-    'Loading map...' => 'Cargando mapa...',
 
     // Profile Page
     'Profile' => 'Perfil',
@@ -127,7 +113,7 @@ return [
     'Dashboard' => 'Panel de Control',
     'Edit Profile' => 'Editar Perfil',
     'Change Password' => 'Cambiar Contraseña',
-    'Manage your theme and language' => 'Administra tu tema e idioma',
+    'Manage your theme' => 'Administra tu tema',
     'Manage Appearance' => 'Administrar Apariencia',
 
     // Notifications Page

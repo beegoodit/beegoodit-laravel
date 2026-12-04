@@ -12,8 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->string('locale', 10)->default('en')->after('email');
-            $table->string('timezone', 50)->default('UTC')->after('locale');
+            // Empty means automatic: the browser's language and time zone.
+            $table->string('locale', 10)->nullable()->after('email');
+            $table->string('timezone', 50)->nullable()->after('locale');
             $table->string('time_format', 10)->default('24h')->after('timezone');
         });
     }

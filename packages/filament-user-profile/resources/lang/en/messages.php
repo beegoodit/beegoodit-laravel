@@ -5,24 +5,10 @@ return [
     'Your team memberships' => 'Your team memberships',
     // Appearance Page
     'Appearance Settings' => 'Appearance Settings',
-    'Customize your interface appearance and localization preferences' => 'Customize your interface appearance and localization preferences',
     'Theme' => 'Theme',
     'Choose your preferred color scheme. This setting is saved in your browser.' => 'Choose your preferred color scheme. This setting is saved in your browser.',
-    'Language' => 'Language',
-    'Choose your preferred language.' => 'Choose your preferred language.',
     'English' => 'English',
     'Deutsch' => 'German',
-    'Timezone' => 'Timezone',
-    'Select your timezone.' => 'Select your timezone.',
-    'Time Format' => 'Time Format',
-    'Choose how time is displayed.' => 'Choose how time is displayed.',
-    '12-hour (3:45 PM)' => '12-hour (3:45 PM)',
-    '24-hour (15:45)' => '24-hour (15:45)',
-    'Settings saved' => 'Settings saved',
-    'Click on a timezone region to select it' => 'Click on a timezone region to select it',
-    'No timezone selected' => 'No timezone selected',
-    'Select your timezone...' => 'Select your timezone...',
-    'Loading map...' => 'Loading map...',
 
     // Profile Page
     'Profile' => 'Profile',
@@ -127,7 +113,7 @@ return [
     'Dashboard' => 'Dashboard',
     'Edit Profile' => 'Edit Profile',
     'Change Password' => 'Change Password',
-    'Manage your theme and language' => 'Manage your theme and language',
+    'Manage your theme' => 'Manage your theme',
     'Manage Appearance' => 'Manage Appearance',
 
     // Notifications Page

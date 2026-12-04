@@ -4,6 +4,12 @@ All notable changes to `filament-user-profile` will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+- Appearance holds the theme only. Language, time zone and time format, the time zone map (`TimezonePicker`) and its data moved to `filament-i18n` (page "Language & region", `FilamentI18nPlugin`); the publish tag `filament-user-profile-timezone-data` is now `filament-i18n-timezone-data`. The package no longer requires `filament-i18n`.
+
+### Fixed
+- Appearance: the page title and the theme buttons (Light, Dark, System) are translated.
+
 ### Added
 - `email_change_verification` config (default `false`): the profile page then confirms a new address by email before taking it over and notifies the old one (Filament's email change verification).
 - `account_deletion` (default `true`) and `delete_account_using` (default `null`) config, and the contract `DeletesUserAccount`: hide account deletion, or delete through the host's own action; a `ValidationException` from it is shown to the user.

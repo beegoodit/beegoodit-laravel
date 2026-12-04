@@ -3,6 +3,7 @@
 namespace BeegoodIT\FilamentI18n;
 
 use Closure;
+use Illuminate\Http\Request;
 
 /**
  * Helper class for internationalization utilities.
@@ -121,5 +122,105 @@ class I18nHelper
         app()->setLocale($locale);
         $callback();
         app()->setLocale($previousLocale);
+    }
+
+    /**
+     * The cookie the browser's time zone is kept in (see the `timezone-cookie` view).
+     */
+    public const TIMEZONE_COOKIE = 'filament_i18n_timezone';
+
+    public function isValidTimezone(?string $timezone): bool
+    {
+        return is_string($timezone) && in_array($timezone, timezone_identifiers_list(), true);
+    }
+
+    /**
+     * The time zone shown before the browser's is known (first page load, queue jobs, mails).
+     */
+    public function fallbackTimezone(): string
+    {
+        $timezone = config('filament-i18n.fallback_timezone');
+
+        return $this->isValidTimezone($timezone) ? $timezone : (string) config('app.timezone', 'UTC');
+    }
+
+    /**
+     * The browser's time zone from its cookie, if the request has a valid one.
+     */
+    public function browserTimezone(?Request $request = null): ?string
+    {
+        $timezone = ($request ?? request())->cookie(self::TIMEZONE_COOKIE);
+
+        return is_string($timezone) && $this->isValidTimezone($timezone) ? $timezone : null;
+    }
+
+    /**
+     * The browser's language from `Accept-Language`, if it matches one of the available locales.
+     */
+    public function browserLocale(?Request $request = null): ?string
+    {
+        $available = $this->availableLocales();
+
+        foreach (($request ?? request())->getLanguages() as $language) {
+            $primary = strtolower(strtok(str_replace('_', '-', $language), '-') ?: '');
+
+            if (in_array($primary, $available, true)) {
+                return $primary;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * The time zone to show: the user's choice, else the browser's, else the fallback.
+     */
+    public function resolveTimezone(?string $chosen, ?Request $request = null): string
+    {
+        if ($this->isValidTimezone($chosen)) {
+            return $chosen;
+        }
+
+        return $this->browserTimezone($request) ?? $this->fallbackTimezone();
+    }
+
+    /**
+     * The language to use: the user's choice, else the browser's, else the app's.
+     */
+    public function resolveLocale(?string $chosen, ?Request $request = null): string
+    {
+        if (is_string($chosen) && $this->isValidLocale($chosen)) {
+            return $chosen;
+        }
+
+        return $this->browserLocale($request) ?? (string) config('app.locale', 'en');
+    }
+
+    /**
+     * The date format of the current language (PHP `date()` letters), e.g. `d.m.Y` in German.
+     */
+    public function dateFormat(): string
+    {
+        return __('filament-i18n::formats.date');
+    }
+
+    /**
+     * The time format of the user's choice (12 or 24 hours), with seconds as Filament's default.
+     */
+    public function timeFormat(): string
+    {
+        return $this->prefers12HourTime() ? 'g:i:s A' : 'H:i:s';
+    }
+
+    public function dateTimeFormat(): string
+    {
+        return $this->dateFormat().' '.$this->timeFormat();
+    }
+
+    private function prefers12HourTime(): bool
+    {
+        $user = auth()->user();
+
+        return is_object($user) && method_exists($user, 'prefers12HourFormat') && $user->prefers12HourFormat();
     }
 }

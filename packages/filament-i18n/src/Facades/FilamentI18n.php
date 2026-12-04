@@ -13,6 +13,15 @@ use Illuminate\Support\Facades\Facade;
  * @method static bool isRtl(string $locale)
  * @method static string nativeName(string $locale)
  * @method static string flag(string $locale)
+ * @method static bool isValidTimezone(?string $timezone)
+ * @method static string fallbackTimezone()
+ * @method static string|null browserTimezone(?\Illuminate\Http\Request $request = null)
+ * @method static string|null browserLocale(?\Illuminate\Http\Request $request = null)
+ * @method static string resolveTimezone(?string $chosen, ?\Illuminate\Http\Request $request = null)
+ * @method static string resolveLocale(?string $chosen, ?\Illuminate\Http\Request $request = null)
+ * @method static string dateFormat()
+ * @method static string timeFormat()
+ * @method static string dateTimeFormat()
  *
  * @see \BeegoodIT\FilamentI18n\I18nHelper
  */
