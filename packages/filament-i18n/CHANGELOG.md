@@ -16,6 +16,7 @@ All notable changes to `filament-i18n` will be documented in this file.
 - Dates in Filament tables and infolists in the order of the language (`d.m.Y` in German; `resources/lang/*/formats.php`), times in the user's 12/24-hour choice. `FilamentI18n::dateFormat()`, `timeFormat()`, `dateTimeFormat()`.
 
 ### Fixed
+- The time zone map loads when it appears after a Livewire update (the Automatic switch turned off): its script is now an Alpine component loaded on demand (`x-load`), and Leaflet is loaded by it. Apps publish it with `php artisan filament:assets` (part of `filament:upgrade`).
 - `SetLocale` is persistent Livewire middleware, so sorting, paging and polling keep the user's language.
 
 ### Added

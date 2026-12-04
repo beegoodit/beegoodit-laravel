@@ -5,6 +5,8 @@ namespace BeegoodIT\FilamentI18n;
 use BeegoodIT\FilamentI18n\Facades\FilamentI18n;
 use BeegoodIT\FilamentI18n\Middleware\SetLocale;
 use Filament\Schemas\Schema;
+use Filament\Support\Assets\AlpineComponent;
+use Filament\Support\Facades\FilamentAsset;
 use Filament\Support\Facades\FilamentTimezone;
 use Filament\Support\Facades\FilamentView;
 use Filament\Tables\Table;
@@ -60,6 +62,12 @@ class FilamentI18nServiceProvider extends ServiceProvider
             PanelsRenderHook::HEAD_END,
             fn (): string => view('filament-i18n::timezone-cookie')->render(),
         );
+
+        // The time zone map, loaded on demand by the picker (x-load); `php artisan filament:assets`
+        // copies it to public/ (apps run it through `filament:upgrade` after composer install).
+        FilamentAsset::register([
+            AlpineComponent::make('timezone-picker', __DIR__.'/../dist/components/timezone-picker.js'),
+        ], 'beegoodit/filament-i18n');
 
         // Register Blade components
         Blade::componentNamespace('BeegoodIT\\FilamentI18n\\View\\Components', 'filament-i18n');

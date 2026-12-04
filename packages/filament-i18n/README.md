@@ -191,6 +191,8 @@ php artisan vendor:publish --tag=filament-i18n-timezone-data
 
 Without it the map shows base tiles only; small screens get a select.
 
+The map's script is a Filament asset (an Alpine component loaded on demand), so `php artisan filament:assets` must have run; most apps do it through `filament:upgrade` after `composer install`. An app that commits `public/js` commits `public/js/beegoodit/filament-i18n/` too.
+
 The display time zone, the browser's time zone cookie and `SetLocale` on Livewire updates are not part of the plugin: the service provider sets them for every panel.
 
 ## Time Zone

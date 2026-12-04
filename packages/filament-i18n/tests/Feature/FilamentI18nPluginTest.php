@@ -7,6 +7,7 @@ use BeegoodIT\FilamentI18n\Filament\Pages\LanguageAndRegion;
 use BeegoodIT\FilamentI18n\FilamentI18nPlugin;
 use BeegoodIT\FilamentI18n\Tests\TestCase;
 use Filament\Panel;
+use Filament\Support\Facades\FilamentAsset;
 
 class FilamentI18nPluginTest extends TestCase
 {
@@ -26,6 +27,16 @@ class FilamentI18nPluginTest extends TestCase
         $this->assertTrue(view()->exists('filament-i18n::components.timezone-picker'));
         $this->assertTrue(view()->exists('filament-i18n::pages.language-and-region'));
         $this->assertFileExists(__DIR__.'/../../public/data/timezones-tiny.geojson');
+
+        // The map is an Alpine component loaded on demand: an inline script would not run when the
+        // picker appears after a Livewire update (the time zone switch turned off).
+        $view = (string) file_get_contents(__DIR__.'/../../resources/views/components/timezone-picker.blade.php');
+        $this->assertStringContainsString('x-load-src', $view);
+        $this->assertStringNotContainsString('<script', $view);
+        $this->assertStringContainsString(
+            'timezone-picker.js',
+            FilamentAsset::getAlpineComponentSrc('timezone-picker', 'beegoodit/filament-i18n'),
+        );
 
         app()->setLocale('de');
         $this->assertSame('Sprache & Region', __('filament-i18n::messages.language_and_region'));
