@@ -1,0 +1,14 @@
+{
+    "private": true,
+    "type": "module",
+    "description": "Builds dist/ for beegoodit/filament-i18n: the time zone map with Leaflet bundled, so nothing is loaded from a CDN.",
+    "scripts": {
+        "build": "node bin/build.js"
+    },
+    "dependencies": {
+        "leaflet": "1.9.4"
+    },
+    "devDependencies": {
+        "esbuild": "^0.28.2"
+    }
+}

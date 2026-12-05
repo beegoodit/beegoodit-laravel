@@ -5,6 +5,13 @@ All notable changes to `filament-i18n` will be documented in this file.
 ## [Unreleased]
 
 ### Changed
+- The time zone picker no longer loads anything from outside the app: Leaflet is bundled (`npm run build`, see the README) instead of loaded from unpkg.com, and the map has no OpenStreetMap tiles. The regions are drawn on their own (equirectangular), with land and sea told apart, a strip of UTC offsets above the map, a few city names, the current offset and local time in each region's tooltip, colours for dark mode, and the credit for the region data.
+- `TimezonePicker` is a **searchable Filament select** with every time zone, grouped by region (translated), each labelled with city, country (with PHP's intl extension, in the user's language) and current offset, so typing a city, a country or an offset ("Chile", "+5:30") finds it; on every screen size. The map is shown below it (`belowContent`) and follows its state. Before, small screens got ten hard-coded zones and larger screens only the map, which a keyboard or screen reader could not use. The map stays as a second way to choose, kept in step with the select, and is hidden from screen readers.
+- The sea regions (`Etc/GMT-5` and so on) are valid choices; before, clicking one failed validation. `TimezonePicker` validates its own values (`TimezonePicker::identifiers()`).
+- The language and time format fields of the page have translated labels for screen readers (they read "Locale" and "Time format" before).
+- Leaflet's stylesheet is a Filament asset loaded on demand (`Css::make('timezone-picker')->loadedOnRequest()`); apps run `php artisan filament:assets`.
+
+### Changed
 - Empty `locale` and `timezone` mean **automatic** (the browser's); the migration stub makes both nullable. Apps upgrade with their own migration (see the README).
 - `getLocale()` and `getTimezone()` resolve the user's choice, else the browser's, else the app's.
 

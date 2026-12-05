@@ -6,6 +6,7 @@ use BeegoodIT\FilamentI18n\Facades\FilamentI18n;
 use BeegoodIT\FilamentI18n\Middleware\SetLocale;
 use Filament\Schemas\Schema;
 use Filament\Support\Assets\AlpineComponent;
+use Filament\Support\Assets\Css;
 use Filament\Support\Facades\FilamentAsset;
 use Filament\Support\Facades\FilamentTimezone;
 use Filament\Support\Facades\FilamentView;
@@ -63,10 +64,12 @@ class FilamentI18nServiceProvider extends ServiceProvider
             fn (): string => view('filament-i18n::timezone-cookie')->render(),
         );
 
-        // The time zone map, loaded on demand by the picker (x-load); `php artisan filament:assets`
-        // copies it to public/ (apps run it through `filament:upgrade` after composer install).
+        // The time zone map with Leaflet bundled (`npm run build`), script and stylesheet loaded on
+        // demand by the picker (x-load); `php artisan filament:assets` copies them to public/ (apps
+        // run it through `filament:upgrade` after composer install).
         FilamentAsset::register([
             AlpineComponent::make('timezone-picker', __DIR__.'/../dist/components/timezone-picker.js'),
+            Css::make('timezone-picker', __DIR__.'/../dist/components/timezone-picker.css')->loadedOnRequest(),
         ], 'beegoodit/filament-i18n');
 
         // Register Blade components

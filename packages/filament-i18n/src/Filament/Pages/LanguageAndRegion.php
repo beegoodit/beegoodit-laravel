@@ -85,6 +85,7 @@ class LanguageAndRegion extends Page implements HasForms
                     ->description(__('filament-i18n::messages.language_help'))
                     ->schema([
                         Radio::make('locale')
+                            ->label(__('filament-i18n::messages.locale'))
                             ->hiddenLabel()
                             ->options([
                                 self::AUTOMATIC_LOCALE => __('filament-i18n::messages.automatic_browser'),
@@ -101,15 +102,16 @@ class LanguageAndRegion extends Page implements HasForms
                             ->label(__('filament-i18n::messages.automatic_browser'))
                             ->live(),
                         TimezonePicker::make('timezone')
+                            ->label(__('filament-i18n::messages.timezone'))
                             ->hiddenLabel()
                             ->visible(fn (Get $get): bool => ! $get('timezone_automatic'))
-                            ->required(fn (Get $get): bool => ! $get('timezone_automatic'))
-                            ->in(timezone_identifiers_list()),
+                            ->required(fn (Get $get): bool => ! $get('timezone_automatic')),
                     ]),
                 Section::make(__('filament-i18n::messages.time_format'))
                     ->description(__('filament-i18n::messages.time_format_help'))
                     ->schema([
                         Radio::make('time_format')
+                            ->label(__('filament-i18n::messages.time_format'))
                             ->hiddenLabel()
                             ->options([
                                 '12h' => __('filament-i18n::messages.time_format_12h'),

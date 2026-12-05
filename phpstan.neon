@@ -28,6 +28,7 @@ parameters:
         - packages/laravel-cookie-consent/src
         - packages/laravel-feedback/src
         - packages/laravel-file-storage/src
+        - packages/laravel-initials-avatar/src
         - packages/laravel-public-resources/src
 
     level: 5

@@ -189,9 +189,23 @@ The map loads region boundaries from `public/data/timezones-tiny.geojson`; publi
 php artisan vendor:publish --tag=filament-i18n-timezone-data
 ```
 
-Without it the map shows base tiles only; small screens get a select.
+Without it the map is not shown; the select with every time zone works anyway. The region data is a simplified export of [timezone-boundary-builder](https://github.com/evansiroky/timezone-boundary-builder) (derived from OpenStreetMap, ODbL); the map credits both. Its origin was inferred from its shape on 5 Dec 2026, not recorded when it was added.
 
-The map's script is a Filament asset (an Alpine component loaded on demand), so `php artisan filament:assets` must have run; most apps do it through `filament:upgrade` after `composer install`. An app that commits `public/js` commits `public/js/beegoodit/filament-i18n/` too.
+The picker is Filament's searchable select with every time zone, grouped by region and labelled with city, country and current offset (type a city, a country or an offset), on every screen size; larger screens also get the map, which loads nothing from outside the app (no CDN, no map tiles).
+
+The map's script and stylesheet are Filament assets (an Alpine component and a stylesheet loaded on demand), so `php artisan filament:assets` must have run; most apps do it through `filament:upgrade` after `composer install`. An app that commits `public/js` and `public/css` commits `public/js/beegoodit/filament-i18n/` and `public/css/beegoodit/filament-i18n/` too.
+
+### Building the map script
+
+The map's source is `resources/js/components/timezone-picker.js`; Leaflet comes from npm and is bundled into `dist/` (committed), so apps need no Node build for it:
+
+```bash
+cd packages/filament-i18n
+npm install
+npm run build
+```
+
+Rebuild after changing the source or updating Leaflet (`npm update leaflet`, `npm audit`).
 
 The display time zone, the browser's time zone cookie and `SetLocale` on Livewire updates are not part of the plugin: the service provider sets them for every panel.
 
