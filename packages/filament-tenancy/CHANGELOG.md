@@ -4,6 +4,12 @@ All notable changes to `filament-tenancy` will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+- A Team without a logo gets initials drawn by the app in its own colour (`laravel-initials-avatar`) instead of a picture from `ui-avatars.com`: no Team name goes to an outside service. `HasBranding` gets `avatarColour()`, so a Team model can declare `HasAvatarColour` without code.
+
+### Removed
+- `ThemeRenderer::getAvatarUrlFixScript()` and the script it added to every page: it only rewrote `ui-avatars.com` addresses.
+
 ### Added
 - Published tag `tenancy-migrations` now includes `create_teams_table` and `create_team_user_table` stubs for fresh Laravel apps (run before `add_team_branding`)
 

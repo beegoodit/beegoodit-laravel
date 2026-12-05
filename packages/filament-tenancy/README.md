@@ -199,7 +199,7 @@ The package provides a helper for applying dynamic team colors via CSS variables
 
 ### Why This Pattern?
 
-- **Static Default Color**: Always use a static color in `->colors()` to prevent avatar URL issues (ui-avatars.com doesn't understand oklch format)
+- **Static Default Color**: Always use a static color in `->colors()`; the Team's own colour is stored as hex and also used for its initials avatar
 - **CSS Variables**: Use render hook for dynamic theming via CSS variables
 - **Hex Storage**: Colors stored as hex strings in database (not oklch)
 - **Conversion**: Convert hex to oklch palette only for CSS variables

@@ -8,6 +8,7 @@ A monorepo containing reusable Laravel packages for BeeGoodIT applications.
 - **[beegoodit/eloquent-rich-crud](packages/eloquent-rich-crud)** - Guard Eloquent create/delete; route aggregates through `provision()` / `deprovision()`
 - **[beegoodit/laravel-file-storage](packages/laravel-file-storage)** - Unified S3/local file storage with automatic URL generation
 - **[beegoodit/laravel-public-resources](packages/laravel-public-resources)** - Public resource URLs: `public_id`, `{slug}-{publicId}`, locale+mount+type path helpers
+- **[beegoodit/laravel-initials-avatar](packages/laravel-initials-avatar)** - Initials avatars drawn by the app as inline SVG: no outside avatar service, a stable colour per name or the owner's own colour
 - **[beegoodit/laravel-cookie-consent](packages/laravel-cookie-consent)** - GDPR-compliant cookie consent banner
 - **[beegoodit/filament-i18n](packages/filament-i18n)** - User locale, timezone, and time format preferences
 - **[beegoodit/filament-user-avatar](packages/filament-user-avatar)** - User avatar upload and display

@@ -5,6 +5,7 @@ namespace BeegoodIT\FilamentPartners\Filament;
 use BeegoodIT\FilamentPartners\Enums\PartnerType;
 use BeegoodIT\FilamentPartners\Models\Partner;
 use BeegoodIT\FilamentPartners\Support\PartnerableTypes;
+use BeegoodIT\LaravelInitialsAvatar\InitialsAvatar;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
@@ -80,7 +81,7 @@ class PartnerTable
                 ->label(__('filament-partners::partner.logo_label'))
                 ->disk(config('filesystems.default') === 's3' ? 's3' : 'public')
                 ->circular()
-                ->defaultImageUrl(fn (Partner $record): string => 'https://ui-avatars.com/api/?name='.urlencode($record->name).'&size=64'),
+                ->defaultImageUrl(fn (Partner $record): string => InitialsAvatar::for((string) $record->name)->dataUri()),
             TextColumn::make('partnerable')
                 ->label(__('filament-partners::partner.partnerable_label'))
                 ->formatStateUsing(fn (Partner $record): string => PartnerableTypes::label($record->partnerable))

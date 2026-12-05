@@ -1,0 +1,57 @@
+{
+    "name": "beegoodit/laravel-initials-avatar",
+    "description": "Initials avatars drawn by the app as inline SVG: no request to an outside service, a stable colour per name or the owner's own colour, readable text",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "avatar",
+        "initials",
+        "svg",
+        "privacy",
+        "filament",
+        "beegoodit"
+    ],
+    "authors": [
+        {
+            "name": "BeegoodIT",
+            "email": "dev@beegoodit.de"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "illuminate/support": "^11.0|^12.0|^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^9.0"
+    },
+    "suggest": {
+        "filament/filament": "For InitialsAvatarProvider, the default avatar of a panel (Filament 4 or 5)"
+    },
+    "autoload": {
+        "psr-4": {
+            "BeegoodIT\\LaravelInitialsAvatar\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "BeegoodIT\\LaravelInitialsAvatar\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "BeegoodIT\\LaravelInitialsAvatar\\LaravelInitialsAvatarServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "format": "pint"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

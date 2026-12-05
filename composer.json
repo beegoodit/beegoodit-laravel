@@ -54,6 +54,7 @@
             "BeegoodIT\\FilamentGroupSettings\\": "packages/filament-group-settings/src/",
             "BeegoodIT\\FilamentTimeline\\": "packages/filament-timeline/src/",
             "BeegoodIT\\LaravelPublicResources\\": "packages/laravel-public-resources/src/",
+            "BeegoodIT\\LaravelInitialsAvatar\\": "packages/laravel-initials-avatar/src/",
             "BeegoodIT\\Pdf\\": "packages/laravel-pdf-renderer/src/"
         }
     },
@@ -68,6 +69,7 @@
             "BeegoodIT\\LaravelCookieConsent\\Tests\\": "packages/laravel-cookie-consent/tests/",
             "BeegoodIT\\LaravelFeedback\\Tests\\": "packages/laravel-feedback/tests/",
             "BeegoodIT\\LaravelPublicResources\\Tests\\": "packages/laravel-public-resources/tests/",
+            "BeegoodIT\\LaravelInitialsAvatar\\Tests\\": "packages/laravel-initials-avatar/tests/",
             "BeegoodIT\\FilamentI18n\\Tests\\": "packages/filament-i18n/tests/",
             "BeegoodIT\\FilamentUserAvatar\\Tests\\": "packages/filament-user-avatar/tests/",
             "BeegoodIT\\FilamentOAuth\\Tests\\": "packages/filament-oauth/tests/",

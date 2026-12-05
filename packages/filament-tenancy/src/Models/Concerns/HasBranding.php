@@ -3,6 +3,7 @@
 namespace BeegoodIT\FilamentTenancy\Models\Concerns;
 
 use BeegoodIT\LaravelFileStorage\Models\Concerns\HasStoredFiles;
+use BeegoodIT\LaravelInitialsAvatar\InitialsAvatar;
 use Filament\Support\Colors\Color;
 
 trait HasBranding
@@ -27,39 +28,27 @@ trait HasBranding
     }
 
     /**
-     * Get the avatar URL for Filament tenant menu.
-     * Overrides Filament's default to ensure hex colors are used (not oklch).
-     *
-     * @return string Avatar URL with hex background color
+     * The avatar for Filament's tenant menu: the logo, otherwise initials drawn by the app
+     * in the Team's own colour (`laravel-initials-avatar`). No name goes to an outside service.
      */
     public function getFilamentAvatarUrl(): ?string
     {
-        // Use logo if available
         $logoUrl = $this->getLogoUrl();
+
         if ($logoUrl) {
             return $logoUrl;
         }
 
-        // Generate ui-avatars.com URL with hex color
-        $name = str($this->name ?? '')
-            ->trim()
-            ->explode(' ')
-            ->map(fn (string $segment): string => filled($segment) ? mb_substr($segment, 0, 1) : '')
-            ->join(' ');
+        return InitialsAvatar::for((string) ($this->name ?? ''), $this->avatarColour())->dataUri();
+    }
 
-        // Get primary color as hex (accessor ensures hex format)
-        $primaryColor = $this->primary_color;
-
-        // If no primary color, use default amber hex
-        if (empty($primaryColor)) {
-            $primaryColor = '#f59e0b';
-        }
-
-        // Ensure hex format (remove # for URL)
-        $hexColor = ltrim((string) $primaryColor, '#');
-
-        return 'https://ui-avatars.com/api/?name='.urlencode($name)
-            .'&color=FFFFFF&background='.$hexColor;
+    /**
+     * The Team's own colour for its initials avatar; a model using this trait can declare
+     * `HasAvatarColour` and needs no code for it.
+     */
+    public function avatarColour(): ?string
+    {
+        return $this->primary_color;
     }
 
     /**
