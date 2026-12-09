@@ -30,6 +30,9 @@ use Illuminate\Support\Uri;
 use Illuminate\Validation\ValidationException;
 use Livewire\WithFileUploads;
 
+/**
+ * @property-read Schema $form
+ */
 class Profile extends Page implements HasForms
 {
     use InteractsWithForms, WithFileUploads;

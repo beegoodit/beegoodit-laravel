@@ -14,6 +14,9 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password as PasswordRule;
 
+/**
+ * @property-read Schema $form
+ */
 class Password extends Page implements HasForms
 {
     use InteractsWithForms;

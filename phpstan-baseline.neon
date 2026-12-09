@@ -1232,18 +1232,6 @@ parameters:
 			path: packages/filament-user-profile/src/Filament/Pages/Notifications.php
 
 		-
-			message: '#^Access to an undefined property BeegoodIT\\FilamentUserProfile\\Filament\\Pages\\Password\:\:\$form\.$#'
-			identifier: property.notFound
-			count: 3
-			path: packages/filament-user-profile/src/Filament/Pages/Password.php
-
-		-
-			message: '#^Access to an undefined property BeegoodIT\\FilamentUserProfile\\Filament\\Pages\\Profile\:\:\$form\.$#'
-			identifier: property.notFound
-			count: 2
-			path: packages/filament-user-profile/src/Filament/Pages/Profile.php
-
-		-
 			message: '#^Access to an undefined property Illuminate\\Contracts\\Auth\\MustVerifyEmail&Illuminate\\Foundation\\Auth\\User\:\:\$email_verified_at\.$#'
 			identifier: property.notFound
 			count: 1
