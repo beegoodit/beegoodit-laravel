@@ -281,8 +281,8 @@ To add additional fields or customize validation, you can extend the components:
 
 ## Requirements
 
-- PHP 8.2+
-- Laravel 11.0+ or 12.0+
+- PHP 8.3, 8.4 or 8.5
+- Laravel 12 or 13
 - Filament 4.0+
 - Livewire 3.0+
 - Flux UI 2.0+ (for public pages)

@@ -98,7 +98,7 @@ When a user creates or updates a model with this trait:
 
 ## Requirements
 
-- PHP 8.2+
+- PHP 8.3, 8.4 or 8.5
 - Laravel 12 or 13
 
 ## Testing

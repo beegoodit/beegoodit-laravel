@@ -221,8 +221,8 @@ php artisan team:create --name="Acme Corp" --no-user
 
 ## Requirements
 
-- PHP 8.2+
-- Laravel 11.0+ or 12.0+
+- PHP 8.3, 8.4 or 8.5
+- Laravel 12 or 13
 - Filament 4.0+
 - beegoodit/filament-user-avatar
 

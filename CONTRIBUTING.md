@@ -6,7 +6,7 @@ Thank you for your interest in contributing to the BeeGoodIT Laravel Packages mo
 
 ### Prerequisites
 
-- PHP 8.2 or higher
+- PHP 8.3, 8.4 or 8.5 (see [Supported versions](#supported-versions))
 - Composer
 - Git
 
@@ -56,6 +56,57 @@ composer format
 ```bash
 git commit -m "feat(package-name): description of your change"
 ```
+
+### Supported versions
+
+Every package supports the same versions of PHP, Laravel and Filament, so a host can combine them.
+
+**The rule**
+
+- Laravel and Filament: the current major and the one before it, for as long as the vendor still fixes security issues in it.
+- PHP: every version the current Laravel runs on that PHP still fixes security issues in.
+- A version leaves on the day its vendor's support ends. A new major enters when it is stable and our dependencies install on it.
+
+**Today (9 Dec 2026)**
+
+| | Supported |
+|---|---|
+| PHP | 8.3, 8.4, 8.5 |
+| Laravel | 12, 13 |
+| Filament | 4, 5 |
+
+In a package's `composer.json`:
+
+```json
+"php": "^8.3",
+"illuminate/support": "^12.0|^13.0",
+"filament/filament": "^4.0|^5.0"
+```
+
+Declare the whole range, not only the version you developed on, and do not add a version that is outside it.
+
+**The next dates**
+
+| Date | What happens | What we do |
+|---|---|---|
+| 31 Dec 2026 | PHP 8.2 ends | Nothing: already unsupported |
+| 15 Jan 2027 | Filament 4 gets security fixes only | It stays; new work targets Filament 5 |
+| 24 Feb 2027 | Laravel 12 ends | Remove `^12.0` from every package |
+| about Mar 2027 | Laravel 14 is expected | Add it once it is stable and our dependencies install |
+| 31 Dec 2027 | PHP 8.3 ends | Raise `php` to `^8.4` |
+| 15 Jan 2028 | Filament 4 ends | Remove `^4.0` |
+| 17 Mar 2028 | Laravel 13 ends | Remove `^13.0` |
+| no date | PHP 8.6 on Laravel's list of supported versions | Add it to CI |
+| no date | Filament 6 stable | The range becomes 5 and 6 |
+
+The rule and its reasons are recorded as decision 0209 in Octake (`.development/decisions/0209-supported-php-laravel-and-filament-versions.md`). When the range changes, update this section, the packages' `composer.json` files and the CI matrix in the same change.
+
+Known exceptions (9 Dec 2026), to be settled when the package is next worked on:
+
+- `filament-streaks` allows Filament 4 only.
+- `filament-connect` allows Laravel 12 only.
+- `filament-tenancy-plugins` and `filament-tenancy-roles` require PHP 8.4.
+- The monorepo's own tests run on Laravel 12 and Filament 5; Laravel 13 and Filament 4 are declared but not tested here.
 
 ### Code Style
 

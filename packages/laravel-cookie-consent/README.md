@@ -95,7 +95,7 @@ Copies PHP/views/`en`+`de` lang into ZIP-legal plugin paths. Does **not** copy t
 
 ## Requirements
 
-- PHP 8.2+
+- PHP 8.3, 8.4 or 8.5
 - Laravel 11–13
 - Livewire 3 or 4
 
