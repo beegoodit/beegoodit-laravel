@@ -16,6 +16,10 @@
             <exclude>packages/laravel-pdf-renderer/tests</exclude>
         </testsuite>
     </testsuites>
+    <php>
+        <!-- Testbench 10 no longer ships a key: sessions, cookies and Livewire need one. A fixed test value, no secret. -->
+        <env name="APP_KEY" value="base64:2fl+Ktvkfl+Fuz4Qp/A75G2RTiWVA/ZoKZvp6fiiM10="/>
+    </php>
     <source>
         <include>
             <directory>packages/*/src</directory>
