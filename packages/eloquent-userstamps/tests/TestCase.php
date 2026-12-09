@@ -2,6 +2,7 @@
 
 namespace BeegoodIT\EloquentUserstamps\Tests;
 
+use BeegoodIT\EloquentUserstamps\EloquentUserstampsServiceProvider;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Auth\User;
@@ -20,6 +21,11 @@ abstract class TestCase extends Orchestra
             Model::setConnectionResolver($this->app['db']);
             Model::setEventDispatcher($this->app['events']);
         }
+    }
+
+    protected function getPackageProviders($app): array
+    {
+        return [EloquentUserstampsServiceProvider::class];
     }
 
     protected function getEnvironmentSetUp($app): void
