@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace BeegoodIT\FilamentAi\Filament\Concerns;
 
+use BeegoodIT\FilamentAi\Audit\AiChanges;
 use BeegoodIT\FilamentAi\Models\Conversation;
 use BeegoodIT\FilamentAi\Services\AccessService;
 use BeegoodIT\FilamentAi\Services\ChatAttachmentMapper;
@@ -33,6 +34,8 @@ use Throwable;
 
 trait InteractsWithChat
 {
+    use InteractsWithAiChanges;
+
     public string $prompt = '';
 
     public string $chatMode = 'ask';
@@ -324,6 +327,7 @@ trait InteractsWithChat
                 }
 
                 $this->conversationId = $stream->conversationId ?? $this->conversationId;
+                app(AiChanges::class)->linkConversation($stream->invocationId, $this->conversationId);
             } else {
                 $response = $promptService->prompt(
                     $user,
@@ -335,6 +339,7 @@ trait InteractsWithChat
                 );
                 $this->streamingReply = (string) $response;
                 $this->conversationId = $response->conversationId ?? $this->conversationId;
+                app(AiChanges::class)->linkConversation($response->invocationId, $this->conversationId);
             }
 
             if ($this->conversationId !== null) {

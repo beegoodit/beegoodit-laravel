@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace BeegoodIT\FilamentAi\Filament\Pages;
 
+use BeegoodIT\FilamentAi\Audit\AuditAvailability;
 use BeegoodIT\FilamentAi\Capabilities\CapabilityDefinition;
 use BeegoodIT\FilamentAi\Capabilities\CapabilityRegistry;
 use BeegoodIT\FilamentAi\Filament\Concerns\ManagesMcpTokens;
@@ -190,7 +191,13 @@ class Settings extends Page implements HasForms
                             ]),
                         Tabs\Tab::make(__('filament-ai::ai.pages.settings.tabs.capabilities'))
                             ->icon('heroicon-o-adjustments-horizontal')
-                            ->schema($providerSections),
+                            ->schema([
+                                Text::make(__('filament-ai::ai.audit.settings_notice'))
+                                    ->color('warning')
+                                    ->visible(fn (): bool => ! AuditAvailability::ready())
+                                    ->columnSpanFull(),
+                                ...$providerSections,
+                            ]),
                         Tabs\Tab::make(__('filament-ai::ai.pages.settings.tabs.mcp'))
                             ->icon('heroicon-o-signal')
                             ->visible(fn (): bool => $this->offersRemoteMcp())

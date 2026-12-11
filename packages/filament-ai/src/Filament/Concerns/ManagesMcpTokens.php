@@ -4,15 +4,23 @@ declare(strict_types=1);
 
 namespace BeegoodIT\FilamentAi\Filament\Concerns;
 
+use BeegoodIT\FilamentAi\Audit\AiChanges;
+use BeegoodIT\FilamentAi\Audit\AuditAvailability;
+use BeegoodIT\FilamentAi\Audit\AuditColumns;
+use BeegoodIT\FilamentAi\Audit\RevertAiChanges;
 use BeegoodIT\FilamentAi\Filament\FilamentAiPlugin;
 use BeegoodIT\FilamentAi\Models\McpToken;
 use BeegoodIT\FilamentAi\Support\FilamentAi;
 use BeegoodIT\FilamentAi\Support\McpAvailability;
+use Filament\Actions\Action;
 use Filament\Notifications\Notification;
+use Filament\Support\Enums\Size;
 use Illuminate\Support\Collection;
 
 trait ManagesMcpTokens
 {
+    use NotifiesAboutRevert;
+
     public string $newMcpTokenLabel = '';
 
     public ?string $plainMcpToken = null;
@@ -144,5 +152,66 @@ JSON;
             ->title(__('filament-ai::ai.mcp.token_revoked_notice'))
             ->success()
             ->send();
+    }
+
+    /**
+     * How many changes made with this token can still be reverted; null while nothing is recorded.
+     */
+    public function mcpTokenOpenChanges(McpToken $token): ?int
+    {
+        if (! AuditAvailability::ready()) {
+            return null;
+        }
+
+        return app(AiChanges::class)->forMcpToken($token->getKey())->whereNull(AuditColumns::REVERTED_AT)->count();
+    }
+
+    /**
+     * Takes back everything that was changed with one of this owner's tokens (argument `token`).
+     */
+    public function revertMcpTokenChangesAction(): Action
+    {
+        return Action::make('revertMcpTokenChanges')
+            ->label(__('filament-ai::ai.audit.revert_all'))
+            ->link()
+            ->size(Size::Small)
+            ->color('danger')
+            ->requiresConfirmation()
+            ->modalHeading(__('filament-ai::ai.audit.revert_token_heading'))
+            ->modalDescription(fn (array $arguments): string => trans_choice(
+                'filament-ai::ai.audit.revert_description',
+                $count = $this->mcpTokenForRevert($arguments) instanceof McpToken
+                    ? (int) $this->mcpTokenOpenChanges($this->mcpTokenForRevert($arguments))
+                    : 0,
+                ['count' => $count],
+            ))
+            ->action(function (array $arguments): void {
+                $token = $this->mcpTokenForRevert($arguments);
+                $user = auth()->user();
+
+                if (! $token instanceof McpToken || $user === null || ! AuditAvailability::ready()) {
+                    return;
+                }
+
+                $this->notifyAboutRevert(
+                    app(RevertAiChanges::class)->handle(app(AiChanges::class)->forMcpToken($token->getKey()), $user),
+                );
+            });
+    }
+
+    /**
+     * Only a token of the current owner, whatever id the client sent.
+     *
+     * @param  array<string, mixed>  $arguments
+     */
+    protected function mcpTokenForRevert(array $arguments): ?McpToken
+    {
+        $tokenId = $arguments['token'] ?? null;
+
+        if (! is_scalar($tokenId) || ! McpAvailability::packagePresent()) {
+            return null;
+        }
+
+        return McpToken::query()->forTenant(FilamentAi::subject())->whereKey($tokenId)->first();
     }
 }

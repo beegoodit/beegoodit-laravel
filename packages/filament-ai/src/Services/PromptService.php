@@ -69,13 +69,16 @@ class PromptService
         $this->guardPrompt($user);
         $settings = FilamentAi::settingsModel()::forCurrentTenant();
         $agent = $this->makeAgent($user, $conversationId, $settings, $mode);
+        $provider = $this->resolveProvider($settings);
+        $model = $this->resolveModel($settings, $model);
+        $this->rememberModelForAudit($provider, $model);
 
         return $this->withProviderKey($settings, fn () => $this->prepareAgent($agent, $user, $conversationId)
             ->prompt(
                 $message,
                 $attachments,
-                provider: $this->resolveProvider($settings),
-                model: $this->resolveModel($settings, $model),
+                provider: $provider,
+                model: $model,
                 timeout: (int) config('filament-ai.timeout', 120),
             ));
     }
@@ -94,15 +97,28 @@ class PromptService
         $this->guardPrompt($user);
         $settings = FilamentAi::settingsModel()::forCurrentTenant();
         $agent = $this->makeAgent($user, $conversationId, $settings, $mode);
+        $provider = $this->resolveProvider($settings);
+        $model = $this->resolveModel($settings, $model);
+        $this->rememberModelForAudit($provider, $model);
 
         return $this->withProviderKey($settings, fn () => $this->prepareAgent($agent, $user, $conversationId)
             ->stream(
                 $message,
                 $attachments,
-                provider: $this->resolveProvider($settings),
-                model: $this->resolveModel($settings, $model),
+                provider: $provider,
+                model: $model,
                 timeout: (int) config('filament-ai.timeout', 120),
             ));
+    }
+
+    /**
+     * Tells the tool context which provider and model answer this turn, so the audit can name them.
+     */
+    protected function rememberModelForAudit(Lab|string $provider, ?string $model): void
+    {
+        $context = app(ToolContext::class);
+        $context->provider = $provider instanceof Lab ? $provider->value : $provider;
+        $context->model = $model;
     }
 
     protected function resolveModel(?Setting $settings, ?string $model): ?string

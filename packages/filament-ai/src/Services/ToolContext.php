@@ -35,6 +35,11 @@ class ToolContext
 
     public ChatMode $mode = ChatMode::Ask;
 
+    /** Provider and model of the running chat turn, for the audit; unknown over MCP. */
+    public ?string $provider = null;
+
+    public ?string $model = null;
+
     public function __construct(
         int|string|null $tenantId = null,
         ?Authenticatable $user = null,
@@ -85,6 +90,8 @@ class ToolContext
         $this->user = null;
         $this->conversationId = null;
         $this->mode = ChatMode::Ask;
+        $this->provider = null;
+        $this->model = null;
     }
 
     public function tenantId(): int|string|null

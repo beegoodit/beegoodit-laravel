@@ -64,4 +64,6 @@
             </ul>
         @endif
     </section>
+
+    @include('filament-ai::pages.partials.chat-changes')
 </div>
