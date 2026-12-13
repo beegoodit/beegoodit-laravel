@@ -10,6 +10,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\Middleware\RateLimited;
 use Illuminate\Queue\SerializesModels;
+use Throwable;
 
 class SendMessageJob implements ShouldQueue
 {
@@ -62,7 +63,15 @@ class SendMessageJob implements ShouldQueue
         }
 
         // Resolve Content
-        $content = $this->message->resolveContent();
+        try {
+            $content = $this->message->resolveContentOrFail();
+        } catch (Throwable $e) {
+            report($e);
+            $this->message->update(['delivery_status' => 'failed', 'error_message' => $e->getMessage()]);
+
+            return;
+        }
+
         $payload = (array) $content;
 
         // Ensure we have a data key and message_id for tracking

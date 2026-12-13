@@ -8,7 +8,9 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\MassPrunable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use RuntimeException;
 use Spatie\ModelStates\HasStates;
+use Throwable;
 
 class Message extends Model
 {
@@ -63,7 +65,28 @@ class Message extends Model
         return $this->belongsTo(PushSubscription::class);
     }
 
+    /**
+     * The content for display. A message that can no longer be read (for example because its
+     * notification class was removed from the app) gives a placeholder with the reason.
+     */
     public function resolveContent(): object
+    {
+        try {
+            return $this->resolveContentOrFail();
+        } catch (Throwable $e) {
+            return (object) [
+                'title' => 'Error resolving content',
+                'body' => $e->getMessage(),
+            ];
+        }
+    }
+
+    /**
+     * The content for sending: throws instead of giving a placeholder, so no error text reaches a user.
+     *
+     * @throws Throwable
+     */
+    public function resolveContentOrFail(): object
     {
         // 1. If we have static content (manual broadcast), return it
         if ($this->content) {
@@ -72,23 +95,20 @@ class Message extends Model
 
         // 2. If we have a notification type, try to re-hydrate it
         if ($this->notification_type && isset($this->data['serialized'])) {
-            try {
-                $notification = unserialize($this->data['serialized']);
+            $notification = unserialize($this->data['serialized']);
 
-                $notifiable = $this->pushSubscription->user;
-                $webPushMessage = $notification->toWebPush($notifiable);
-
-                if (! $webPushMessage instanceof \BeegoodIT\LaravelPwa\Messages\WebPushMessage) {
-                    $webPushMessage = (new \BeegoodIT\LaravelPwa\Messages\WebPushMessage)->title($webPushMessage);
-                }
-
-                return (object) $webPushMessage->toArray();
-            } catch (\Exception $e) {
-                return (object) [
-                    'title' => 'Error resolving content',
-                    'body' => $e->getMessage(),
-                ];
+            if ($notification instanceof \__PHP_Incomplete_Class) {
+                throw new RuntimeException("The notification class {$this->notification_type} no longer exists.");
             }
+
+            $notifiable = $this->pushSubscription->user;
+            $webPushMessage = $notification->toWebPush($notifiable);
+
+            if (! $webPushMessage instanceof \BeegoodIT\LaravelPwa\Messages\WebPushMessage) {
+                $webPushMessage = (new \BeegoodIT\LaravelPwa\Messages\WebPushMessage)->title($webPushMessage);
+            }
+
+            return (object) $webPushMessage->toArray();
         }
 
         return (object) [
