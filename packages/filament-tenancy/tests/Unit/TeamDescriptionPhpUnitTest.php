@@ -4,12 +4,14 @@ namespace BeegoodIT\FilamentTenancy\Tests\Unit;
 
 use BeegoodIT\FilamentI18n\FilamentI18nServiceProvider;
 use BeegoodIT\FilamentTenancy\Filament\Schemas\BrandingSchema;
+use BeegoodIT\FilamentTenancy\FilamentTenancyServiceProvider;
 use BeegoodIT\FilamentTenancy\Models\Concerns\HasBranding;
 use BeegoodIT\FilamentTenancy\Support\TeamTable;
 use BeegoodIT\FilamentTenancy\Tests\TestCase;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\ServiceProvider;
 
 class TeamDescriptionPhpUnitTest extends TestCase
 {
@@ -37,21 +39,40 @@ class TeamDescriptionPhpUnitTest extends TestCase
         $this->assertTrue(Schema::hasColumn('clubs', 'description'));
     }
 
-    public function test_migration_leaves_a_table_alone_that_already_has_the_description(): void
+    public function test_rolling_the_migration_back_removes_only_the_description(): void
     {
-        $this->createClubsTable(withDescription: true);
-        DescribedTeam::query()->create(['name' => 'Club', 'description' => ['en' => '<p>Kept</p>']]);
-
+        $this->createClubsTable();
         $this->descriptionMigration()->up();
 
-        $this->assertSame('Kept', DescribedTeam::query()->sole()->getDescriptionText('en'));
+        $this->descriptionMigration()->down();
+
+        $this->assertFalse(Schema::hasColumn('clubs', 'description'));
+        $this->assertTrue(Schema::hasColumn('clubs', 'name'));
     }
 
-    public function test_migration_does_nothing_before_the_teams_table_exists(): void
+    public function test_no_migration_runs_by_itself_because_the_app_owns_the_team_table(): void
     {
-        $this->descriptionMigration()->up();
+        $packagePaths = array_filter(
+            app('migrator')->paths(),
+            fn (string $path): bool => str_contains((string) realpath($path), 'filament-tenancy'),
+        );
 
-        $this->assertFalse(Schema::hasTable('clubs'));
+        $this->assertSame([], $packagePaths);
+    }
+
+    public function test_the_migration_is_published_on_its_own(): void
+    {
+        $published = ServiceProvider::pathsToPublish(FilamentTenancyServiceProvider::class, 'tenancy-description-migration');
+
+        $this->assertCount(1, $published);
+        $this->assertFileExists((string) array_key_first($published));
+        $this->assertStringEndsWith('_add_description_to_teams_table.php', (string) reset($published));
+
+        // The create template already has the column: publishing both would add it twice.
+        $this->assertArrayNotHasKey(
+            (string) array_key_first($published),
+            ServiceProvider::pathsToPublish(FilamentTenancyServiceProvider::class, 'tenancy-migrations'),
+        );
     }
 
     public function test_a_team_model_with_the_branding_helper_saves_and_reads_the_description(): void
@@ -115,7 +136,7 @@ class TeamDescriptionPhpUnitTest extends TestCase
 
     private function descriptionMigration(): object
     {
-        return require __DIR__.'/../../database/migrations/2026_11_29_000001_add_description_to_teams_table.php';
+        return require __DIR__.'/../../database/migrations/add_description_to_teams_table.php.stub';
     }
 }
 

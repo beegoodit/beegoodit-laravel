@@ -25,7 +25,20 @@ On a **fresh Laravel app** this publishes three migrations (in order):
 2. **create_team_user_table** – pivot `team_user` with `team_id`, `user_id` (foreign keys with cascade on delete), `timestamps`
 3. **add_team_branding** – adds to existing `teams` table: `logo`, `primary_color`, `secondary_color`, `oauth_provider`, `oauth_tenant_id`
 
-Columns added to the package later arrive as regular migrations that run with `php artisan migrate`, without publishing. They take the table name from the Team model (`filament-tenancy.team_model`, default `App\Models\Team`) and skip a column that is already there. First of these: the translatable `description`. New apps get it from the create template.
+The app owns the `teams` table, so the package never changes it by itself: columns added to the package later come as migrations to publish, each with its own tag. New apps get them from the create template.
+
+| Column | Publish tag |
+|---|---|
+| `description` (translatable) | `tenancy-description-migration` |
+
+An app whose `teams` table has no `description` yet:
+
+```bash
+php artisan vendor:publish --tag=tenancy-description-migration
+php artisan migrate
+```
+
+Do not publish it if the column is already there. Until the column exists, the branding form leaves the description out. The table name comes from the Team model (`filament-tenancy.team_model`, default `App\Models\Team`).
 
 **If you already have `teams` and `team_user`:** After publishing, delete the `*_create_teams_table.php` and `*_create_team_user_table.php` files from `database/migrations` so only `add_team_branding` runs when you migrate.
 
