@@ -19,7 +19,8 @@ use Illuminate\Support\Facades\Auth;
 
 /**
  * The user's language, time zone and time format. Empty language or time zone means automatic:
- * the browser's. Registered by FilamentI18nPlugin.
+ * the browser's; `filament-i18n.automatic_locale` and `automatic_timezone` turn that choice off.
+ * Registered by FilamentI18nPlugin.
  */
 class LanguageAndRegion extends Page implements HasForms
 {
@@ -69,8 +70,12 @@ class LanguageAndRegion extends Page implements HasForms
 
         // The map starts on the time zone in use, so switching automatic off begins from what the user sees now.
         $this->form->fill([
-            'locale' => filled($chosenLocale) ? $chosenLocale : self::AUTOMATIC_LOCALE,
-            'timezone_automatic' => blank($chosenTimezone),
+            'locale' => match (true) {
+                filled($chosenLocale) => $chosenLocale,
+                self::offersAutomaticLocale() => self::AUTOMATIC_LOCALE,
+                default => FilamentI18n::resolveLocale(null),
+            },
+            'timezone_automatic' => self::offersAutomaticTimezone() && blank($chosenTimezone),
             'timezone' => FilamentI18n::resolveTimezone(is_string($chosenTimezone) ? $chosenTimezone : null),
             'time_format' => $user->time_format ?? '24h',
         ]);
@@ -88,10 +93,15 @@ class LanguageAndRegion extends Page implements HasForms
                             ->label(__('filament-i18n::messages.locale'))
                             ->hiddenLabel()
                             ->options([
-                                self::AUTOMATIC_LOCALE => __('filament-i18n::messages.automatic_browser'),
+                                ...self::offersAutomaticLocale()
+                                    ? [self::AUTOMATIC_LOCALE => __('filament-i18n::messages.automatic_browser')]
+                                    : [],
                                 ...FilamentI18n::localeOptions(),
                             ])
-                            ->in([self::AUTOMATIC_LOCALE, ...FilamentI18n::availableLocales()])
+                            ->in([
+                                ...self::offersAutomaticLocale() ? [self::AUTOMATIC_LOCALE] : [],
+                                ...FilamentI18n::availableLocales(),
+                            ])
                             ->inline()
                             ->required(),
                     ]),
@@ -100,12 +110,13 @@ class LanguageAndRegion extends Page implements HasForms
                     ->schema([
                         Toggle::make('timezone_automatic')
                             ->label(__('filament-i18n::messages.automatic_browser'))
+                            ->visible(self::offersAutomaticTimezone())
                             ->live(),
                         TimezonePicker::make('timezone')
                             ->label(__('filament-i18n::messages.timezone'))
                             ->hiddenLabel()
-                            ->visible(fn (Get $get): bool => ! $get('timezone_automatic'))
-                            ->required(fn (Get $get): bool => ! $get('timezone_automatic')),
+                            ->visible(fn (Get $get): bool => ! $this->isTimezoneAutomatic($get('timezone_automatic')))
+                            ->required(fn (Get $get): bool => ! $this->isTimezoneAutomatic($get('timezone_automatic'))),
                     ]),
                 Section::make(__('filament-i18n::messages.time_format'))
                     ->description(__('filament-i18n::messages.time_format_help'))
@@ -137,7 +148,7 @@ class LanguageAndRegion extends Page implements HasForms
 
         $user->forceFill([
             'locale' => $locale,
-            'timezone' => $data['timezone_automatic'] ? null : $data['timezone'],
+            'timezone' => $this->isTimezoneAutomatic($data['timezone_automatic'] ?? false) ? null : $data['timezone'],
             'time_format' => $data['time_format'],
         ])->save();
 
@@ -153,5 +164,20 @@ class LanguageAndRegion extends Page implements HasForms
             ->success()
             ->title(__('filament-i18n::messages.settings_saved'))
             ->send();
+    }
+
+    private function isTimezoneAutomatic(mixed $switch): bool
+    {
+        return self::offersAutomaticTimezone() && (bool) $switch;
+    }
+
+    private static function offersAutomaticLocale(): bool
+    {
+        return (bool) config('filament-i18n.automatic_locale', true);
+    }
+
+    private static function offersAutomaticTimezone(): bool
+    {
+        return (bool) config('filament-i18n.automatic_timezone', true);
     }
 }

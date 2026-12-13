@@ -5,6 +5,7 @@ All notable changes to `filament-tenancy` will be documented in this file.
 ## [Unreleased]
 
 ### Changed
+- The migration that adds `description` to the team table is published again (tag `tenancy-description-migration`) and no longer runs by itself: the app owns that table. **Upgrade:** an app without the column publishes it and migrates. An app that has the column does nothing; if the automatic migration ran there, its row `2026_11_29_000001_add_description_to_teams_table` in the `migrations` table stays and is harmless.
 - A Team without a logo gets initials drawn by the app in its own colour (`laravel-initials-avatar`) instead of a picture from `ui-avatars.com`: no Team name goes to an outside service. `HasBranding` gets `avatarColour()`, so a Team model can declare `HasAvatarColour` without code.
 
 ### Removed

@@ -183,6 +183,27 @@ use BeegoodIT\FilamentI18n\FilamentI18nPlugin;
 $panel->plugin(FilamentI18nPlugin::make());
 ```
 
+### Without "Automatic"
+
+Where there is no browser (queue jobs, mails), automatic falls back to the app's language and `fallback_timezone`. An app that needs the user's real value there turns the choice off, for each on its own:
+
+```php
+// config/filament-i18n.php
+return [
+    'automatic_locale' => false,
+    'automatic_timezone' => false,
+];
+```
+
+The page then always saves a chosen value, and in a new app the column does not have to be nullable.
+
+**Changing a setting in an app that has users:**
+
+- **Turning it off:** the setting changes the page, not the data. Users on automatic keep their empty value, and it still resolves to the browser's or the app's, until they save the page. If the app needs a real value for everyone, fill the empty ones in a migration (with the app's default: the browser's value is not stored anywhere) and make the column `NOT NULL`.
+- **Turning it on:** make the column nullable first, otherwise saving "Automatic" fails. Values already saved stay as they are.
+
+### The time zone map
+
 The map loads region boundaries from `public/data/timezones-tiny.geojson`; publish it once per app (and commit it):
 
 ```bash
