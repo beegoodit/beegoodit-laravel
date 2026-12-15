@@ -89,7 +89,7 @@ return [
     'View Recovery Codes' => 'View Recovery Codes',
     'Hide Recovery Codes' => 'Hide Recovery Codes',
     'Regenerate Codes' => 'Regenerate Codes',
-    'Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate Codes above.' => 'Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate Codes above.',
+    'Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate Codes above.' => 'Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate Codes.',
     'or, enter the code manually' => 'or, enter the code manually',
     'Back' => 'Back',
     'Confirm' => 'Confirm',

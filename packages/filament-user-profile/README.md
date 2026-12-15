@@ -126,6 +126,28 @@ php artisan migrate
 
 If the columns are missing, a warning will be logged and the page will be hidden from navigation.
 
+The `User` model needs Fortify's `TwoFactorAuthenticatable` trait.
+
+**What it does for a user with two-factor on:**
+
+- `/me/login` asks for the code from their app, or a recovery code, after the password and also after an emailed sign-in code. Fortify keeps the secrets and checks the codes; a code and a recovery code work once. Five wrong answers block that user's next ones for a minute, from every address. This is not an option: it applies wherever Fortify's two-factor feature is on.
+- The recovery codes are shown right after the setup. Showing them later, renewing them and switching two-factor off ask for the password, or for a code if the user has none.
+
+**What it does not cover:**
+
+- Signing in with Discord or Microsoft (`filament-oauth`) does not ask for the code; those accounts have their own two-factor.
+- Other panels with their own `->login()`. Give them the same step: `->multiFactorAuthentication([app(\BeegoodIT\FilamentUserProfile\Auth\FortifyTwoFactor::class)])`.
+
+> **Before you update an app from a version without this step:** users who switched two-factor on were never asked for a code and never saw their recovery codes. If the code is no longer in their app, they are locked out. Count them first, then tell them, or switch it off for them:
+>
+> ```php
+> // In the app: php artisan tinker
+> User::whereNotNull('two_factor_confirmed_at')->count();
+>
+> // Switch it off for one user, also when somebody lost their phone and their recovery codes
+> app(\Laravel\Fortify\Actions\DisableTwoFactorAuthentication::class)($user);
+> ```
+
 ### 4. Translations (Optional)
 
 The package includes translations for English, German, Spanish, Romanian, Hungarian, and Croatian. Translations are automatically loaded and available without any setup.
@@ -386,7 +408,7 @@ protected static bool $shouldRegisterNavigation = false;
 - PHP 8.3, 8.4 or 8.5
 - Laravel 12 or 13
 - Filament 4.0+
-- Laravel Fortify (for Two-Factor Authentication page)
+- Laravel Fortify 1.31+ (installed with the package; used for two-factor authentication only)
 
 ## Troubleshooting
 
