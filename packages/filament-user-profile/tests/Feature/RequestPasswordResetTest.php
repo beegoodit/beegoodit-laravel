@@ -7,6 +7,7 @@ use BeegoodIT\FilamentUserProfile\Tests\PanelTestCase;
 use Filament\Auth\Notifications\ResetPassword;
 use Filament\Facades\Filament;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Timebox;
 use Livewire\Features\SupportTesting\Testable;
 use Livewire\Livewire;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -47,6 +48,29 @@ class RequestPasswordResetTest extends PanelTestCase
         $this->request($user->email)->assertNotified(__('filament-user-profile::auth.password_reset.sent_title'));
 
         Notification::assertSentToTimes($user, ResetPassword::class, 1);
+    }
+
+    public function test_every_request_takes_at_least_the_same_time(): void
+    {
+        Notification::fake();
+        $timebox = new class extends Timebox
+        {
+            /** @var list<int> */
+            public array $durations = [];
+
+            public function call(callable $callback, int $microseconds): mixed
+            {
+                $this->durations[] = $microseconds;
+
+                return $callback($this);
+            }
+        };
+        $this->app->instance(Timebox::class, $timebox);
+
+        $this->request('nobody@example.com');
+        $this->request($this->user()->email);
+
+        $this->assertCount(2, array_filter($timebox->durations, fn (int $duration): bool => $duration >= RequestPasswordReset::MINIMUM_MICROSECONDS));
     }
 
     /**
