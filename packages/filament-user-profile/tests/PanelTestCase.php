@@ -9,6 +9,7 @@ use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider;
@@ -145,6 +146,7 @@ abstract class PanelTestCase extends TestCase
 
 class PanelUser extends Authenticatable implements FilamentUser
 {
+    use Notifiable;
     use TwoFactorAuthenticatable;
 
     protected $table = 'users';

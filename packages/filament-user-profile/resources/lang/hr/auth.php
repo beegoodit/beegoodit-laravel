@@ -47,4 +47,8 @@ return [
         'regenerate_description' => 'Kodovi koje sada imaš prestat će vrijediti.',
         'save_codes' => 'Spremi ove kodove sada, na primjer u upravitelj lozinki. Ako izgubiš telefon, jedan od njih trebat će ti za prijavu.',
     ],
+    'password_reset' => [
+        'sent_title' => 'Provjeri e-poštu',
+        'sent_body' => 'Ako postoji račun s ovom adresom, poslali smo na nju poveznicu za ponovno postavljanje lozinke. To može potrajati nekoliko minuta; provjeri i mapu neželjene pošte.',
+    ],
 ];

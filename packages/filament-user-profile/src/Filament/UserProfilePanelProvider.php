@@ -5,6 +5,7 @@ namespace BeegoodIT\FilamentUserProfile\Filament;
 use BeegoodIT\FilamentOAuth\FilamentSocialitePluginHelper;
 use BeegoodIT\FilamentUserProfile\Auth\FortifyTwoFactor;
 use BeegoodIT\FilamentUserProfile\Enums\SignInMethod;
+use BeegoodIT\FilamentUserProfile\Filament\Auth\RequestPasswordReset;
 use BeegoodIT\FilamentUserProfile\Filament\Auth\SignIn;
 use BeegoodIT\FilamentUserProfile\Filament\Pages\Appearance;
 use BeegoodIT\FilamentUserProfile\Filament\Pages\Dashboard;
@@ -58,7 +59,7 @@ class UserProfilePanelProvider extends PanelProvider
         }
 
         if (config('filament-user-profile.password_reset', false)) {
-            $panel->passwordReset();
+            $panel->passwordReset(RequestPasswordReset::class);
         }
 
         if (config('filament-user-profile.email_change_verification', false)) {

@@ -47,4 +47,8 @@ return [
         'regenerate_description' => 'Los códigos que tienes ahora dejarán de funcionar.',
         'save_codes' => 'Guarda estos códigos ahora, por ejemplo en un gestor de contraseñas. Si pierdes el teléfono, necesitarás uno de ellos para iniciar sesión.',
     ],
+    'password_reset' => [
+        'sent_title' => 'Revisa tu correo',
+        'sent_body' => 'Si existe una cuenta con esta dirección, le hemos enviado un enlace para restablecer la contraseña. Puede tardar unos minutos; revisa también la carpeta de spam.',
+    ],
 ];
