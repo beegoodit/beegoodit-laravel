@@ -4,7 +4,6 @@ use BeegoodIT\FilamentTimeline\Components\TimelineWidget;
 use BeegoodIT\FilamentTimeline\Data\TimelineEntry;
 use BeegoodIT\FilamentTimeline\Tests\TestCase;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 
 // Mock context for Subject

@@ -27,6 +27,26 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Automatic Language and Time Zone
+    |--------------------------------------------------------------------------
+    |
+    | Whether the page "Language & region" offers "Automatic (browser)" for
+    | each. Automatic is saved as empty. Turn one off if the app needs a real
+    | value where there is no browser (queue jobs, mails).
+    |
+    | These settings change the page, not the saved data. In an app with users:
+    | - Turning one on: make its column nullable first, otherwise saving
+    |   "Automatic" fails.
+    | - Turning one off: users on automatic keep their empty value until they
+    |   save the page. To give everyone a real value, fill the empty ones in
+    |   a migration and make the column NOT NULL.
+    |
+    */
+    'automatic_locale' => true,
+    'automatic_timezone' => true,
+
+    /*
+    |--------------------------------------------------------------------------
     | Locale Metadata
     |--------------------------------------------------------------------------
     |

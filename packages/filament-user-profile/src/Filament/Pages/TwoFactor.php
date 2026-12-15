@@ -2,15 +2,23 @@
 
 namespace BeegoodIT\FilamentUserProfile\Filament\Pages;
 
+use BeegoodIT\FilamentUserProfile\Auth\FortifyTwoFactor;
 use BeegoodIT\FilamentUserProfile\UserProfileHelper;
+use Closure;
 use Exception;
+use Filament\Actions\Action;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Panel;
 use Filament\Schemas\Schema;
+use Filament\Support\Enums\Width;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\ValidationException;
 use Laravel\Fortify\Actions\ConfirmTwoFactorAuthentication;
 use Laravel\Fortify\Actions\DisableTwoFactorAuthentication;
 use Laravel\Fortify\Actions\EnableTwoFactorAuthentication;
@@ -44,9 +52,19 @@ class TwoFactor extends Page implements HasForms
     #[Validate('required|string|size:6', onUpdate: false)]
     public string $code = '';
 
+    /**
+     * Filled only right after the setup or once the user has confirmed who they are: public properties reach the browser.
+     *
+     * @var array<int, string>
+     */
+    #[Locked]
     public array $recoveryCodes = [];
 
-    public bool $showRecoveryCodes = false;
+    /**
+     * Without confirmation, the setup is done when it starts; its recovery codes are shown once, when the dialog closes.
+     */
+    #[Locked]
+    public bool $setupWithoutConfirmation = false;
 
     protected static \BackedEnum|string|null $navigationIcon = 'heroicon-o-shield-check';
 
@@ -115,36 +133,18 @@ class TwoFactor extends Page implements HasForms
 
         $user = Auth::user();
 
-        if (Fortify::confirmsTwoFactorAuthentication() && property_exists($user, 'two_factor_confirmed_at') && is_null($user->two_factor_confirmed_at)) {
+        // A setup that was started and never confirmed.
+        if (Fortify::confirmsTwoFactorAuthentication() && filled($user->getAttribute('two_factor_secret')) && blank($user->getAttribute('two_factor_confirmed_at'))) {
             $disableTwoFactorAuthentication($user);
         }
 
         $this->twoFactorEnabled = $this->checkTwoFactorEnabled($user);
         $this->requiresConfirmation = Features::optionEnabled(Features::twoFactorAuthentication(), 'confirm');
-
-        $this->loadRecoveryCodes();
     }
 
-    /**
-     * Check if two-factor authentication is enabled for the user.
-     */
-    private function checkTwoFactorEnabled($user): bool
+    private function checkTwoFactorEnabled(Authenticatable $user): bool
     {
-        if (method_exists($user, 'hasEnabledTwoFactorAuthentication')) {
-            try {
-                return $user->hasEnabledTwoFactorAuthentication();
-            } catch (\Exception) {
-                // Method exists but might throw an error, fall through to fallback
-            }
-        }
-
-        // Fallback: check if two_factor_secret exists and is not null
-        if (property_exists($user, 'two_factor_secret')) {
-            return ! empty($user->two_factor_secret);
-        }
-
-        // If neither method nor property exists, 2FA is not enabled
-        return false;
+        return app(FortifyTwoFactor::class)->isEnabled($user);
     }
 
     /**
@@ -154,11 +154,15 @@ class TwoFactor extends Page implements HasForms
     {
         $user = Auth::user();
 
+        // The setup shows the secret, so it must not open again for a user who already has two-factor on.
+        abort_if($this->checkTwoFactorEnabled($user), Response::HTTP_FORBIDDEN);
+
         try {
             $enableTwoFactorAuthentication($user);
 
             if (! $this->requiresConfirmation) {
                 $this->twoFactorEnabled = $this->checkTwoFactorEnabled($user);
+                $this->setupWithoutConfirmation = $this->twoFactorEnabled;
             }
 
             $this->loadSetupData();
@@ -194,7 +198,7 @@ class TwoFactor extends Page implements HasForms
             }
 
             if ($user->two_factor_secret) {
-                $this->manualSetupKey = decrypt($user->two_factor_secret);
+                $this->manualSetupKey = Fortify::currentEncrypter()->decrypt($user->two_factor_secret);
             } else {
                 throw new Exception('Two factor secret not found');
             }
@@ -235,21 +239,36 @@ class TwoFactor extends Page implements HasForms
     {
         $this->validate();
 
+        $user = Auth::user();
+
+        // Confirming again would show the recovery codes without the password.
+        abort_if($this->checkTwoFactorEnabled($user), Response::HTTP_FORBIDDEN);
+
+        $error = app(FortifyTwoFactor::class)->throttle($user, function () use ($confirmTwoFactorAuthentication, $user): bool {
+            try {
+                $confirmTwoFactorAuthentication($user, $this->code);
+
+                return true;
+            } catch (ValidationException) {
+                return false;
+            }
+        }, 'code_invalid');
+
         try {
-            $confirmTwoFactorAuthentication(Auth::user(), $this->code);
+            throw_if($error !== null, ValidationException::withMessages(['code' => $error]));
 
             $this->closeModal();
 
             $this->twoFactorEnabled = true;
-            $this->loadRecoveryCodes();
+            $this->revealRecoveryCodes();
 
             Notification::make()
                 ->success()
                 ->title(__('filament-user-profile::messages.Two-Factor Authentication Enabled'))
                 ->body(__('filament-user-profile::messages.Two-factor authentication has been successfully enabled for your account.'))
                 ->send();
-        } catch (Exception) {
-            $this->addError('code', __('filament-user-profile::messages.Invalid verification code. Please try again.'));
+        } catch (ValidationException $exception) {
+            $this->addError('code', $exception->validator->errors()->first('code'));
 
             Notification::make()
                 ->danger()
@@ -270,22 +289,95 @@ class TwoFactor extends Page implements HasForms
         $this->resetErrorBag();
     }
 
-    /**
-     * Disable two-factor authentication for the user.
-     */
-    public function disable(DisableTwoFactorAuthentication $disableTwoFactorAuthentication): void
+    public function disableTwoFactorAction(): Action
     {
-        $disableTwoFactorAuthentication(Auth::user());
+        return $this->confirmedAction('disableTwoFactor')
+            ->label(__('filament-user-profile::messages.Disable 2FA'))
+            ->icon('heroicon-o-shield-exclamation')
+            ->color('danger')
+            ->modalDescription(__('filament-user-profile::auth.two_factor.disable_description'))
+            ->action(function (DisableTwoFactorAuthentication $disableTwoFactorAuthentication): void {
+                $disableTwoFactorAuthentication(Auth::user());
 
-        $this->twoFactorEnabled = false;
+                $this->twoFactorEnabled = false;
+                $this->recoveryCodes = [];
+
+                Notification::make()
+                    ->success()
+                    ->title(__('filament-user-profile::messages.Two-Factor Authentication Disabled'))
+                    ->body(__('filament-user-profile::messages.Two-factor authentication has been successfully disabled for your account.'))
+                    ->send();
+            });
+    }
+
+    public function showRecoveryCodesAction(): Action
+    {
+        return $this->confirmedAction('showRecoveryCodes')
+            ->label(__('filament-user-profile::messages.View Recovery Codes'))
+            ->icon('heroicon-o-eye')
+            ->modalDescription(__('filament-user-profile::auth.two_factor.confirm_description'))
+            ->action(fn () => $this->revealRecoveryCodes());
+    }
+
+    public function regenerateRecoveryCodesAction(): Action
+    {
+        return $this->confirmedAction('regenerateRecoveryCodes')
+            ->label(__('filament-user-profile::messages.Regenerate Codes'))
+            ->icon('heroicon-o-arrow-path')
+            ->color('gray')
+            ->modalDescription(__('filament-user-profile::auth.two_factor.regenerate_description'))
+            ->action(function (GenerateNewRecoveryCodes $generateNewRecoveryCodes): void {
+                $generateNewRecoveryCodes(Auth::user());
+
+                $this->revealRecoveryCodes();
+
+                Notification::make()
+                    ->success()
+                    ->title(__('filament-user-profile::messages.Recovery Codes Regenerated'))
+                    ->body(__('filament-user-profile::messages.New recovery codes have been generated. Please save them in a secure location.'))
+                    ->send();
+            });
+    }
+
+    public function hideRecoveryCodes(): void
+    {
         $this->recoveryCodes = [];
-        $this->showRecoveryCodes = false;
+    }
 
-        Notification::make()
-            ->success()
-            ->title(__('filament-user-profile::messages.Two-Factor Authentication Disabled'))
-            ->body(__('filament-user-profile::messages.Two-factor authentication has been successfully disabled for your account.'))
-            ->send();
+    /**
+     * An open session alone must not weaken the account: the user confirms with their password, or, without one
+     * (emailed code or OAuth only), with a code.
+     */
+    private function confirmedAction(string $name): Action
+    {
+        return Action::make($name)
+            ->visible(fn (): bool => $this->checkTwoFactorEnabled(Auth::user()))
+            ->modalWidth(Width::Medium)
+            ->schema(fn (): array => [$this->confirmationComponent(Auth::user())]);
+    }
+
+    private function confirmationComponent(Authenticatable $user): TextInput
+    {
+        $twoFactor = app(FortifyTwoFactor::class);
+
+        if (filled($user->getAuthPassword())) {
+            return TextInput::make('password')
+                ->label(__('filament-user-profile::auth.two_factor.confirm_password'))
+                ->password()
+                ->autocomplete('current-password')
+                ->required()
+                ->rule(fn (): Closure => $twoFactor->rule(
+                    $user,
+                    fn (Authenticatable $user, string $password): bool => Hash::check($password, $user->getAuthPassword()),
+                    'password_invalid',
+                ));
+        }
+
+        return TextInput::make('code')
+            ->label(__('filament-user-profile::auth.two_factor.confirm_code'))
+            ->autocomplete('one-time-code')
+            ->required()
+            ->rule(fn (): Closure => $twoFactor->codeOrRecoveryCodeRule($user));
     }
 
     /**
@@ -303,9 +395,13 @@ class TwoFactor extends Page implements HasForms
 
         $this->resetErrorBag();
 
-        if (! $this->requiresConfirmation) {
+        if ($this->setupWithoutConfirmation) {
+            $this->setupWithoutConfirmation = false;
             $this->twoFactorEnabled = $this->checkTwoFactorEnabled(Auth::user());
-            $this->loadRecoveryCodes();
+
+            if ($this->twoFactorEnabled) {
+                $this->revealRecoveryCodes();
+            }
         }
     }
 
@@ -337,41 +433,9 @@ class TwoFactor extends Page implements HasForms
         ];
     }
 
-    /**
-     * Generate new recovery codes for the user.
-     */
-    public function regenerateRecoveryCodes(GenerateNewRecoveryCodes $generateNewRecoveryCodes): void
+    private function revealRecoveryCodes(): void
     {
-        $generateNewRecoveryCodes(Auth::user());
-
-        $this->loadRecoveryCodes();
-
-        Notification::make()
-            ->success()
-            ->title(__('filament-user-profile::messages.Recovery Codes Regenerated'))
-            ->body(__('filament-user-profile::messages.New recovery codes have been generated. Please save them in a secure location.'))
-            ->send();
-    }
-
-    /**
-     * Load the recovery codes for the user.
-     */
-    private function loadRecoveryCodes(): void
-    {
-        $user = Auth::user();
-
-        if ($this->checkTwoFactorEnabled($user) && property_exists($user, 'two_factor_recovery_codes') && $user->two_factor_recovery_codes) {
-            try {
-                $decrypted = decrypt($user->two_factor_recovery_codes);
-                $this->recoveryCodes = json_decode((string) $decrypted, true) ?: [];
-            } catch (Exception) {
-                $this->addError('recoveryCodes', __('filament-user-profile::messages.Failed to load recovery codes'));
-
-                $this->recoveryCodes = [];
-            }
-        } else {
-            $this->recoveryCodes = [];
-        }
+        $this->recoveryCodes = app(FortifyTwoFactor::class)->recoveryCodes(Auth::user());
     }
 
     public function form(Schema $schema): Schema

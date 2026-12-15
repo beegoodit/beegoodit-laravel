@@ -2,6 +2,7 @@
 
 namespace BeegoodIT\FilamentUserProfile\Filament\Pages;
 
+use Filament\Facades\Filament;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
@@ -115,9 +116,13 @@ class Password extends Page implements HasForms
     {
         $data = $this->form->getState();
 
-        Auth::user()->update([
+        $user = Auth::user();
+        $user->update([
             'password' => Hash::make($data['password']),
         ]);
+
+        // Keeps this session signed in: AuthenticateSession ends every session that holds another hash.
+        session()->put('password_hash_'.Filament::getAuthGuard(), $user->getAuthPassword());
 
         $this->form->fill([]);
 

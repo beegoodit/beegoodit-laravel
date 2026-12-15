@@ -89,7 +89,7 @@ return [
     'View Recovery Codes' => 'Wiederherstellungscodes anzeigen',
     'Hide Recovery Codes' => 'Wiederherstellungscodes ausblenden',
     'Regenerate Codes' => 'Codes neu generieren',
-    'Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate Codes above.' => 'Jeder Wiederherstellungscode kann einmal verwendet werden, um auf Ihr Konto zuzugreifen, und wird nach der Verwendung entfernt. Wenn Sie weitere benötigen, klicken Sie oben auf „Codes neu generieren".',
+    'Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate Codes above.' => 'Jeder Wiederherstellungscode kann einmal verwendet werden, um auf Ihr Konto zuzugreifen, und wird nach der Verwendung entfernt. Wenn Sie weitere benötigen, klicken Sie auf „Codes neu generieren".',
     'or, enter the code manually' => 'oder geben Sie den Code manuell ein',
     'Back' => 'Zurück',
     'Confirm' => 'Bestätigen',

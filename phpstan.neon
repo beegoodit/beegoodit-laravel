@@ -38,5 +38,4 @@ parameters:
     # SocialiteUser extends a class from an optional dependency the root does not install.
     excludePaths:
         - packages/filament-oauth/src/Models/SocialiteUser.php
-        - packages/filament-user-profile/src/Filament/Pages/TwoFactorChallenge.php
         - packages/laravel-feedback/src/Filament/Pages/FeedbackPage.php

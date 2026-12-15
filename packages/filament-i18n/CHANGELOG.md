@@ -16,6 +16,7 @@ All notable changes to `filament-i18n` will be documented in this file.
 - `getLocale()` and `getTimezone()` resolve the user's choice, else the browser's, else the app's.
 
 ### Added
+- `automatic_locale` and `automatic_timezone` config (default `true`): turned off, the page "Language & region" does not offer "Automatic (browser)" for that setting and always saves a chosen value.
 - A "Language & region" card on filament-user-profile's `/me` dashboard, added by `FilamentI18nPlugin` through that dashboard's render hook (no dependency on filament-user-profile).
 - `FilamentI18nPlugin` with the page "Language & region" (language, time zone, time format; Automatic for language and time zone). The time zone map (`TimezonePicker`), its GeoJSON data (publish tag `filament-i18n-timezone-data`) and the translations moved here from `filament-user-profile`.
 - Filament's display time zone is set by the package (`FilamentTimezone::set()`): the user's choice, else the browser's (cookie `filament_i18n_timezone`, written by a script on every panel page), else `fallback_timezone` / `app.timezone`.

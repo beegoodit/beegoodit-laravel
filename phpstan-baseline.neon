@@ -1218,7 +1218,6 @@ parameters:
 			count: 1
 			path: packages/filament-user-profile/src/Filament/Auth/SignIn.php
 
-
 		-
 			message: '#^If condition is always true\.$#'
 			identifier: if.alwaysTrue
@@ -1286,98 +1285,8 @@ parameters:
 			path: packages/filament-user-profile/src/Filament/Pages/Profile.php
 
 		-
-			message: '#^Access to an undefined property Illuminate\\Foundation\\Auth\\User\:\:\$two_factor_confirmed_at\.$#'
-			identifier: property.notFound
-			count: 1
-			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
-
-		-
-			message: '#^Access to an undefined property Illuminate\\Foundation\\Auth\\User\:\:\$two_factor_recovery_codes\.$#'
-			identifier: property.notFound
-			count: 1
-			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
-
-		-
 			message: '#^Access to an undefined property Illuminate\\Foundation\\Auth\\User\:\:\$two_factor_secret\.$#'
 			identifier: property.notFound
-			count: 1
-			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
-
-		-
-			message: '#^Call to static method confirmsTwoFactorAuthentication\(\) on an unknown class Laravel\\Fortify\\Fortify\.$#'
-			identifier: class.notFound
-			count: 1
-			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
-
-		-
-			message: '#^Call to static method enabled\(\) on an unknown class Laravel\\Fortify\\Features\.$#'
-			identifier: class.notFound
-			count: 1
-			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
-
-		-
-			message: '#^Call to static method optionEnabled\(\) on an unknown class Laravel\\Fortify\\Features\.$#'
-			identifier: class.notFound
-			count: 1
-			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
-
-		-
-			message: '#^Call to static method twoFactorAuthentication\(\) on an unknown class Laravel\\Fortify\\Features\.$#'
-			identifier: class.notFound
-			count: 2
-			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
-
-		-
-			message: '#^Invoking callable on an unknown class Laravel\\Fortify\\Actions\\ConfirmTwoFactorAuthentication\.$#'
-			identifier: class.notFound
-			count: 1
-			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
-
-		-
-			message: '#^Invoking callable on an unknown class Laravel\\Fortify\\Actions\\DisableTwoFactorAuthentication\.$#'
-			identifier: class.notFound
-			count: 2
-			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
-
-		-
-			message: '#^Invoking callable on an unknown class Laravel\\Fortify\\Actions\\EnableTwoFactorAuthentication\.$#'
-			identifier: class.notFound
-			count: 1
-			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
-
-		-
-			message: '#^Invoking callable on an unknown class Laravel\\Fortify\\Actions\\GenerateNewRecoveryCodes\.$#'
-			identifier: class.notFound
-			count: 1
-			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
-
-		-
-			message: '#^Parameter \$confirmTwoFactorAuthentication of method BeegoodIT\\FilamentUserProfile\\Filament\\Pages\\TwoFactor\:\:confirmTwoFactor\(\) has invalid type Laravel\\Fortify\\Actions\\ConfirmTwoFactorAuthentication\.$#'
-			identifier: class.notFound
-			count: 1
-			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
-
-		-
-			message: '#^Parameter \$disableTwoFactorAuthentication of method BeegoodIT\\FilamentUserProfile\\Filament\\Pages\\TwoFactor\:\:disable\(\) has invalid type Laravel\\Fortify\\Actions\\DisableTwoFactorAuthentication\.$#'
-			identifier: class.notFound
-			count: 1
-			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
-
-		-
-			message: '#^Parameter \$disableTwoFactorAuthentication of method BeegoodIT\\FilamentUserProfile\\Filament\\Pages\\TwoFactor\:\:mount\(\) has invalid type Laravel\\Fortify\\Actions\\DisableTwoFactorAuthentication\.$#'
-			identifier: class.notFound
-			count: 1
-			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
-
-		-
-			message: '#^Parameter \$enableTwoFactorAuthentication of method BeegoodIT\\FilamentUserProfile\\Filament\\Pages\\TwoFactor\:\:enable\(\) has invalid type Laravel\\Fortify\\Actions\\EnableTwoFactorAuthentication\.$#'
-			identifier: class.notFound
-			count: 1
-			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
-
-		-
-			message: '#^Parameter \$generateNewRecoveryCodes of method BeegoodIT\\FilamentUserProfile\\Filament\\Pages\\TwoFactor\:\:regenerateRecoveryCodes\(\) has invalid type Laravel\\Fortify\\Actions\\GenerateNewRecoveryCodes\.$#'
-			identifier: class.notFound
 			count: 1
 			path: packages/filament-user-profile/src/Filament/Pages/TwoFactor.php
 
@@ -1394,21 +1303,9 @@ parameters:
 			path: packages/filament-user-profile/src/Filament/UserProfilePanelProvider.php
 
 		-
-			message: '#^Call to static method enabled\(\) on an unknown class Laravel\\Fortify\\Features\.$#'
-			identifier: class.notFound
-			count: 1
-			path: packages/filament-user-profile/src/Filament/UserProfilePanelProvider.php
-
-		-
 			message: '#^Call to static method make\(\) on an unknown class DutchCodingCompany\\FilamentSocialite\\Provider\.$#'
 			identifier: class.notFound
 			count: 2
-			path: packages/filament-user-profile/src/Filament/UserProfilePanelProvider.php
-
-		-
-			message: '#^Call to static method twoFactorAuthentication\(\) on an unknown class Laravel\\Fortify\\Features\.$#'
-			identifier: class.notFound
-			count: 1
 			path: packages/filament-user-profile/src/Filament/UserProfilePanelProvider.php
 
 		-
@@ -1416,18 +1313,6 @@ parameters:
 			identifier: argument.type
 			count: 1
 			path: packages/filament-user-profile/src/Filament/UserProfilePanelProvider.php
-
-		-
-			message: '#^Call to static method enabled\(\) on an unknown class Laravel\\Fortify\\Features\.$#'
-			identifier: class.notFound
-			count: 1
-			path: packages/filament-user-profile/src/FilamentUserProfileServiceProvider.php
-
-		-
-			message: '#^Call to static method twoFactorAuthentication\(\) on an unknown class Laravel\\Fortify\\Features\.$#'
-			identifier: class.notFound
-			count: 1
-			path: packages/filament-user-profile/src/FilamentUserProfileServiceProvider.php
 
 		-
 			message: '#^Class DutchCodingCompany\\FilamentSocialite\\Events\\Login not found\.$#'
