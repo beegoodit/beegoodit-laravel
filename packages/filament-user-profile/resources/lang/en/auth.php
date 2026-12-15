@@ -47,4 +47,8 @@ return [
         'regenerate_description' => 'The codes you have now stop working.',
         'save_codes' => 'Save these codes now, for example in a password manager. You need one of them to sign in if you lose your phone.',
     ],
+    'password_reset' => [
+        'sent_title' => 'Check your email',
+        'sent_body' => 'If an account exists for this address, we have sent it a link to reset the password. It can take a few minutes; look in your spam folder too.',
+    ],
 ];

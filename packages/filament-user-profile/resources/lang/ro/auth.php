@@ -47,4 +47,8 @@ return [
         'regenerate_description' => 'Codurile pe care le ai acum nu vor mai funcționa.',
         'save_codes' => 'Salvează aceste coduri acum, de exemplu într-un manager de parole. Dacă îți pierzi telefonul, vei avea nevoie de unul dintre ele pentru a te autentifica.',
     ],
+    'password_reset' => [
+        'sent_title' => 'Verifică-ți e-mailul',
+        'sent_body' => 'Dacă există un cont cu această adresă, i-am trimis un link pentru resetarea parolei. Poate dura câteva minute; verifică și dosarul de spam.',
+    ],
 ];

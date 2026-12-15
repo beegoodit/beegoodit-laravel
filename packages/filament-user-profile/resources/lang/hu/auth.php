@@ -47,4 +47,8 @@ return [
         'regenerate_description' => 'A jelenlegi kódjaid nem fognak működni.',
         'save_codes' => 'Mentsd el most ezeket a kódokat, például egy jelszókezelőben. Ha elveszíted a telefonodat, az egyikre szükséged lesz a bejelentkezéshez.',
     ],
+    'password_reset' => [
+        'sent_title' => 'Nézd meg az e-mailjeidet',
+        'sent_body' => 'Ha ehhez a címhez tartozik fiók, elküldtük rá a jelszó visszaállításához szükséges linket. Ez néhány percig tarthat; nézd meg a spam mappát is.',
+    ],
 ];

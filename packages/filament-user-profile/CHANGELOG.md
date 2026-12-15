@@ -5,6 +5,7 @@ All notable changes to `filament-user-profile` will be documented in this file.
 ## [Unreleased]
 
 ### Security
+- Requesting a password reset answers the same whether an account exists or not. Filament's page said "We can't find a user with that email address", and in Filament 4 "Please wait before retrying" only for an existing account. It now says "Check your email: if an account exists for this address, we have sent it a link", in all six languages.
 - `/me/login` asks a user with two-factor on for the code from their app or a recovery code, after the password and after an emailed sign-in code. Before, it signed them in without. **Upgrade:** read "Before you update" in the README first, or users may be locked out.
 - Showing and renewing the recovery codes and switching two-factor off ask for the password, or for a code if the user has no password. The methods `disable()` and `regenerateRecoveryCodes()` of the `TwoFactor` page are gone; they are the actions `disableTwoFactor` and `regenerateRecoveryCodes`.
 

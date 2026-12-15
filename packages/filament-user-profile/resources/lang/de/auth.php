@@ -47,4 +47,8 @@ return [
         'regenerate_description' => 'Deine bisherigen Codes funktionieren dann nicht mehr.',
         'save_codes' => 'Speichere diese Codes jetzt, zum Beispiel in einem Passwortmanager. Wenn du dein Handy verlierst, brauchst du einen davon, um dich anzumelden.',
     ],
+    'password_reset' => [
+        'sent_title' => 'Bitte E-Mails prüfen',
+        'sent_body' => 'Falls es ein Konto mit dieser Adresse gibt, haben wir einen Link zum Zurücksetzen des Passworts dorthin gesendet. Das kann einige Minuten dauern; bitte auch im Spam-Ordner nachsehen.',
+    ],
 ];

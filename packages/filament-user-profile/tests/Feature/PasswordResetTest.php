@@ -24,6 +24,6 @@ class PasswordResetTest extends TestCase
         $provider = file_get_contents(dirname(__DIR__, 2).'/src/Filament/UserProfilePanelProvider.php');
 
         $this->assertIsString($provider);
-        $this->assertStringContainsString("if (config('filament-user-profile.password_reset', false)) {\n            \$panel->passwordReset();", $provider);
+        $this->assertStringContainsString("if (config('filament-user-profile.password_reset', false)) {\n            \$panel->passwordReset(RequestPasswordReset::class);", $provider);
     }
 }
