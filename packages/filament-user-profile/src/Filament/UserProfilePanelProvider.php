@@ -3,6 +3,7 @@
 namespace BeegoodIT\FilamentUserProfile\Filament;
 
 use BeegoodIT\FilamentOAuth\FilamentSocialitePluginHelper;
+use BeegoodIT\FilamentUserProfile\Auth\FortifyTwoFactor;
 use BeegoodIT\FilamentUserProfile\Enums\SignInMethod;
 use BeegoodIT\FilamentUserProfile\Filament\Auth\SignIn;
 use BeegoodIT\FilamentUserProfile\Filament\Pages\Appearance;
@@ -19,8 +20,8 @@ use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Panel;
-use Filament\View\PanelsRenderHook;
 use Filament\PanelProvider;
+use Filament\View\PanelsRenderHook;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
@@ -41,6 +42,11 @@ class UserProfilePanelProvider extends PanelProvider
 
         if (in_array(SignInMethod::EmailCode, SignInMethod::configured(), true)) {
             $panel->login(SignIn::class);
+        }
+
+        // /me/two-factor promises that the login asks for the code, so this is not an option.
+        if (Features::enabled(Features::twoFactorAuthentication())) {
+            $panel->multiFactorAuthentication([app(FortifyTwoFactor::class)]);
         }
 
         if (config('filament-user-profile.registration', false)) {

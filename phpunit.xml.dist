@@ -17,6 +17,8 @@
         </testsuite>
     </testsuites>
     <php>
+        <!-- The whole suite, with the tests that run real Filament panels, needs more than PHP's default of 128 MB. -->
+        <ini name="memory_limit" value="512M"/>
         <!-- Testbench 10 no longer ships a key: sessions, cookies and Livewire need one. A fixed test value, no secret. -->
         <env name="APP_KEY" value="base64:2fl+Ktvkfl+Fuz4Qp/A75G2RTiWVA/ZoKZvp6fiiM10="/>
     </php>

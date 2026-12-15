@@ -13,11 +13,8 @@
                 </p>
 
                 {{-- Recovery Codes Section --}}
-                <div
-                    class="py-6 space-y-6 border shadow-sm rounded-xl border-gray-200 dark:border-white/10"
-                    x-data="{ showRecoveryCodes: @js($showRecoveryCodes) }"
-                >
-                    <div class="px-6 space-y-2">
+                <div class="p-6 space-y-4 border shadow-sm rounded-xl border-gray-200 dark:border-white/10">
+                    <div class="space-y-2">
                         <div class="flex items-center gap-2">
                             <x-filament::icon
                                 icon="heroicon-o-lock-closed"
@@ -30,86 +27,44 @@
                         </p>
                     </div>
 
-                    <div class="px-6">
-                        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                            <x-filament::button
-                                x-show="!showRecoveryCodes"
-                                icon="heroicon-o-eye"
-                                x-on:click="showRecoveryCodes = true; $wire.set('showRecoveryCodes', true)"
-                                aria-expanded="false"
-                                aria-controls="recovery-codes-section"
-                            >
-                                {{ __('filament-user-profile::messages.View Recovery Codes') }}
-                            </x-filament::button>
+                    @if (filled($recoveryCodes))
+                        <p class="text-sm font-medium text-gray-950 dark:text-white">
+                            {{ __('filament-user-profile::auth.two_factor.save_codes') }}
+                        </p>
 
+                        <div
+                            class="grid gap-1 p-4 font-mono text-sm rounded-lg bg-gray-100 dark:bg-white/5"
+                            role="list"
+                            aria-label="{{ __('filament-user-profile::messages.2FA Recovery Codes') }}"
+                        >
+                            @foreach ($recoveryCodes as $recoveryCode)
+                                <div role="listitem" class="select-text">{{ $recoveryCode }}</div>
+                            @endforeach
+                        </div>
+
+                        <p class="text-xs text-gray-500 dark:text-gray-400">
+                            {{ __('filament-user-profile::messages.Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate Codes above.') }}
+                        </p>
+                    @endif
+
+                    <div class="flex flex-wrap gap-3">
+                        @if (filled($recoveryCodes))
                             <x-filament::button
-                                x-show="showRecoveryCodes"
                                 icon="heroicon-o-eye-slash"
-                                x-on:click="showRecoveryCodes = false; $wire.set('showRecoveryCodes', false)"
-                                aria-expanded="true"
-                                aria-controls="recovery-codes-section"
+                                wire:click="hideRecoveryCodes"
                             >
                                 {{ __('filament-user-profile::messages.Hide Recovery Codes') }}
                             </x-filament::button>
+                        @else
+                            {{ $this->showRecoveryCodesAction }}
+                        @endif
 
-                            @if (filled($recoveryCodes))
-                                <x-filament::button
-                                    x-show="showRecoveryCodes"
-                                    icon="heroicon-o-arrow-path"
-                                    wire:click="regenerateRecoveryCodes"
-                                >
-                                    {{ __('filament-user-profile::messages.Regenerate Codes') }}
-                                </x-filament::button>
-                            @endif
-                        </div>
-
-                        <div
-                            x-show="showRecoveryCodes"
-                            x-transition
-                            id="recovery-codes-section"
-                            class="relative overflow-hidden"
-                            x-bind:aria-hidden="!showRecoveryCodes"
-                        >
-                            <div class="mt-3 space-y-3">
-                                @error('recoveryCodes')
-                                    <div class="rounded-lg bg-danger-50 dark:bg-danger-900/20 p-3 text-sm text-danger-700 dark:text-danger-400">
-                                        {{ $message }}
-                                    </div>
-                                @enderror
-
-                                @if (filled($recoveryCodes))
-                                    <div
-                                        class="grid gap-1 p-4 font-mono text-sm rounded-lg bg-gray-100 dark:bg-white/5"
-                                        role="list"
-                                        aria-label="Recovery codes"
-                                    >
-                                        @foreach($recoveryCodes as $code)
-                                            <div
-                                                role="listitem"
-                                                class="select-text"
-                                                wire:loading.class="opacity-50 animate-pulse"
-                                            >
-                                                {{ $code }}
-                                            </div>
-                                        @endforeach
-                                    </div>
-                                    <p class="text-xs text-gray-500 dark:text-gray-400">
-                                        {{ __('filament-user-profile::messages.Each recovery code can be used once to access your account and will be removed after use. If you need more, click Regenerate Codes above.') }}
-                                    </p>
-                                @endif
-                            </div>
-                        </div>
+                        {{ $this->regenerateRecoveryCodesAction }}
                     </div>
                 </div>
 
                 <div class="flex justify-start">
-                    <x-filament::button
-                        color="danger"
-                        icon="heroicon-o-shield-exclamation"
-                        wire:click="disable"
-                    >
-                        {{ __('filament-user-profile::messages.Disable 2FA') }}
-                    </x-filament::button>
+                    {{ $this->disableTwoFactorAction }}
                 </div>
             </div>
         @else
