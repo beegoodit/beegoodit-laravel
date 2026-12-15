@@ -17,8 +17,8 @@ use Laravel\Ai\Enums\Lab;
  * @property int|null $id
  * @property bool $is_enabled
  * @property bool $is_mcp_enabled
- * @property bool $enabled  Public alias via {@see enabled()}
- * @property bool $mcp_enabled  Public alias via {@see mcpEnabled()}
+ * @property bool $enabled Public alias via {@see enabled()}
+ * @property bool $mcp_enabled Public alias via {@see mcpEnabled()}
  * @property Lab|null $provider
  * @property string|null $model
  * @property string|null $api_key

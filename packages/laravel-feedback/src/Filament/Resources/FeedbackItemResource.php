@@ -115,7 +115,7 @@ class FeedbackItemResource extends Resource
                         \Filament\Forms\Components\DatePicker::make('created_until')
                             ->label(__('feedback::feedback.filters.created_until')),
                     ])
-                    ->query(fn(Builder $query, array $data): Builder => $query
+                    ->query(fn (Builder $query, array $data): Builder => $query
                         ->when(
                             $data['created_from'],
                             fn (Builder $query, $date): Builder => $query->whereDate('created_at', '>=', $date),
@@ -129,7 +129,7 @@ class FeedbackItemResource extends Resource
                         \Filament\Forms\Components\TextInput::make('ip_address')
                             ->label(__('feedback::feedback.filters.ip_address')),
                     ])
-                    ->query(fn(Builder $query, array $data): Builder => $query
+                    ->query(fn (Builder $query, array $data): Builder => $query
                         ->when(
                             $data['ip_address'],
                             fn (Builder $query, $ip): Builder => $query->where('ip_address', 'like', "%{$ip}%")
