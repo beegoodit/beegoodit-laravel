@@ -161,6 +161,7 @@ return [
         'revert_description' => '{0} Es gibt nichts mehr zurückzunehmen.|{1} :count Änderung wird zurückgenommen. Ein Datensatz, den danach jemand geändert oder ergänzt hat oder den Sie nicht ändern dürfen, bleibt, wie er ist.|[2,*] :count Änderungen werden zurückgenommen. Datensätze, die danach jemand geändert oder ergänzt hat oder die Sie nicht ändern dürfen, bleiben, wie sie sind.',
         'reverted_label' => 'Zurückgenommen',
         'reverted' => '{0} Nichts zurückgenommen.|{1} :count Änderung zurückgenommen.|[2,*] :count Änderungen zurückgenommen.',
+        'skipped_records' => 'Nicht zurückgenommen: :records',
         'skipped' => [
             'changed_since' => '{1} :count wurde danach geändert und bleibt, wie er ist.|[2,*] :count wurden danach geändert und bleiben, wie sie sind.',
             'in_use' => '{1} Zu :count ist inzwischen etwas hinzugekommen; er bleibt, wie er ist.|[2,*] Zu :count ist inzwischen etwas hinzugekommen; sie bleiben, wie sie sind.',

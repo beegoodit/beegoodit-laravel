@@ -178,8 +178,9 @@ return [
 
     'audit' => [
         /*
-         * Invokable class-string: (?Model $record, string $type, string $id): ?array{label: string, url?: string|null}
-         * Names a changed record for a person and links to its page.
+         * Invokable class-string: (?Model $record, string $type, string $id, Model $audit): ?array{label: string, url?: string|null}
+         * Names a changed record for a person and links to its page. Without a record it no longer
+         * exists: Audit\AuditedValues reads its name from the recorded changes.
          */
         'describe_record' => null,
         /*
@@ -189,10 +190,11 @@ return [
          */
         'authorize_revert' => null,
         /*
-         * Invokable class-string: (Model $record): bool
+         * Invokable class-string: (Model $record, Collection $reverting, Model $audit): bool
          * Whether a record the AI created has something on it by now that deleting it would take
-         * along (a Project's Tasks, a Task's comments). Such a record is left as it is. Asked just
-         * before the deletion, after the AI's own later changes were taken back.
+         * along (a Project's Tasks, a Task's comments). Such a record is left as it is. $reverting are
+         * the audit rows taken back together: records they created do not count. Asked before anything
+         * is taken back, and again just before the deletion.
          */
         'created_record_in_use' => null,
     ],

@@ -3,7 +3,6 @@
     $recorded = $this->aiChangesRecorded();
     $groups = $recorded ? $this->aiChangeGroups() : [];
     $total = array_sum(array_column($groups, 'count'));
-    $open = array_sum(array_column($groups, 'open'));
 @endphp
 
 {{-- What the AI changed in this conversation, by tool call, with Revert. Without
@@ -17,7 +16,7 @@
             @endif
         </h3>
 
-        @if ($open > 0)
+        @if ($groups !== [] && $this->hasAiChangesToRevert())
             {{ $this->revertAiChangesAction }}
         @endif
     </div>

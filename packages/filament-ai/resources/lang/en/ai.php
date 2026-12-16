@@ -161,6 +161,7 @@ return [
         'revert_description' => '{0} There is nothing left to revert.|{1} :count change is taken back. A record that someone changed or added to afterwards, or that you may not change, is left as it is.|[2,*] :count changes are taken back. Records that someone changed or added to afterwards, or that you may not change, are left as they are.',
         'reverted_label' => 'Reverted',
         'reverted' => '{0} Nothing was reverted.|{1} :count change reverted.|[2,*] :count changes reverted.',
+        'skipped_records' => 'Not reverted: :records',
         'skipped' => [
             'changed_since' => '{1} :count was changed afterwards and left as it is.|[2,*] :count were changed afterwards and left as they are.',
             'in_use' => '{1} :count has something added to it by now and was left as it is.|[2,*] :count have something added to them by now and were left as they are.',

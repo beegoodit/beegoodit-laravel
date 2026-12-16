@@ -82,6 +82,14 @@ trait InteractsWithAiChanges
     }
 
     /**
+     * Whether anything is left to revert, also beyond the changes the sidebar lists.
+     */
+    public function hasAiChangesToRevert(): bool
+    {
+        return $this->aiChangesToRevert([])?->whereNull(AuditColumns::REVERTED_AT)->exists() ?? false;
+    }
+
+    /**
      * Takes back one tool call (argument `toolCall`) or, without it, everything the AI changed in this conversation.
      */
     public function revertAiChangesAction(): Action

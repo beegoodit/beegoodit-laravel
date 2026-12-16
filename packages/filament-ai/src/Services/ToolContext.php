@@ -40,6 +40,9 @@ class ToolContext
 
     public ?string $model = null;
 
+    /** The running chat turn's id at laravel/ai, once a tool ran in it. */
+    public ?string $invocationId = null;
+
     public function __construct(
         int|string|null $tenantId = null,
         ?Authenticatable $user = null,
@@ -92,6 +95,7 @@ class ToolContext
         $this->mode = ChatMode::Ask;
         $this->provider = null;
         $this->model = null;
+        $this->invocationId = null;
     }
 
     public function tenantId(): int|string|null

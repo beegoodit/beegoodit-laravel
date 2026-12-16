@@ -19,8 +19,9 @@ use Throwable;
  *
  * A record is left alone, and named in the result, when someone changed it
  * after the AI did, when the person may not make that change, when a record the
- * AI created is in use by now, or when the change cannot be made. Each audit row is reverted once; the revert is itself
- * recorded, with the source "revert".
+ * AI created is in use by now, or when the change cannot be made. That is decided
+ * for all changes first, so a record left alone keeps the AI's later changes too.
+ * Each audit row is reverted once; the revert is itself recorded, with the source "revert".
  */
 class RevertAiChanges
 {
@@ -44,30 +45,68 @@ class RevertAiChanges
         foreach ($rows as $audit) {
             $record = self::recordKey($audit);
 
-            if (isset($blocked[$record])) {
-                $result->skip($audit, $blocked[$record]);
+            if (! isset($blocked[$record])) {
+                $reason = $this->tryToRevert($audit, $rows, $blocked);
 
-                continue;
+                if ($reason === null) {
+                    $result->reverted++;
+
+                    continue;
+                }
+
+                $blocked[$record] = $reason;
             }
 
-            if ($this->createdRecordInUse($audit)) {
-                $blocked[$record] = RevertResult::IN_USE;
-                $result->skip($audit, RevertResult::IN_USE);
-
-                continue;
-            }
-
-            try {
-                DB::transaction(fn () => $this->revert($audit));
-                $result->reverted++;
-            } catch (Throwable $exception) {
-                report($exception);
-                $blocked[$record] = RevertResult::FAILED;
-                $result->skip($audit, RevertResult::FAILED);
-            }
+            $result->skip($audit, $blocked[$record]);
         }
 
         return $result;
+    }
+
+    /**
+     * Reverts one change, or says why not. The checks run again here, with the record locked: someone may
+     * have changed it since they ran for all changes.
+     *
+     * @param  Collection<int, Model>  $rows
+     * @param  array<string, string>  $blocked
+     */
+    private function tryToRevert(Model $audit, Collection $rows, array $blocked): ?string
+    {
+        $record = self::recordKey($audit);
+
+        try {
+            return DB::transaction(function () use ($audit, $rows, $blocked, $record): ?string {
+                $this->records->record($audit, lock: true);
+
+                if ($this->changedSince($rows->filter(fn (Model $row): bool => self::recordKey($row) === $record))) {
+                    return RevertResult::CHANGED_SINCE;
+                }
+
+                if ($this->createdRecordInUse($audit, self::reverting($rows, $blocked))) {
+                    return RevertResult::IN_USE;
+                }
+
+                $this->revert($audit);
+
+                return null;
+            });
+        } catch (Throwable $exception) {
+            report($exception);
+
+            return RevertResult::FAILED;
+        }
+    }
+
+    /**
+     * The changes that are taken back, without those of records that are left alone.
+     *
+     * @param  Collection<int, Model>  $rows
+     * @param  array<string, string>  $blocked
+     * @return Collection<int, Model>
+     */
+    private static function reverting(Collection $rows, array $blocked): Collection
+    {
+        return $rows->reject(fn (Model $audit): bool => isset($blocked[self::recordKey($audit)]))->values();
     }
 
     /**
@@ -102,6 +141,18 @@ class RevertAiChanges
                 $blocked[$record] = RevertResult::MISSING;
             }
         }
+
+        // A record that stays may keep another one in use (a Task its Project), so until no more are found.
+        do {
+            $before = count($blocked);
+            $reverting = self::reverting($rows, $blocked);
+
+            foreach ($reverting as $audit) {
+                if ($this->createdRecordInUse($audit, $reverting)) {
+                    $blocked[self::recordKey($audit)] = RevertResult::IN_USE;
+                }
+            }
+        } while (count($blocked) > $before);
 
         return $blocked;
     }
@@ -156,9 +207,13 @@ class RevertAiChanges
 
     /**
      * Deleting a created record takes along what hangs on it. The host knows what that is
-     * (`filament-ai.audit.created_record_in_use`, an invokable class `(Model $record): bool`).
+     * (`filament-ai.audit.created_record_in_use`, an invokable class
+     * `(Model $record, Collection $reverting, Model $audit): bool`). `$reverting` are the changes taken back
+     * together: what they created on the record does not count, it goes first.
+     *
+     * @param  Collection<int, Model>  $reverting
      */
-    private function createdRecordInUse(Model $audit): bool
+    private function createdRecordInUse(Model $audit, Collection $reverting): bool
     {
         $hook = config('filament-ai.audit.created_record_in_use');
         $inUse = is_string($hook) && class_exists($hook) ? app($hook) : null;
@@ -169,7 +224,7 @@ class RevertAiChanges
 
         $record = $this->records->record($audit);
 
-        return $record instanceof Model && (bool) $inUse($record);
+        return $record instanceof Model && (bool) $inUse($record, $reverting, $audit);
     }
 
     private function revert(Model $audit): void
@@ -199,10 +254,10 @@ class RevertAiChanges
             return;
         }
 
-        foreach ((array) $audit->getAttribute('old_values') as $attribute => $value) {
-            $record->setAttribute((string) $attribute, $value);
-        }
-
+        // The audit holds the values as they are in the database: casts and mutators must not touch them again.
+        /** @var array<string, mixed> $values */
+        $values = (array) $audit->getAttribute('old_values');
+        $record->setRawAttributes(array_merge($record->getAttributes(), $values));
         $record->save();
     }
 
@@ -212,7 +267,7 @@ class RevertAiChanges
         $record = new $class;
         /** @var array<string, mixed> $values */
         $values = (array) $audit->getAttribute('old_values');
-        $record->forceFill($values);
+        $record->setRawAttributes(array_merge($record->getAttributes(), $values));
 
         // A model with eloquent-rich-crud's guard refuses a plain create.
         method_exists($record, 'createAllowed') ? $record->createAllowed() : $record->save();

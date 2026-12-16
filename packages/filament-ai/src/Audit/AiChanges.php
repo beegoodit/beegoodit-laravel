@@ -97,7 +97,7 @@ class AiChanges
      */
     public function linkConversation(?string $invocationId, ?string $conversationId): void
     {
-        if (! AuditAvailability::installed() || blank($invocationId) || blank($conversationId)) {
+        if (! AuditAvailability::ready() || blank($invocationId) || blank($conversationId)) {
             return;
         }
 

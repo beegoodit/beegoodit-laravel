@@ -8,6 +8,7 @@ use BeegoodIT\FilamentAi\Agents\ShellAgent;
 use BeegoodIT\FilamentAi\Services\ToolContext;
 use Illuminate\Contracts\Events\Dispatcher;
 use Laravel\Ai\Events\InvokingTool;
+use Laravel\Ai\Events\StartingStep;
 use Laravel\Ai\Events\ToolFailed;
 use Laravel\Ai\Events\ToolInvoked;
 
@@ -21,9 +22,25 @@ class TrackToolCalls
 
     public function subscribe(Dispatcher $events): void
     {
+        $events->listen(StartingStep::class, [self::class, 'rememberModel']);
         $events->listen(InvokingTool::class, [self::class, 'begin']);
         $events->listen(ToolInvoked::class, [self::class, 'end']);
         $events->listen(ToolFailed::class, [self::class, 'end']);
+    }
+
+    /**
+     * The provider and model that are really asked: with "Auto" the chat does not know the model,
+     * and a failover changes both.
+     */
+    public function rememberModel(StartingStep $event): void
+    {
+        if (! $event->agent instanceof ShellAgent) {
+            return;
+        }
+
+        $context = app(ToolContext::class);
+        $context->provider = $event->provider->name();
+        $context->model = $event->model;
     }
 
     public function begin(InvokingTool $event): void
@@ -33,6 +50,7 @@ class TrackToolCalls
         }
 
         $context = app(ToolContext::class);
+        $context->invocationId = $event->invocationId;
 
         $this->audit->begin([
             'source' => AiAuditContext::SOURCE_CHAT,

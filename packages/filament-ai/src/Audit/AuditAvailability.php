@@ -13,7 +13,7 @@ use Throwable;
  */
 final class AuditAvailability
 {
-    private static ?bool $ready = null;
+    private static bool $ready = false;
 
     public static function installed(): bool
     {
@@ -21,7 +21,8 @@ final class AuditAvailability
     }
 
     /**
-     * Installed, and the audits table has filament-ai's columns.
+     * Installed, and the audits table has filament-ai's columns. Only a yes is remembered:
+     * the migration may run while this process lives.
      */
     public static function ready(): bool
     {
@@ -29,19 +30,19 @@ final class AuditAvailability
             return false;
         }
 
-        if (self::$ready !== null) {
-            return self::$ready;
+        if (self::$ready) {
+            return true;
         }
 
         try {
             return self::$ready = AuditColumns::present();
         } catch (Throwable) {
-            return self::$ready = false;
+            return false;
         }
     }
 
     public static function forget(): void
     {
-        self::$ready = null;
+        self::$ready = false;
     }
 }

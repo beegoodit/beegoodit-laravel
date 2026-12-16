@@ -10,6 +10,7 @@ use BeegoodIT\FilamentAi\Support\FilamentAi;
 use BeegoodIT\FilamentAi\Support\SubjectScope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
+use Laravel\Ai\Enums\MessageStatus;
 
 class ConversationHistoryService
 {
@@ -85,10 +86,13 @@ class ConversationHistoryService
             ->where('agent', ShellAgent::class)
             ->whereIn('role', ['user', 'assistant'])
             ->orderBy('created_at')
-            ->get(['role', 'content', 'attachments'])
+            ->orderBy('id')
+            ->get(['id', 'role', 'content', 'attachments', 'status'])
             ->map(fn ($message): array => [
                 'role' => (string) $message->role,
-                'content' => (string) $message->content,
+                'content' => blank($message->content) && $message->status === MessageStatus::Failed
+                    ? __('filament-ai::ai.chat.errors.title')
+                    : (string) $message->content,
                 'attachments' => $this->attachmentsForUi($message->attachments ?? null),
             ])
             ->values()

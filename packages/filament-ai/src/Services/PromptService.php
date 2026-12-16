@@ -16,6 +16,8 @@ use Laravel\Ai\Responses\StreamableAgentResponse;
 
 class PromptService
 {
+    private ?ShellAgent $agent = null;
+
     public function __construct(
         private PromptRateLimiter $rateLimiter,
         private AccessService $access,
@@ -36,11 +38,27 @@ class PromptService
         $context = ToolContext::fromRequest($conversationId, $mode);
         app()->instance(ToolContext::class, $context);
 
-        return ShellAgent::make(
+        return $this->agent = ShellAgent::make(
             context: $context,
             settings: $settings,
             user: $user,
         );
+    }
+
+    /**
+     * The agent of the last prompt.
+     */
+    public function agent(): ?ShellAgent
+    {
+        return $this->agent;
+    }
+
+    /**
+     * The conversation the last prompt is stored in, also when its answer failed halfway. Null while nothing is stored.
+     */
+    public function storedConversationId(): ?string
+    {
+        return $this->agent?->currentConversation();
     }
 
     public function prepareAgent(
@@ -112,7 +130,8 @@ class PromptService
     }
 
     /**
-     * Tells the tool context which provider and model answer this turn, so the audit can name them.
+     * Tells the tool context which provider and model answer this turn, so the audit can name them. The model
+     * is null on "Auto"; {@see \BeegoodIT\FilamentAi\Audit\TrackToolCalls} fills in the one that is asked.
      */
     protected function rememberModelForAudit(Lab|string $provider, ?string $model): void
     {

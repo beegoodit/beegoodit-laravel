@@ -6,15 +6,7 @@ namespace BeegoodIT\FilamentAi;
 
 use BeegoodIT\FilamentAi\Audit\AiAuditContext;
 use BeegoodIT\FilamentAi\Audit\AuditAvailability;
-use BeegoodIT\FilamentAi\Audit\AuditColumns;
-use BeegoodIT\FilamentAi\Audit\Resolvers\AiConversationResolver;
-use BeegoodIT\FilamentAi\Audit\Resolvers\AiInvocationResolver;
-use BeegoodIT\FilamentAi\Audit\Resolvers\AiMcpTokenResolver;
-use BeegoodIT\FilamentAi\Audit\Resolvers\AiModelResolver;
-use BeegoodIT\FilamentAi\Audit\Resolvers\AiProviderResolver;
-use BeegoodIT\FilamentAi\Audit\Resolvers\AiSourceResolver;
-use BeegoodIT\FilamentAi\Audit\Resolvers\AiToolCallResolver;
-use BeegoodIT\FilamentAi\Audit\Resolvers\AiToolResolver;
+use BeegoodIT\FilamentAi\Audit\AuditResolvers;
 use BeegoodIT\FilamentAi\Audit\TrackToolCalls;
 use BeegoodIT\FilamentAi\Capabilities\CapabilityRegistry;
 use BeegoodIT\FilamentAi\Capabilities\FilamentAiCapabilityProvider;
@@ -27,6 +19,7 @@ use BeegoodIT\FilamentAi\Support\McpAvailability;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Mcp\Facades\Mcp;
+use OwenIt\Auditing\Events\Auditing;
 
 class FilamentAiServiceProvider extends ServiceProvider
 {
@@ -82,16 +75,12 @@ class FilamentAiServiceProvider extends ServiceProvider
             return;
         }
 
-        config(['audit.resolvers' => array_merge((array) config('audit.resolvers', []), [
-            AuditColumns::SOURCE => AiSourceResolver::class,
-            AuditColumns::CONVERSATION => AiConversationResolver::class,
-            AuditColumns::INVOCATION => AiInvocationResolver::class,
-            AuditColumns::MCP_TOKEN => AiMcpTokenResolver::class,
-            AuditColumns::TOOL => AiToolResolver::class,
-            AuditColumns::TOOL_CALL => AiToolCallResolver::class,
-            AuditColumns::PROVIDER => AiProviderResolver::class,
-            AuditColumns::MODEL => AiModelResolver::class,
-        ])]);
+        AuditResolvers::add();
+
+        // Every save of an Auditable model would fail on an audits table without the columns.
+        Event::listen(Auditing::class, function (): void {
+            AuditAvailability::ready() ? AuditResolvers::add() : AuditResolvers::remove();
+        });
 
         Event::subscribe(TrackToolCalls::class);
     }
