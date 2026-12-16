@@ -163,4 +163,52 @@ return [
         'after_authenticate' => null,
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Audit of what the AI changed (optional: owen-it/laravel-auditing)
+    |--------------------------------------------------------------------------
+    |
+    | With owen-it/laravel-auditing installed, every change an AI tool call
+    | saves on an Auditable model is recorded with the conversation or MCP
+    | token, the tool call, provider and model, and the chat can revert it.
+    | Without it the app works; the write tools then change records without a
+    | record, and Settings says so.
+    |
+    */
+
+    'audit' => [
+        /*
+         * Invokable class-string: (?Model $record, string $type, string $id, Model $audit): ?array{label: string, url?: string|null}
+         * Names a changed record for a person and links to its page. Without a record it no longer
+         * exists: Audit\AuditedValues reads its name from the recorded changes.
+         */
+        'describe_record' => null,
+        /*
+         * Invokable class-string: (Authenticatable $user, ?Model $record, Model $audit): bool
+         * Whether the person may revert this change. Without it the record's policy decides
+         * (delete for a creation, update for an update, create for a deletion).
+         */
+        'authorize_revert' => null,
+        /*
+         * Invokable class-string: (Model $record, Collection $reverting, Model $audit): bool
+         * Whether a record the AI created has something on it by now that deleting it would take
+         * along (a Project's Tasks, a Task's comments). Such a record is left as it is. $reverting are
+         * the audit rows taken back together: records they created do not count. Asked before anything
+         * is taken back, and again just before the deletion.
+         */
+        'created_record_in_use' => null,
+        /*
+         * Invokable class-string: (Model $record): bool
+         * Whether a record still fits with its old values, which are set on it but not saved yet (dirty):
+         * false leaves it as it is, e.g. a Task whose old board column is gone.
+         */
+        'old_values_fit' => null,
+        /*
+         * Invokable class-string: (Model $record): bool
+         * Whether what the AI deleted is there again by other means, e.g. a link someone has set anew.
+         * $record is the deleted one, not saved yet. Nothing is created then, and the change counts as reverted.
+         */
+        'deleted_record_is_back' => null,
+    ],
+
 ];

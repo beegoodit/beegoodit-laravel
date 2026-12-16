@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace BeegoodIT\FilamentAi\Mcp;
 
+use BeegoodIT\FilamentAi\Audit\AiAuditContext;
+use BeegoodIT\FilamentAi\Models\McpToken;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\Support\Str;
 use Laravel\Ai\Contracts\Tool as AiTool;
@@ -25,7 +27,16 @@ final class ToolMcpAdapter extends Tool
 
     public function handle(Request $request): Response
     {
-        $result = $this->aiTool->handle(new AiToolRequest($request->all()));
+        $token = app()->bound(McpToken::class) ? app(McpToken::class) : null;
+
+        $tokenId = $token instanceof McpToken ? $token->getKey() : null;
+
+        $result = app(AiAuditContext::class)->run([
+            'source' => AiAuditContext::SOURCE_MCP,
+            'mcp_token_id' => is_scalar($tokenId) ? (string) $tokenId : null,
+            'tool' => class_basename($this->aiTool::class),
+            'tool_call_id' => (string) Str::uuid7(),
+        ], fn (): mixed => $this->aiTool->handle(new AiToolRequest($request->all())));
 
         return Response::text((string) $result);
     }

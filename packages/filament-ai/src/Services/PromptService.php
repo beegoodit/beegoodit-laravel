@@ -16,6 +16,8 @@ use Laravel\Ai\Responses\StreamableAgentResponse;
 
 class PromptService
 {
+    private ?ShellAgent $agent = null;
+
     public function __construct(
         private PromptRateLimiter $rateLimiter,
         private AccessService $access,
@@ -36,11 +38,27 @@ class PromptService
         $context = ToolContext::fromRequest($conversationId, $mode);
         app()->instance(ToolContext::class, $context);
 
-        return ShellAgent::make(
+        return $this->agent = ShellAgent::make(
             context: $context,
             settings: $settings,
             user: $user,
         );
+    }
+
+    /**
+     * The agent of the last prompt.
+     */
+    public function agent(): ?ShellAgent
+    {
+        return $this->agent;
+    }
+
+    /**
+     * The conversation the last prompt is stored in, also when its answer failed halfway. Null while nothing is stored.
+     */
+    public function storedConversationId(): ?string
+    {
+        return $this->agent?->currentConversation();
     }
 
     public function prepareAgent(
@@ -69,13 +87,16 @@ class PromptService
         $this->guardPrompt($user);
         $settings = FilamentAi::settingsModel()::forCurrentTenant();
         $agent = $this->makeAgent($user, $conversationId, $settings, $mode);
+        $provider = $this->resolveProvider($settings);
+        $model = $this->resolveModel($settings, $model);
+        $this->rememberModelForAudit($provider, $model);
 
         return $this->withProviderKey($settings, fn () => $this->prepareAgent($agent, $user, $conversationId)
             ->prompt(
                 $message,
                 $attachments,
-                provider: $this->resolveProvider($settings),
-                model: $this->resolveModel($settings, $model),
+                provider: $provider,
+                model: $model,
                 timeout: (int) config('filament-ai.timeout', 120),
             ));
     }
@@ -94,15 +115,29 @@ class PromptService
         $this->guardPrompt($user);
         $settings = FilamentAi::settingsModel()::forCurrentTenant();
         $agent = $this->makeAgent($user, $conversationId, $settings, $mode);
+        $provider = $this->resolveProvider($settings);
+        $model = $this->resolveModel($settings, $model);
+        $this->rememberModelForAudit($provider, $model);
 
         return $this->withProviderKey($settings, fn () => $this->prepareAgent($agent, $user, $conversationId)
             ->stream(
                 $message,
                 $attachments,
-                provider: $this->resolveProvider($settings),
-                model: $this->resolveModel($settings, $model),
+                provider: $provider,
+                model: $model,
                 timeout: (int) config('filament-ai.timeout', 120),
             ));
+    }
+
+    /**
+     * Tells the tool context which provider and model answer this turn, so the audit can name them. The model
+     * is null on "Auto"; {@see \BeegoodIT\FilamentAi\Audit\TrackToolCalls} fills in the one that is asked.
+     */
+    protected function rememberModelForAudit(Lab|string $provider, ?string $model): void
+    {
+        $context = app(ToolContext::class);
+        $context->provider = $provider instanceof Lab ? $provider->value : $provider;
+        $context->model = $model;
     }
 
     protected function resolveModel(?Setting $settings, ?string $model): ?string

@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace BeegoodIT\FilamentAi;
 
+use BeegoodIT\FilamentAi\Audit\AiAuditContext;
+use BeegoodIT\FilamentAi\Audit\AuditAvailability;
+use BeegoodIT\FilamentAi\Audit\AuditResolvers;
+use BeegoodIT\FilamentAi\Audit\TrackToolCalls;
 use BeegoodIT\FilamentAi\Capabilities\CapabilityRegistry;
 use BeegoodIT\FilamentAi\Capabilities\FilamentAiCapabilityProvider;
 use BeegoodIT\FilamentAi\Http\Middleware\ApplyMcpRateLimits;
@@ -12,8 +16,10 @@ use BeegoodIT\FilamentAi\Mcp\FilamentAiMcpServer;
 use BeegoodIT\FilamentAi\Services\AccessService;
 use BeegoodIT\FilamentAi\Services\ToolContext;
 use BeegoodIT\FilamentAi\Support\McpAvailability;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Mcp\Facades\Mcp;
+use OwenIt\Auditing\Events\Auditing;
 
 class FilamentAiServiceProvider extends ServiceProvider
 {
@@ -24,6 +30,7 @@ class FilamentAiServiceProvider extends ServiceProvider
         $this->app->singleton(CapabilityRegistry::class, fn (): CapabilityRegistry => new CapabilityRegistry);
         $this->app->singleton(AccessService::class);
         $this->app->singleton(ToolContext::class);
+        $this->app->scoped(AiAuditContext::class);
     }
 
     public function boot(): void
@@ -36,6 +43,7 @@ class FilamentAiServiceProvider extends ServiceProvider
             ->register(new FilamentAiCapabilityProvider);
 
         $this->registerMcpServer();
+        $this->registerAudit();
 
         if ($this->app->runningInConsole()) {
             $this->publishes([
@@ -56,6 +64,25 @@ class FilamentAiServiceProvider extends ServiceProvider
                 ], 'filament-ai-migrations');
             }
         }
+    }
+
+    /**
+     * With owen-it/laravel-auditing installed: its audit rows say which AI tool call a change came from.
+     */
+    private function registerAudit(): void
+    {
+        if (! AuditAvailability::installed()) {
+            return;
+        }
+
+        AuditResolvers::add();
+
+        // Every save of an Auditable model would fail on an audits table without the columns.
+        Event::listen(Auditing::class, function (): void {
+            AuditAvailability::ready() ? AuditResolvers::add() : AuditResolvers::remove();
+        });
+
+        Event::subscribe(TrackToolCalls::class);
     }
 
     private function registerMcpServer(): void
