@@ -139,6 +139,12 @@ class RevertAiChanges
 
             if ($newest->getAttribute('event') === 'updated' && ! $this->records->record($newest) instanceof Model) {
                 $blocked[$record] = RevertResult::MISSING;
+
+                continue;
+            }
+
+            if (! $this->oldValuesFit($audits)) {
+                $blocked[$record] = RevertResult::NO_LONGER_FITS;
             }
         }
 
@@ -186,11 +192,9 @@ class RevertAiChanges
     private function allowed(Authenticatable $user, Model $audit): bool
     {
         $record = $this->records->record($audit);
-        $hook = config('filament-ai.audit.authorize_revert');
+        $authorize = self::hook('authorize_revert');
 
-        $authorize = is_string($hook) && class_exists($hook) ? app($hook) : null;
-
-        if (is_callable($authorize)) {
+        if ($authorize !== null) {
             return (bool) $authorize($user, $record, $audit);
         }
 
@@ -215,16 +219,49 @@ class RevertAiChanges
      */
     private function createdRecordInUse(Model $audit, Collection $reverting): bool
     {
-        $hook = config('filament-ai.audit.created_record_in_use');
-        $inUse = is_string($hook) && class_exists($hook) ? app($hook) : null;
+        $inUse = self::hook('created_record_in_use');
 
-        if ($audit->getAttribute('event') !== 'created' || ! is_callable($inUse)) {
+        if ($audit->getAttribute('event') !== 'created' || $inUse === null) {
             return false;
         }
 
         $record = $this->records->record($audit);
 
         return $record instanceof Model && (bool) $inUse($record, $reverting, $audit);
+    }
+
+    /**
+     * Whether the record, as it is once all these changes are taken back, still fits. The host knows
+     * (`filament-ai.audit.old_values_fit`, an invokable class `(Model $record): bool`).
+     *
+     * @param  Collection<int, Model>  $audits  one record's rows, newest first
+     */
+    private function oldValuesFit(Collection $audits): bool
+    {
+        $fits = self::hook('old_values_fit');
+        /** @var Model $oldest */
+        $oldest = $audits->last();
+
+        if ($fits === null || $oldest->getAttribute('event') === 'created') {
+            return true;
+        }
+
+        $class = self::recordClass($oldest);
+        $record = $this->records->record($oldest) ?? new $class;
+
+        foreach ($audits as $audit) {
+            $record->setRawAttributes(array_merge($record->getAttributes(), (array) $audit->getAttribute('old_values')));
+        }
+
+        return (bool) $fits($record);
+    }
+
+    private static function hook(string $name): ?callable
+    {
+        $class = config('filament-ai.audit.'.$name);
+        $hook = is_string($class) && class_exists($class) ? app($class) : null;
+
+        return is_callable($hook) ? $hook : null;
     }
 
     private function revert(Model $audit): void
@@ -268,6 +305,11 @@ class RevertAiChanges
         /** @var array<string, mixed> $values */
         $values = (array) $audit->getAttribute('old_values');
         $record->setRawAttributes(array_merge($record->getAttributes(), $values));
+        $isBack = self::hook('deleted_record_is_back');
+
+        if ($isBack !== null && (bool) $isBack($record)) {
+            return;
+        }
 
         // A model with eloquent-rich-crud's guard refuses a plain create.
         method_exists($record, 'createAllowed') ? $record->createAllowed() : $record->save();

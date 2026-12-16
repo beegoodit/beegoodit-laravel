@@ -12,6 +12,8 @@ use BeegoodIT\FilamentAi\Tests\Support\AllowEveryRevert;
 use BeegoodIT\FilamentAi\Tests\Support\StubAudit;
 use BeegoodIT\FilamentAi\Tests\Support\StubNote;
 use BeegoodIT\FilamentAi\Tests\Support\StubNoteInUse;
+use BeegoodIT\FilamentAi\Tests\Support\StubNoteIsBack;
+use BeegoodIT\FilamentAi\Tests\Support\StubNoteRules;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 use PHPUnit\Framework\Attributes\Test;
@@ -103,6 +105,45 @@ class RevertAiChangesTest extends TestCase
     }
 
     #[Test]
+    public function a_record_whose_old_values_no_longer_fit_keeps_all_changes(): void
+    {
+        config(['filament-ai.audit.old_values_fit' => StubNoteRules::class]);
+        $note = StubNote::query()->create(['title' => 'Last']);
+        $this->audit($note, 'updated', ['title' => StubNoteRules::GONE], ['title' => 'Next']);
+        $this->audit($note, 'updated', ['title' => 'Next'], ['title' => 'Last']);
+
+        $this->assertSame([RevertResult::NO_LONGER_FITS => 2], $this->revertAll()->skippedByReason());
+        $this->assertSame('Last', $note->refresh()->title);
+    }
+
+    #[Test]
+    public function only_where_the_record_ends_up_has_to_fit(): void
+    {
+        config(['filament-ai.audit.old_values_fit' => StubNoteRules::class]);
+        $note = StubNote::query()->create(['title' => 'Last']);
+        $this->audit($note, 'updated', ['title' => 'First'], ['title' => StubNoteRules::GONE]);
+        $this->audit($note, 'updated', ['title' => StubNoteRules::GONE], ['title' => 'Last']);
+
+        $this->assertSame(2, $this->revertAll()->reverted);
+        $this->assertSame('First', $note->refresh()->title);
+    }
+
+    #[Test]
+    public function a_deleted_record_that_is_back_already_is_not_created_twice(): void
+    {
+        config(['filament-ai.audit.deleted_record_is_back' => StubNoteIsBack::class]);
+        $note = StubNote::query()->create(['title' => 'Link']);
+        $values = $note->getAttributes();
+        $note->delete();
+        $this->audit($note, 'deleted', $values, []);
+        StubNote::query()->create(['title' => 'Link']);
+
+        $this->assertSame(1, $this->revertAll()->reverted);
+        $this->assertSame(1, StubNote::query()->count());
+        $this->assertSame(0, $this->revertAll()->reverted);
+    }
+
+    #[Test]
     public function the_audit_still_knows_the_last_name_of_a_deleted_record(): void
     {
         $note = StubNote::query()->create(['title' => 'New']);
@@ -132,6 +173,6 @@ class RevertAiChangesTest extends TestCase
 
     private function revertAll(): RevertResult
     {
-        return app(RevertAiChanges::class)->handle(StubAudit::query(), $this->actingAsUser());
+        return app(RevertAiChanges::class)->handle(StubAudit::query(), auth()->user() ?? $this->actingAsUser());
     }
 }

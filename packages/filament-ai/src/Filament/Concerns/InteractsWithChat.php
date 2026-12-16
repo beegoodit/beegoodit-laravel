@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace BeegoodIT\FilamentAi\Filament\Concerns;
 
 use BeegoodIT\FilamentAi\Audit\AiChanges;
+use BeegoodIT\FilamentAi\Filament\Pages\Assistant;
+use BeegoodIT\FilamentAi\Http\Controllers\StopAnswerController;
 use BeegoodIT\FilamentAi\Models\Conversation;
 use BeegoodIT\FilamentAi\Services\AccessService;
 use BeegoodIT\FilamentAi\Services\ChatAttachmentMapper;
@@ -19,6 +21,7 @@ use BeegoodIT\FilamentAi\Support\ChatMarkdown;
 use BeegoodIT\FilamentAi\Support\ChatMode;
 use BeegoodIT\FilamentAi\Support\ChatModels;
 use BeegoodIT\FilamentAi\Support\FilamentAi;
+use Filament\Facades\Filament;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -29,14 +32,13 @@ use Filament\Schemas\Schema;
 use Filament\Support\Enums\Alignment;
 use Filament\Support\Enums\VerticalAlignment;
 use Illuminate\Contracts\Auth\Authenticatable;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use Laravel\Ai\Files\File;
 use Laravel\Ai\Streaming\Events\StreamStart;
 use Laravel\Ai\Streaming\Events\TextDelta;
-use Livewire\Attributes\Async;
 use Livewire\Attributes\Locked;
-use Livewire\Attributes\Renderless;
 use Throwable;
 
 trait InteractsWithChat
@@ -235,6 +237,11 @@ trait InteractsWithChat
         ChatTurnCancellation $turnCancellation,
         ProviderErrorPresenter $errorPresenter,
     ): void {
+        // Known to the browser before the message is sent: while an answer runs, Stop only knows the page as it was
+        // then. The next message gets another one, also when this one is refused: a stop for it must not linger.
+        $turnId = $this->activeTurnId ?? (string) Str::uuid();
+        $this->activeTurnId = (string) Str::uuid();
+
         $message = trim($this->prompt);
         $attachmentPaths = $this->persistAndCollectAttachmentPaths();
 
@@ -301,8 +308,6 @@ trait InteractsWithChat
             ToolContext::fromRequest($this->conversationId, $mode),
         );
 
-        // Known to the browser before the message is sent: while an answer runs, Stop only knows the page as it was then.
-        $turnId = $this->activeTurnId ??= (string) Str::uuid();
         $turnCancellation->begin($turnId, $user->getAuthIdentifier());
 
         try {
@@ -342,7 +347,6 @@ trait InteractsWithChat
             ];
         } finally {
             $turnCancellation->forget($turnId);
-            $this->activeTurnId = (string) Str::uuid();
             $this->streamingReply = '';
         }
 
@@ -426,20 +430,17 @@ trait InteractsWithChat
     }
 
     /**
-     * Async: the request does not wait for the answer it is to stop. Needs Livewire 4;
-     * Livewire 3 sends it only after the answer.
+     * Where the Stop button sends the turn it is to stop ({@see StopAnswerController}).
      */
-    #[Async]
-    #[Renderless]
-    public function stopGeneration(ChatTurnCancellation $turnCancellation): void
+    public function stopAnswerUrl(): string
     {
-        $user = auth()->user();
+        $tenant = Filament::getTenant();
 
-        if ($user === null || $this->activeTurnId === null) {
-            return;
-        }
-
-        $turnCancellation->requestStop($this->activeTurnId, $user->getAuthIdentifier());
+        return route(
+            Assistant::getRouteName().'.stop',
+            $tenant instanceof Model ? ['tenant' => $tenant] : [],
+            absolute: false,
+        );
     }
 
     protected function persistChatMode(?string $state): void

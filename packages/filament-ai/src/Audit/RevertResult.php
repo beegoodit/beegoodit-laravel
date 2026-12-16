@@ -17,6 +17,9 @@ final class RevertResult
 
     public const IN_USE = 'in_use';
 
+    /** The old values fit no longer, e.g. a Task's board column is gone. */
+    public const NO_LONGER_FITS = 'no_longer_fits';
+
     public const MISSING = 'missing';
 
     public const FAILED = 'failed';

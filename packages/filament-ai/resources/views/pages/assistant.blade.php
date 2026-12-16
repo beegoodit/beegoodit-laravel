@@ -1,5 +1,21 @@
 <x-filament-panels::page :full-height="true">
-    <div class="filament-ai-assistant-layout filament-ai-assistant-layout--with-sidebar">
+    {{-- Filament disables a button without a wire:target while anything loads, so the Stop buttons name one that never does. --}}
+    <div
+        class="filament-ai-assistant-layout filament-ai-assistant-layout--with-sidebar"
+        x-data="{
+            stopAnswer() {
+                fetch({{ \Illuminate\Support\Js::from($this->stopAnswerUrl()) }}, {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': {{ \Illuminate\Support\Js::from(csrf_token()) }},
+                    },
+                    body: JSON.stringify({ turn: this.$wire.activeTurnId }),
+                })
+            },
+        }"
+    >
         <div class="filament-ai-assistant-chat">
             <x-filament::section>
                 <div
@@ -125,7 +141,7 @@
                                         <span aria-hidden="true"> · </span>
                                         <span x-text="elapsed"></span>
                                     </span>
-                                    <x-filament::button type="button" size="xs" color="danger" wire:click="stopGeneration">
+                                    <x-filament::button type="button" size="xs" color="danger" wire:target="stopAnswer" x-on:click="stopAnswer()">
                                         {{ __('filament-ai::ai.chat.stop') }}
                                     </x-filament::button>
                                 </div>

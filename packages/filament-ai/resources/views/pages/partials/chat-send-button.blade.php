@@ -4,7 +4,7 @@
             type="button"
             color="gray"
             icon="heroicon-m-stop"
-            wire:click="stopGeneration"
+            wire:target="stopAnswer" x-on:click="stopAnswer()"
             aria-label="{{ __('filament-ai::ai.chat.stop') }}"
         />
     </div>

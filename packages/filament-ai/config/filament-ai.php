@@ -197,6 +197,18 @@ return [
          * is taken back, and again just before the deletion.
          */
         'created_record_in_use' => null,
+        /*
+         * Invokable class-string: (Model $record): bool
+         * Whether a record still fits with its old values, which are set on it but not saved yet (dirty):
+         * false leaves it as it is, e.g. a Task whose old board column is gone.
+         */
+        'old_values_fit' => null,
+        /*
+         * Invokable class-string: (Model $record): bool
+         * Whether what the AI deleted is there again by other means, e.g. a link someone has set anew.
+         * $record is the deleted one, not saved yet. Nothing is created then, and the change counts as reverted.
+         */
+        'deleted_record_is_back' => null,
     ],
 
 ];

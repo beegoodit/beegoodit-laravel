@@ -166,6 +166,7 @@ return [
             'changed_since' => '{1} :count wurde danach geändert und bleibt, wie er ist.|[2,*] :count wurden danach geändert und bleiben, wie sie sind.',
             'in_use' => '{1} Zu :count ist inzwischen etwas hinzugekommen; er bleibt, wie er ist.|[2,*] Zu :count ist inzwischen etwas hinzugekommen; sie bleiben, wie sie sind.',
             'not_allowed' => '{1} :count dürfen Sie nicht ändern.|[2,*] :count dürfen Sie nicht ändern.',
+            'no_longer_fits' => '{1} :count kann nicht zurück, weil es den früheren Platz nicht mehr gibt, und bleibt, wie es ist.|[2,*] :count können nicht zurück, weil es den früheren Platz nicht mehr gibt, und bleiben, wie sie sind.',
             'missing' => '{1} :count gibt es nicht mehr.|[2,*] :count gibt es nicht mehr.',
             'failed' => '{1} :count ließ sich nicht zurücknehmen.|[2,*] :count ließen sich nicht zurücknehmen.',
         ],
