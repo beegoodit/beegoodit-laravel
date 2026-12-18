@@ -35,6 +35,7 @@ use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
+use Laravel\Ai\Enums\Lab;
 use Laravel\Ai\Files\File;
 use Laravel\Ai\Streaming\Events\StreamStart;
 use Laravel\Ai\Streaming\Events\TextDelta;
@@ -69,6 +70,9 @@ trait InteractsWithChat
 
     /** @var list<string> */
     public array $attachments = [];
+
+    /** @var array<string, string> The names the files had when they were chosen, by where they are stored. */
+    public array $attachmentNames = [];
 
     public int $attachmentUploadKey = 0;
 
@@ -164,6 +168,7 @@ trait InteractsWithChat
                         ->directory($directory)
                         ->visibility('private')
                         ->storeFiles()
+                        ->storeFileNamesIn('attachmentNames')
                         ->placeholder($this->attachmentsIdleLabel())
                         ->imagePreviewHeight('72')
                         ->itemPanelAspectRatio('1:1')
@@ -198,7 +203,7 @@ trait InteractsWithChat
                             ]),
                         Select::make('chatModel')
                             ->hiddenLabel()
-                            ->options(fn (): array => ChatModels::selectOptions($this->chatModel))
+                            ->options(fn (): array => ChatModels::selectOptions($this->chatModel, $this->chatProvider()))
                             ->allowHtml()
                             ->searchable()
                             ->selectablePlaceholder(false)
@@ -244,6 +249,8 @@ trait InteractsWithChat
 
         $message = trim($this->prompt);
         $attachmentPaths = $this->persistAndCollectAttachmentPaths();
+        $attachmentNames = $this->attachmentNames;
+        $this->attachmentNames = [];
 
         if ($message === '' && $attachmentPaths === []) {
             Notification::make()
@@ -265,7 +272,7 @@ trait InteractsWithChat
         }
 
         $mode = ChatMode::tryFrom($this->chatMode) ?? ChatMode::tryFromConfig();
-        $files = $attachmentMapper->fromStoragePaths($attachmentPaths);
+        $files = $attachmentMapper->fromStoragePaths($attachmentPaths, $attachmentNames);
         $uiAttachments = array_map(function ($file) use ($attachmentMapper): array {
             $array = method_exists($file, 'toArray') ? $file->toArray() : [];
 
@@ -476,17 +483,22 @@ trait InteractsWithChat
         $settings = FilamentAi::settingsModel()::forCurrentTenant();
         $fromSettings = $settings?->model;
 
-        if (filled($fromSettings)) {
+        if (filled($fromSettings) && ! ChatModels::belongsToAnotherProvider((string) $fromSettings, $settings->provider)) {
             return ChatModels::normalize((string) $fromSettings);
         }
 
         $fallback = config('filament-ai.default_model');
 
-        if (filled($fallback)) {
+        if (filled($fallback) && ! ChatModels::belongsToAnotherProvider((string) $fallback, $this->chatProvider())) {
             return ChatModels::normalize((string) $fallback);
         }
 
         return ChatModels::Auto;
+    }
+
+    protected function chatProvider(): Lab|string|null
+    {
+        return FilamentAi::settingsModel()::forCurrentTenant()?->provider ?? config('filament-ai.default_provider', 'openai');
     }
 
     protected function resolvedChatModel(): ?string

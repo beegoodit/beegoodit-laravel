@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace BeegoodIT\FilamentAi\Services;
 
 use BeegoodIT\FilamentAi\Agents\ShellAgent;
+use BeegoodIT\FilamentAi\Audit\TrackToolCalls;
 use BeegoodIT\FilamentAi\Models\Setting;
 use BeegoodIT\FilamentAi\Support\ChatMode;
+use BeegoodIT\FilamentAi\Support\ChatModels;
 use BeegoodIT\FilamentAi\Support\FilamentAi;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Laravel\Ai\Enums\Lab;
@@ -131,7 +133,7 @@ class PromptService
 
     /**
      * Tells the tool context which provider and model answer this turn, so the audit can name them. The model
-     * is null on "Auto"; {@see \BeegoodIT\FilamentAi\Audit\TrackToolCalls} fills in the one that is asked.
+     * is null on "Auto"; {@see TrackToolCalls} fills in the one that is asked.
      */
     protected function rememberModelForAudit(Lab|string $provider, ?string $model): void
     {
@@ -142,15 +144,17 @@ class PromptService
 
     protected function resolveModel(?Setting $settings, ?string $model): ?string
     {
-        $resolved = filled($model) ? trim($model) : null;
+        $provider = $this->resolveProvider($settings);
 
-        if ($resolved !== null && $resolved !== '') {
-            return $resolved;
+        foreach ([$model, $settings?->model] as $candidate) {
+            $candidate = trim((string) $candidate);
+
+            if ($candidate !== '' && ! ChatModels::belongsToAnotherProvider($candidate, $provider)) {
+                return $candidate;
+            }
         }
 
-        $fromSettings = $settings?->model;
-
-        return filled($fromSettings) ? (string) $fromSettings : null;
+        return null;
     }
 
     protected function guardPrompt(Authenticatable $user): void

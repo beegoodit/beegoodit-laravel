@@ -25,22 +25,13 @@ return [
     'chat' => [
         'streaming' => true,
         /*
-         * Models offered in the composer select. Values are both option value
-         * and label unless you use ['id' => 'Label'] pairs.
+         * Models offered in the composer select. Empty: those laravel/ai knows
+         * for the chosen provider (default, cheapest, smartest). A list of your
+         * own replaces them; models of another provider are left out of it.
+         * Values are both option value and label unless you use
+         * ['id' => 'Label'] pairs.
          */
-        'models' => [
-            'gpt-4o-mini',
-            'gpt-4o',
-            'gpt-4.1-mini',
-            'gpt-4.1',
-            'gpt-5-mini',
-            'gpt-5',
-            'claude-haiku-4-5',
-            'claude-sonnet-4-5',
-            'claude-opus-4-5',
-            'gemini-2.5-flash',
-            'gemini-2.5-pro',
-        ],
+        'models' => [],
     ],
 
     /*

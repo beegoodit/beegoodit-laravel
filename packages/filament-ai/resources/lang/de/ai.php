@@ -137,6 +137,7 @@ return [
         'errors' => [
             'title' => 'KI-Fehler',
             'generic' => 'Der KI-Anbieter hat einen Fehler zurückgegeben.',
+            'unknown_model' => 'Der KI-Anbieter kennt dieses Modell nicht. Wählen Sie ein anderes oder Auto.',
         ],
     ],
     'audit' => [

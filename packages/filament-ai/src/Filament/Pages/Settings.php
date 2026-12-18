@@ -11,6 +11,7 @@ use BeegoodIT\FilamentAi\Filament\Concerns\ManagesMcpTokens;
 use BeegoodIT\FilamentAi\Services\AccessService;
 use BeegoodIT\FilamentAi\Services\ConnectionTester;
 use BeegoodIT\FilamentAi\Services\PersistSettings;
+use BeegoodIT\FilamentAi\Support\ChatModels;
 use BeegoodIT\FilamentAi\Support\FilamentAi;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
@@ -160,6 +161,12 @@ class Settings extends Page implements HasForms
                                         Lab::Mistral->value => 'Mistral',
                                         Lab::Groq->value => 'Groq',
                                     ])
+                                    ->live()
+                                    ->afterStateUpdated(function (?string $state, callable $get, callable $set): void {
+                                        if (ChatModels::belongsToAnotherProvider($get('model'), $state)) {
+                                            $set('model', null);
+                                        }
+                                    })
                                     ->required(),
                                 TextInput::make('api_key')
                                     ->label(__('filament-ai::ai.pages.settings.api_key'))
@@ -170,7 +177,7 @@ class Settings extends Page implements HasForms
                                         : __('filament-ai::ai.pages.settings.api_key_help')),
                                 TextInput::make('model')
                                     ->label(__('filament-ai::ai.pages.settings.model'))
-                                    ->placeholder('gpt-4o-mini'),
+                                    ->placeholder(__('filament-ai::ai.chat.model_auto')),
                                 Toggle::make('enabled')
                                     ->label(__('filament-ai::ai.pages.settings.enabled')),
                                 Actions::make([

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace BeegoodIT\FilamentAi\Services;
 
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Laravel\Ai\Files\Document;
 use Laravel\Ai\Files\File;
 use Laravel\Ai\Files\Image;
@@ -35,9 +36,10 @@ class ChatAttachmentMapper
 
     /**
      * @param  list<string>|string|null  $paths
+     * @param  array<string, mixed>  $names  The name a file had before it was stored, by its path
      * @return list<File>
      */
-    public function fromStoragePaths(array|string|null $paths): array
+    public function fromStoragePaths(array|string|null $paths, array $names = []): array
     {
         $paths = array_values(array_filter(
             is_array($paths) ? $paths : ($paths !== null && $paths !== '' ? [$paths] : []),
@@ -47,9 +49,23 @@ class ChatAttachmentMapper
         $disk = $this->disk();
 
         return array_map(
-            fn (string $path): File => $this->mapPath($path, $disk),
+            fn (string $path): File => $this->mapPath($path, $disk)->as($this->displayName($names[$path] ?? null)),
             $paths,
         );
+    }
+
+    /**
+     * The name comes from the browser and goes into the prompt: one line, without a path, of a sane length.
+     */
+    private function displayName(mixed $name): ?string
+    {
+        if (! is_string($name)) {
+            return null;
+        }
+
+        $name = trim((string) preg_replace('/[[:cntrl:]]+/u', ' ', basename(str_replace('\\', '/', $name))));
+
+        return $name === '' ? null : Str::limit($name, 200, '');
     }
 
     public function mapPath(string $path, ?string $disk = null): File
