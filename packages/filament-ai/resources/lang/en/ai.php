@@ -137,6 +137,7 @@ return [
         'errors' => [
             'title' => 'AI error',
             'generic' => 'The AI provider returned an error.',
+            'unknown_model' => 'The AI provider does not know this model. Choose another one, or Auto.',
         ],
     ],
     'audit' => [
