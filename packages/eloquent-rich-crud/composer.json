@@ -1,12 +1,13 @@
 {
     "name": "beegoodit/eloquent-rich-crud",
-    "description": "Guard Eloquent create/delete and route aggregate writes through provision() / deprovision()",
+    "description": "Guard Eloquent create/update/delete and route aggregate writes through provision() / revise() / deprovision()",
     "type": "library",
     "license": "MIT",
     "keywords": [
         "laravel",
         "eloquent",
         "provision",
+        "revise",
         "deprovision",
         "beegoodit"
     ],
@@ -18,6 +19,7 @@
     ],
     "require": {
         "php": "^8.3",
+        "illuminate/container": "^12.0|^13.0",
         "illuminate/database": "^12.0|^13.0",
         "illuminate/support": "^12.0|^13.0"
     },
