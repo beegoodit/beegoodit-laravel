@@ -117,3 +117,26 @@ class MissingActionTestModel extends Model
 
     protected $guarded = [];
 }
+
+it('resolves a legacy run-only revise action beside the model', function () {
+    $model = ConventionTestModel::provision(['name' => 'Before']);
+    $model->revise(['name' => 'After']);
+
+    expect($model->fresh()->name)->toBe('After');
+});
+
+it('never falls back to a plain update when the action is missing', function () {
+    $model = new MissingActionTestModel(['name' => 'Before']);
+    $model->createAllowed();
+
+    expect(fn () => $model->revise(['name' => 'After']))->toThrow(RuntimeException::class, 'Missing revise action')
+        ->and($model->fresh()->name)->toBe('Before');
+});
+
+class ReviseConventionTestModel
+{
+    public static function run(ConventionTestModel $model, array $attributes): void
+    {
+        $model->updateAllowed($attributes);
+    }
+}
