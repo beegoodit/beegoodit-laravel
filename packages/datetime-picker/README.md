@@ -4,7 +4,7 @@ Livewire date/time range picker with year, quarter, month, and day selection. Op
 
 ## Requirements
 
-- PHP 8.3, 8.4 or 8.5
+- PHP 8.3–8.5 on Laravel 12 or PHP 8.3–8.6 on Laravel 13
 - Livewire 3 or 4
 - Optional: Filament 4/5 for schema embedding and Filament-styled buttons
 
