@@ -251,6 +251,8 @@ final class ExampleAiProvider implements CapabilityProvider
 
 Implement Laravel AI `Tool` classes. Use `BeegoodIT\FilamentAi\Concerns\InteractsWithTools` and call `assertProviderCapability($providerId, $key)` inside the tool so Settings cannot be bypassed if a tool is somehow still attached.
 
+A tool that lists records adds `BeegoodIT\FilamentAi\Concerns\PagesWithCursor`: `cursorPage($query, 'created_at', $limit, $request['cursor'] ?? null)` returns one page, newest first, and `next_cursor`. Unlike a page number or an offset, it skips nothing when records leave the list in between. It returns null for a cursor the tool did not give out; answer with `unknownCursor()` then.
+
 Tool **class basenames must be unique** across all registered providers (`DuplicateToolNameException` on register).
 
 ## Remote MCP
