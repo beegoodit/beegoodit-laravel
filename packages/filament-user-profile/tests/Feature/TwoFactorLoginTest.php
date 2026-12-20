@@ -126,10 +126,17 @@ class TwoFactorLoginTest extends PanelTestCase
         }
 
         $this->fromAnotherAddress();
-        $this->enterPassword($user)
+        $challenge = $this->enterPassword($user)
             ->set('data.multiFactor.fortify.code', $this->codeFor($user))
-            ->call('authenticate')
-            ->assertHasErrors('data.multiFactor.fortify.code');
+            ->call('authenticate');
+
+        // Recent Filament versions throttle the challenge before the provider validates the field.
+        if (method_exists(Login::class, 'isMultiFactorChallengeRateLimited')) {
+            $challenge->assertNotified(__('filament-panels::auth/pages/login.notifications.throttled.title'));
+        } else {
+            $challenge->assertHasErrors('data.multiFactor.fortify.code');
+        }
+
         $this->assertGuest();
 
         $this->travel(61)->seconds();
