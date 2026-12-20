@@ -97,8 +97,7 @@ FileUpload::make('avatar')
 
 ## Requirements
 
-- PHP 8.3, 8.4 or 8.5
-- Laravel 12 or 13
+- PHP 8.3–8.5 on Laravel 12 or PHP 8.3–8.6 on Laravel 13
 - Filament 4.0+
 - beegoodit/laravel-file-storage
 

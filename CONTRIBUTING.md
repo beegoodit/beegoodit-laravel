@@ -6,7 +6,7 @@ Thank you for your interest in contributing to the BeeGoodIT Laravel Packages mo
 
 ### Prerequisites
 
-- PHP 8.3, 8.4 or 8.5 (see [Supported versions](#supported-versions))
+- PHP 8.3–8.5 for Laravel 12 or PHP 8.3–8.6 for Laravel 13 (see [Supported versions](#supported-versions))
 - Composer
 - Git
 
@@ -18,7 +18,7 @@ git clone https://github.com/beegoodit/beegoodit-laravel.git
 cd beegoodit-laravel
 ```
 
-2. Install dependencies:
+2. For the locked development setup, use PHP 8.5. For other versions, follow [Running the compatibility tests](#running-the-compatibility-tests).
 ```bash
 composer install
 ```
@@ -59,7 +59,7 @@ git commit -m "feat(package-name): description of your change"
 
 ### Supported versions
 
-Every package supports the same versions of PHP, Laravel and Filament, so a host can combine them.
+Packages target a shared range of PHP, Laravel and Filament versions. See the exceptions below.
 
 **The rule**
 
@@ -67,13 +67,33 @@ Every package supports the same versions of PHP, Laravel and Filament, so a host
 - PHP: every version the current Laravel runs on that PHP still fixes security issues in.
 - A version leaves on the day its vendor's support ends. A new major enters when it is stable and our dependencies install on it.
 
-**Today (9 Dec 2026)**
+**Supported combinations (20 Dec 2026)**
 
-| | Supported |
-|---|---|
-| PHP | 8.3, 8.4, 8.5 |
-| Laravel | 12, 13 |
-| Filament | 4, 5 |
+| Laravel | PHP | Filament |
+|---|---|---|
+| 12 | 8.3, 8.4, 8.5 | 4, 5 |
+| 13 | 8.3, 8.4, 8.5, 8.6 | 4, 5 |
+
+Check the [Laravel support table](https://laravel.com/docs/13.x/releases#support-policy) and [PHP support dates](https://www.php.net/supported-versions.php) before adding a combination.
+
+### Running the compatibility tests
+
+The root suite runs on Filament 5 for each of the seven PHP and Laravel pairs.
+CI resolves dependencies for each pair because the committed lock file describes a single development environment.
+Use a disposable checkout to reproduce a job. For example, on PHP 8.6 run
+
+```bash
+composer update --with "laravel/framework:^13.0" --prefer-dist --no-interaction --no-progress
+vendor/bin/pest
+```
+
+Composer can select Pest 4 or 5 according to the PHP version. Keep local matrix changes to the lock file out of commits.
+The PHP 8.5 / Laravel 13 job generates the root suite's Clover report and saves it as the `coverage` artifact.
+
+The four packages excluded in `phpunit.xml.dist` run independently on PHP 8.5 with both Laravel versions.
+Run the same Composer command inside a package directory, then run `vendor/bin/pest` or `vendor/bin/phpunit` according to the package.
+
+### Declaring package support
 
 In a package's `composer.json`:
 
@@ -96,7 +116,6 @@ Declare the whole range, not only the version you developed on, and do not add a
 | 31 Dec 2027 | PHP 8.3 ends | Raise `php` to `^8.4` |
 | 15 Jan 2028 | Filament 4 ends | Remove `^4.0` |
 | 17 Mar 2028 | Laravel 13 ends | Remove `^13.0` |
-| no date | PHP 8.6 on Laravel's list of supported versions | Add it to CI |
 | no date | Filament 6 stable | The range becomes 5 and 6 |
 
 The rule and its reasons are recorded as decision 0209 in Octake (`.development/decisions/0209-supported-php-laravel-and-filament-versions.md`). When the range changes, update this section, the packages' `composer.json` files and the CI matrix in the same change.
@@ -106,7 +125,7 @@ Known exceptions (9 Dec 2026), to be settled when the package is next worked on:
 - `filament-streaks` allows Filament 4 only.
 - `filament-connect` allows Laravel 12 only.
 - `filament-tenancy-plugins` and `filament-tenancy-roles` require PHP 8.4.
-- The monorepo's own tests run on Laravel 12 and Filament 5; Laravel 13 and Filament 4 are declared but not tested here.
+- The root suite covers Filament 5. The standalone `filament-streaks` suite covers Filament 4 for that package only.
 
 ### Code Style
 

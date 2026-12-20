@@ -5,7 +5,7 @@ A monorepo containing reusable Laravel packages for BeeGoodIT applications.
 ## Packages
 
 - **[beegoodit/eloquent-userstamps](packages/eloquent-userstamps)** - Track who created/updated records
-- **[beegoodit/eloquent-rich-crud](packages/eloquent-rich-crud)** - Guard Eloquent create/delete; route aggregates through `provision()` / `deprovision()`
+- **[beegoodit/eloquent-rich-crud](packages/eloquent-rich-crud)** - Guard Eloquent writes with `provision()`, `revise()` and `deprovision()`
 - **[beegoodit/laravel-file-storage](packages/laravel-file-storage)** - Unified S3/local file storage with automatic URL generation
 - **[beegoodit/laravel-public-resources](packages/laravel-public-resources)** - Public resource URLs: `public_id`, `{slug}-{publicId}`, locale+mount+type path helpers
 - **[beegoodit/laravel-initials-avatar](packages/laravel-initials-avatar)** - Initials avatars drawn by the app as inline SVG: no outside avatar service, a stable colour per name or the owner's own colour

@@ -405,8 +405,7 @@ protected static bool $shouldRegisterNavigation = false;
 
 ## Requirements
 
-- PHP 8.3, 8.4 or 8.5
-- Laravel 12 or 13
+- PHP 8.3–8.5 on Laravel 12 or PHP 8.3–8.6 on Laravel 13
 - Filament 4.0+
 - Laravel Fortify 1.31+ (installed with the package; used for two-factor authentication only)
 
