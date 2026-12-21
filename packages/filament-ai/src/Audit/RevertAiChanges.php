@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace BeegoodIT\FilamentAi\Audit;
 
+use BeegoodIT\LaravelRichCrud\HasRichCrud;
 use Illuminate\Contracts\Auth\Access\Gate;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Builder;
@@ -11,6 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use RuntimeException;
 use Throwable;
 
 /**
@@ -282,7 +284,8 @@ class RevertAiChanges
             };
         });
 
-        $audit->forceFill([AuditColumns::REVERTED_AT => now()])->save();
+        $audit->forceFill([AuditColumns::REVERTED_AT => now()]);
+        $this->save($audit);
     }
 
     private function restoreOldValues(Model $audit, ?Model $record): void
@@ -295,7 +298,7 @@ class RevertAiChanges
         /** @var array<string, mixed> $values */
         $values = (array) $audit->getAttribute('old_values');
         $record->setRawAttributes(array_merge($record->getAttributes(), $values));
-        $record->save();
+        $this->save($record);
     }
 
     private function createAgain(Model $audit): void
@@ -311,14 +314,29 @@ class RevertAiChanges
             return;
         }
 
-        // A model with eloquent-rich-crud's guard refuses a plain create.
-        method_exists($record, 'createAllowed') ? $record->createAllowed() : $record->save();
+        $this->save($record);
+    }
+
+    private function save(Model $record): void
+    {
+        $saved = in_array(HasRichCrud::class, class_uses_recursive($record), true)
+            ? $record->pure()->save()
+            : $record->save();
+
+        if ($saved !== true) {
+            throw new RuntimeException('The record refused the revert save.');
+        }
     }
 
     private function delete(Model $record): void
     {
-        // A model with eloquent-rich-crud's guard refuses a plain delete.
-        method_exists($record, 'deleteAllowed') ? $record->deleteAllowed() : $record->delete();
+        $deleted = in_array(HasRichCrud::class, class_uses_recursive($record), true)
+            ? $record->pure()->delete()
+            : $record->delete();
+
+        if ($deleted !== true) {
+            throw new RuntimeException('The record refused the revert deletion.');
+        }
     }
 
     /**

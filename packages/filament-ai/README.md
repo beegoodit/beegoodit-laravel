@@ -294,3 +294,7 @@ Proof for this slice is **Testbench only** — no application host.
 ## License
 
 MIT
+
+## Reverting guarded records
+
+Audit reversals use ordinary Eloquent writes or `pure()` on models using `HasRichCrud`. This avoids replaying domain actions. Eloquent events still run. A refused write rolls back that reversal and leaves its audit pending. Migrate legacy guarded models before enabling reversals.

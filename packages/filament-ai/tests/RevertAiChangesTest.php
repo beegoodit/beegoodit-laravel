@@ -14,6 +14,7 @@ use BeegoodIT\FilamentAi\Tests\Support\StubNote;
 use BeegoodIT\FilamentAi\Tests\Support\StubNoteInUse;
 use BeegoodIT\FilamentAi\Tests\Support\StubNoteIsBack;
 use BeegoodIT\FilamentAi\Tests\Support\StubNoteRules;
+use BeegoodIT\LaravelRichCrud\HasRichCrud;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 use PHPUnit\Framework\Attributes\Test;
@@ -47,6 +48,53 @@ class RevertAiChangesTest extends TestCase
             $table->text('tags')->nullable();
             $table->timestamps();
         });
+    }
+
+    #[Test]
+    public function a_vetoed_delete_leaves_the_audit_pending(): void
+    {
+        $note = StubNote::query()->create(['title' => 'Keep']);
+        $this->audit($note, 'created', [], ['title' => 'Keep']);
+        StubNote::deleting(static fn (): bool => false);
+
+        $this->assertSame([RevertResult::FAILED => 1], $this->revertAll()->skippedByReason());
+        $this->assertNotNull($note->fresh());
+        $this->assertNull(StubAudit::query()->firstOrFail()->getAttribute(AuditColumns::REVERTED_AT));
+    }
+
+    #[Test]
+    public function a_vetoed_audit_marker_rolls_back_the_record_change(): void
+    {
+        $note = StubNote::query()->create(['title' => 'New']);
+        $this->audit($note, 'updated', ['title' => 'Old'], ['title' => 'New']);
+        StubAudit::updating(static fn (): bool => false);
+
+        $this->assertSame([RevertResult::FAILED => 1], $this->revertAll()->skippedByReason());
+        $this->assertSame('New', $note->refresh()->title);
+    }
+
+    #[Test]
+    public function rich_records_are_restored_updated_and_deleted_without_domain_actions(): void
+    {
+        if (! trait_exists(HasRichCrud::class)) {
+            $this->markTestSkipped('Requires beegoodit/laravel-rich-crud.');
+        }
+
+        $note = new Support\GuardedNote(['title' => 'New']);
+        $this->assertTrue($note->pure()->save());
+        $values = $note->getAttributes();
+        $this->assertTrue($note->pure()->delete());
+        $this->audit($note, 'deleted', $values, []);
+        $this->assertSame(1, $this->revertAll()->reverted);
+        $this->assertSame('New', StubNote::query()->findOrFail($values['id'])->title);
+
+        $this->audit($note, 'updated', ['title' => 'Old'], ['title' => 'New']);
+        $this->assertSame(1, $this->revertAll()->reverted);
+        $this->assertSame('Old', StubNote::query()->findOrFail($values['id'])->title);
+
+        $this->audit($note, 'created', [], ['title' => 'Old']);
+        $this->assertSame(1, $this->revertAll()->reverted);
+        $this->assertSame(0, StubNote::query()->count());
     }
 
     #[Test]
@@ -163,7 +211,7 @@ class RevertAiChangesTest extends TestCase
     {
         StubAudit::query()->create([
             'event' => $event,
-            'auditable_type' => StubNote::class,
+            'auditable_type' => $note::class,
             'auditable_id' => (string) $note->id,
             'old_values' => $old,
             'new_values' => $new,
