@@ -17,6 +17,7 @@ use BeegoodIT\FilamentAi\Tests\Support\StubNoteRules;
 use BeegoodIT\LaravelRichCrud\HasRichCrud;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 
 class RevertAiChangesTest extends TestCase
@@ -95,6 +96,56 @@ class RevertAiChangesTest extends TestCase
         $this->audit($note, 'created', [], ['title' => 'Old']);
         $this->assertSame(1, $this->revertAll()->reverted);
         $this->assertSame(0, StubNote::query()->count());
+    }
+
+    public static function guardedReversals(): array
+    {
+        return [
+            'undo creation' => ['created', 'deleting'],
+            'undo update' => ['updated', 'updating'],
+            'undo deletion' => ['deleted', 'creating'],
+        ];
+    }
+
+    #[Test]
+    #[DataProvider('guardedReversals')]
+    public function a_vetoed_guarded_reversal_can_be_retried(string $event, string $hook): void
+    {
+        if (! trait_exists(HasRichCrud::class)) {
+            $this->markTestSkipped('Requires beegoodit/laravel-rich-crud.');
+        }
+
+        $note = new Support\GuardedNote(['title' => 'New']);
+        $this->assertTrue($note->pure()->save());
+        $values = $note->getAttributes();
+        if ($event === 'deleted') {
+            $this->assertTrue($note->pure()->delete());
+        }
+        $old = match ($event) {
+            'created' => [],
+            'updated' => ['title' => 'Old'],
+            'deleted' => $values,
+        };
+        $this->audit($note, $event, $old, $event === 'deleted' ? [] : ['title' => 'New']);
+
+        $allow = false;
+        Support\GuardedNote::$hook(static function () use (&$allow): bool {
+            return $allow;
+        });
+
+        $this->assertSame([RevertResult::FAILED => 1], $this->revertAll()->skippedByReason());
+        $this->assertNull(StubAudit::query()->sole()->getAttribute(AuditColumns::REVERTED_AT));
+        $this->assertSame($event === 'deleted' ? null : 'New', StubNote::query()->find($values['id'])?->title);
+
+        $allow = true;
+        $this->assertSame(1, $this->revertAll()->reverted);
+        $this->assertNotNull(StubAudit::query()->sole()->getAttribute(AuditColumns::REVERTED_AT));
+        $expected = match ($event) {
+            'created' => null,
+            'updated' => 'Old',
+            'deleted' => 'New',
+        };
+        $this->assertSame($expected, StubNote::query()->find($values['id'])?->title);
     }
 
     #[Test]
